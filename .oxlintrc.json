@@ -93,6 +93,12 @@
       }
     },
     {
+      "files": ["**/*.d.ts"],
+      "rules": {
+        "typescript/consistent-type-definitions": "off"
+      }
+    },
+    {
       "files": [
         "tests/**",
         "**/*.test.ts",
