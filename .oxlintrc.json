@@ -67,7 +67,6 @@
     "typescript/no-non-null-assertion": "error",
     "typescript/consistent-type-definitions": ["error", "type"],
     "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
-    "vitest/no-conditional-in-test": "error",
     "no-restricted-globals": [
       "error",
       {
