@@ -59,12 +59,12 @@ const ALLOWED_CRAWLERS: RegExp[] = [
   /linkedinbot/i,
 ];
 
-export default async (req: Request, _ctx: Context) => {
+export default (req: Request, _ctx: Context): Response | undefined => {
   const ua = req.headers.get("user-agent") ?? "";
 
   // 1. Allow legitimate search-engine crawlers first.
   if (ALLOWED_CRAWLERS.some((pattern) => pattern.test(ua))) {
-    return; // pass through
+    return undefined; // pass through
   }
 
   // 2. Block empty / missing User-Agent — real browsers always send one.
@@ -84,6 +84,7 @@ export default async (req: Request, _ctx: Context) => {
   }
 
   // Pass through to the next edge function (rate-limit) or the SSR handler.
+  return undefined;
 };
 
 export const config: Config = {

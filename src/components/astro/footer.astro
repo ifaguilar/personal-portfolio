@@ -2,11 +2,11 @@
 import Container from "@/components/astro/container.astro";
 import { cn } from '@/lib/utils';
 import type { ComponentProps } from "react";
-import { AstroIcon } from "../ui/svgs/astro-icon";
-import {TypeScriptIcon} from "../ui/svgs/typescript-icon"
-import { TailwindCSSIcon} from "../ui/svgs/tailwindcss-icon"
+import { AstroIcon } from "@/components/ui/svgs/astro-icon";
+import {TypeScriptIcon} from "@/components/ui/svgs/typescript-icon"
+import { TailwindCSSIcon} from "@/components/ui/svgs/tailwindcss-icon"
 
-interface Props extends ComponentProps<"footer"> {}
+type Props = {} & ComponentProps<"footer">
 
 const { className } = Astro.props;
 
