@@ -1,9 +1,9 @@
 ---
 import { Toaster } from "@/components/ui/sonner";
 import { JOB_TITLE, NAME, site } from "@/config/constants";
-import "@/styles/global.css";
+import "@/styles.css";
 
-interface Props {
+type Props = {
   title?: string;
   description?: string;
   socialImage?: string;
@@ -41,7 +41,8 @@ const schemaData = {
 		(function () {
 			const storedTheme = localStorage.getItem('theme');
 			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			const isDark = storedTheme === 'dark' || (storedTheme === 'system' && prefersDark) || (!storedTheme && prefersDark);
+			// Keep in sync with applyTheme in src/hooks/use-theme.ts: anything but "light" or "dark" means System.
+			const isDark = storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
 			document.documentElement.classList.toggle('dark', isDark);
 		})();
 		</script>

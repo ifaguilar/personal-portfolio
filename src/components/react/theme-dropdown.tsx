@@ -28,7 +28,7 @@ export function ThemeDropdown() {
       value: "dark",
       icon: MoonIcon,
     },
-  ];
+  ] as const;
 
   return (
     <DropdownMenu>

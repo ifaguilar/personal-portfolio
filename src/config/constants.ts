@@ -18,8 +18,7 @@ export const CONTACT_FORM_MIN_LENGTHS = {
 
 export const site = {
   title: `${NAME} | ${JOB_TITLE}`,
-  description:
-    "Portfolio and projects by Isaac Aguilar." /* TODO: Improve this description */,
+  description: "Portfolio and projects by Isaac Aguilar.",
   socialImage: "/og-image.png",
 } as const;
 

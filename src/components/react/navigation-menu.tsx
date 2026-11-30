@@ -10,7 +10,7 @@ export function NavigationMenu(props: ComponentProps<"nav">) {
           <li key={item.label} className="flex">
             <a
               href={item.href}
-              className="hover:text-primary flex h-9 items-center px-4 transition-colors"
+              className="flex h-9 items-center px-4 transition-colors hover:text-primary"
             >
               {item.label}
             </a>
