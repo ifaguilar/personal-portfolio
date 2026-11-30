@@ -11,8 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix",
+    "lint": "astro sync && oxlint",
+    "lint:fix": "astro sync && oxlint --fix",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
