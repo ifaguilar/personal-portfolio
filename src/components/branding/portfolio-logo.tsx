@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 import { cn } from "@/lib/utils";
 
-interface PortfolioLogoProps extends ComponentProps<"svg"> {}
+type PortfolioLogoProps = {} & ComponentProps<"svg">;
 
 export function PortfolioLogo({ className, ...props }: PortfolioLogoProps) {
   return (

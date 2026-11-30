@@ -7,7 +7,7 @@ import { NAME } from "@/config/constants";
 import { cn } from '@/lib/utils';
 import type { ComponentProps } from "react";
 
-interface Props extends ComponentProps<"header"> {}
+type Props = {} & ComponentProps<"header">
 
 const { className } = Astro.props;
 
