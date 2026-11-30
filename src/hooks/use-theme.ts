@@ -32,14 +32,14 @@ function setTheme(theme: Theme) {
   }
 }
 
+function handleSystemChange() {
+  if (readTheme() === "system") {
+    applyTheme("system");
+  }
+}
+
 function subscribe(onChange: () => void) {
   const media = window.matchMedia(DARK_QUERY);
-
-  function handleSystemChange() {
-    if (readTheme() === "system") {
-      applyTheme("system");
-    }
-  }
 
   function handleStorage(event: StorageEvent) {
     if (event.key === STORAGE_KEY || event.key === null) {
