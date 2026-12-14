@@ -6,6 +6,7 @@ import Icon from "@/components/ui/icon.astro";
 import Panel from "@/components/ui/panel.astro";
 import Section from "@/components/ui/section.astro";
 import { site } from "@/config/site";
+import ContactForm from "@/features/contact/contact-form.astro";
 import ContactList from "@/features/contact/contact-list.astro";
 import { en } from "@/features/contact/copy/en";
 import { es } from "@/features/contact/copy/es";
@@ -34,14 +35,18 @@ const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
         <span>{sharedCopy.cvDownload}</span>
       </Button>
     </aside>
-    <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1"></div>
+    <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1">
+      <ContactForm />
+    </div>
   </Panel>
 </Section>
 
 <script>
+  import { initContactForm } from "@/features/contact/scripts/contact-form";
   import { initCopyEmail } from "@/features/contact/scripts/copy-email";
   import { initHoursCard } from "@/features/contact/scripts/hours-card";
 
   initCopyEmail();
   initHoursCard();
+  initContactForm();
 </script>
