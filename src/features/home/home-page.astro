@@ -3,10 +3,14 @@ import PageLayout from "@/components/layouts/page-layout.astro";
 import { sections } from "@/config/sections";
 import Footer from "@/features/footer/footer.astro";
 import HeroSection from "@/features/hero/hero-section.astro";
+import ProjectsSection from "@/features/projects/projects-section.astro";
+
+const placeholders = sections.filter(({ id }) => id !== "projects");
 ---
 
 <PageLayout>
   <HeroSection />
-  {sections.map(({ id }) => <section id={id} class="min-h-svh" />)}
+  <ProjectsSection />
+  {placeholders.map(({ id }) => <section id={id} class="min-h-svh" />)}
   <Footer slot="footer" />
 </PageLayout>

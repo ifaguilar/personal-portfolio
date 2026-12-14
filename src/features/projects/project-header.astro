@@ -1,0 +1,29 @@
+---
+import AppMark from "@/components/ui/app-mark.astro";
+import Tag from "@/components/ui/tag.astro";
+import { en } from "@/features/projects/copy/en";
+import { es } from "@/features/projects/copy/es";
+import type { Project } from "@/features/projects/types";
+import { pick, toLocale } from "@/lib/i18n";
+
+type Props = {
+  project: Project;
+  featured?: boolean;
+};
+
+const { project, featured = false } = Astro.props;
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<div class="flex flex-wrap items-center gap-3">
+  <AppMark {...project.mark} />
+  <h3
+    class:list={[
+      "font-semibold tracking-tight",
+      featured ? "text-3xl" : "text-xl",
+    ]}
+  >
+    {project.name}
+  </h3>
+  <Tag dot>{copy.categories[project.category]}</Tag>
+</div>
