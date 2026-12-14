@@ -12,4 +12,5 @@ export const site = {
   reposUrl: `${githubUrl}?tab=repositories`,
   sourceUrl,
   issuesUrl: `${sourceUrl}/issues/new`,
+  efSetUrl: "#",
 } as const;

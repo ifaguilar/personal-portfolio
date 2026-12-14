@@ -112,6 +112,7 @@
 
   --container-page: 68rem;
   --container-page-wide: 76rem;
+  --container-languages: 12rem;
   --container-mock-screen: min(88%, 34rem);
 
   --spacing-dock: max(0.875rem, env(safe-area-inset-bottom));

@@ -1,0 +1,13 @@
+---
+type Props = {
+  name: string;
+};
+
+const { name } = Astro.props;
+---
+
+<li
+  class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5 @max-languages:flex-col @max-languages:items-start"
+>
+  <span class="font-semibold">{name}</span>{" "}<slot />
+</li>

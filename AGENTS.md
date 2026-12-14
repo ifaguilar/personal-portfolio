@@ -31,7 +31,7 @@ Copy `.env.example` to `.env` for local work; the contact form needs the Resend 
 ```
 src/
   pages/              Astro file routes: `/` and `/es/` render the shared home page; 404, 500
-  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav, `theme/` its theme menu and the pre-paint theme script, `footer/` the site footer, `hero/` the hero and its entrance, `projects/` featured projects, project cards and the repository card, `experience/` the timeline of companies and roles, `tech-stack/` stack groups of tech chips
+  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav, `theme/` its theme menu and the pre-paint theme script, `footer/` the site footer, `hero/` the hero and its entrance, `projects/` featured projects, project cards and the repository card, `experience/` the timeline of companies and roles, `tech-stack/` stack groups of tech chips, `about/` photo frame, intro, education and languages cards
   components/
     layouts/          base-layout (head), page-layout (skip link, dock, main, footer slot)
     ui/               shared components; icons.ts maps Lucide icons, brand icons and logos
