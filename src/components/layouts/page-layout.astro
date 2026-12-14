@@ -31,9 +31,11 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
     import { initActiveSection } from "@/features/dock/scripts/active-section";
     import { initDockHighlight } from "@/features/dock/scripts/dock-highlight";
     import { initLanguageLink } from "@/features/dock/scripts/language-link";
+    import { initThemeMenu } from "@/features/theme/scripts/theme-menu";
 
     initDockHighlight();
     initLanguageLink();
     initActiveSection();
+    initThemeMenu();
   </script>
 </BaseLayout>
