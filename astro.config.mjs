@@ -43,11 +43,13 @@ export default defineConfig({
       hooks: {
         "astro:config:setup": ({ injectRoute }) => {
           if (process.env.SHOWCASE) {
-            injectRoute({
-              pattern: "/showcase",
-              entrypoint: "./src/showcase/showcase-page.astro",
-              prerender: true,
-            });
+            for (const pattern of ["/showcase", "/es/showcase"]) {
+              injectRoute({
+                pattern,
+                entrypoint: "./src/showcase/showcase-page.astro",
+                prerender: true,
+              });
+            }
           }
         },
       },
