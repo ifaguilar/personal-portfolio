@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+import Icon from "@/components/ui/icon.astro";
+import IconSlot from "@/components/ui/icon-slot.astro";
+import ThemedImage from "@/components/ui/themed-image.astro";
+import type { IconName, LogoName } from "@/components/ui/icons";
+
+type ChipImage = ImageMetadata | { light: ImageMetadata; dark: ImageMetadata };
+
+type Props =
+  | { icon: IconName; logo?: never; image?: never }
+  | { logo: LogoName; icon?: never; image?: never }
+  | { image: ChipImage; icon?: never; logo?: never };
+
+const { icon, logo, image } = Astro.props;
+---
+
+<li
+  class="inline-flex h-9 items-center gap-2 rounded-lg bg-l2-hi pr-3 pl-2.5 text-sm/normal font-medium shadow-raised"
+>
+  <IconSlot>
+    {icon !== undefined && <Icon name={icon} class="size-4 text-muted" />}
+    {logo !== undefined && <Icon logo={logo} class="size-4" />}
+    {
+      image !== undefined &&
+        ("src" in image ? (
+          <Image src={image} alt="" width={16} height={16} class="size-4" />
+        ) : (
+          <ThemedImage
+            light={image.light}
+            dark={image.dark}
+            width={16}
+            height={16}
+            class="size-4"
+          />
+        ))
+    }
+  </IconSlot>
+  <slot />
+</li>

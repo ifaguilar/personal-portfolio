@@ -6,6 +6,8 @@ import DisplayHeading from "@/components/ui/display-heading.astro";
 import Section from "@/components/ui/section.astro";
 import Icon from "@/components/ui/icon.astro";
 import IconSlot from "@/components/ui/icon-slot.astro";
+import MediaDemo from "@/showcase/media-demo.astro";
+import SurfacesDemo from "@/showcase/surfaces-demo.astro";
 import { brandIcons, logos, lucideIcons } from "@/components/ui/icons";
 import type { IconName, LogoName } from "@/components/ui/icons";
 
@@ -134,6 +136,8 @@ const sizes = ["size-4", "size-5", "size-6"];
         </a>
       </div>
     </section>
+    <SurfacesDemo />
+    <MediaDemo />
     </Container>
   </main>
 </BaseLayout>

@@ -3,20 +3,20 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --page: oklch(0.985 0 0);
+  --page: var(--color-neutral-50);
   --panel: oklch(1 0 0);
-  --l2: oklch(0.97 0 0);
+  --l2: var(--color-neutral-100);
   --l2-hi: oklch(1 0 0);
-  --l2-hover: oklch(0.97 0 0);
+  --l2-hover: var(--color-neutral-100);
   --raised: oklch(1 0 0);
   --float: oklch(1 0 0 / 0.78);
-  --fg: oklch(0.145 0 0);
-  --muted: oklch(0.44 0 0);
+  --fg: var(--color-neutral-950);
+  --muted: var(--color-neutral-600);
   --brand: oklch(0.501 0.28 263.82);
   --on-brand: oklch(1 0 0);
-  --danger: oklch(0.577 0.215 27.33);
-  --danger-fill: oklch(0.637 0.208 25.33 / 0.09);
-  --success: oklch(0.508 0.105 165.61);
+  --danger: var(--color-red-600);
+  --danger-fill: color-mix(in oklab, var(--color-red-500) 9%, transparent);
+  --success: var(--color-emerald-700);
   --mid: oklch(0.615 0.211 256.1);
   --hairline: oklch(0 0 0 / 0.08);
   --ring: oklch(0 0 0 / 0.08);
@@ -28,25 +28,25 @@
   --lift-2: 0 1px 2px oklch(0 0 0 / 0.05);
   --lift-3:
     0 2px 6px oklch(0 0 0 / 0.06), 0 24px 48px -16px oklch(0 0 0 / 0.24);
-  --neutral-fill: oklch(0.715 0 0);
+  --neutral-fill: var(--color-neutral-400);
   color-scheme: light;
 }
 
 .dark {
-  --page: oklch(0.145 0 0);
-  --panel: oklch(0.205 0 0);
+  --page: var(--color-neutral-950);
+  --panel: var(--color-neutral-900);
   --l2: oklch(0.24 0 0);
   --l2-hi: oklch(1 0 0 / 0.07);
   --l2-hover: oklch(1 0 0 / 0.1);
   --raised: oklch(0.24 0 0);
-  --float: oklch(0.205 0 0 / 0.72);
+  --float: color-mix(in oklab, var(--color-neutral-900) 72%, transparent);
   --fg: oklch(1 0 0);
-  --muted: oklch(0.715 0 0);
+  --muted: var(--color-neutral-400);
   --brand: oklch(0.758 0.153 231.09);
-  --on-brand: oklch(0.145 0 0);
-  --danger: oklch(0.711 0.166 22.22);
-  --danger-fill: oklch(0.711 0.166 22.22 / 0.1);
-  --success: oklch(0.6959 0.1491 162.48);
+  --on-brand: var(--color-neutral-950);
+  --danger: var(--color-red-400);
+  --danger-fill: color-mix(in oklab, var(--color-red-400) 10%, transparent);
+  --success: var(--color-emerald-500);
   --hairline: oklch(1 0 0 / 0.08);
   --ring: oklch(0 0 0 / 0.55);
   --hl: oklch(1 0 0 / 0.07);
@@ -55,7 +55,7 @@
   --lift-1: 0 1px 2px oklch(0 0 0 / 0.4), 0 10px 28px -12px oklch(0 0 0 / 0.6);
   --lift-2: 0 1px 2px oklch(0 0 0 / 0.3);
   --lift-3: 0 2px 6px oklch(0 0 0 / 0.4), 0 24px 48px -16px oklch(0 0 0 / 0.75);
-  --neutral-fill: oklch(0.556 0 0);
+  --neutral-fill: var(--color-neutral-500);
   color-scheme: dark;
 }
 

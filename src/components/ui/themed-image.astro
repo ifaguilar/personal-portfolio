@@ -1,0 +1,40 @@
+---
+import { Image } from "astro:assets";
+
+type Props = {
+  light: ImageMetadata;
+  dark: ImageMetadata;
+  alt?: string;
+  width?: number;
+  height?: number;
+  loading?: "eager" | "lazy";
+  class?: string;
+};
+
+const {
+  light,
+  dark,
+  alt = "",
+  width,
+  height,
+  loading = "lazy",
+  class: className,
+} = Astro.props;
+---
+
+<Image
+  src={light}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={loading}
+  class:list={[className, "dark:hidden"]}
+/>
+<Image
+  src={dark}
+  alt={alt}
+  width={width}
+  height={height}
+  loading={loading}
+  class:list={[className, "hidden dark:block"]}
+/>

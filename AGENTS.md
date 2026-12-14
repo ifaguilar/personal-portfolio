@@ -50,3 +50,4 @@ netlify/edge-functions/ bot filter and rate limit
 - Named constants live in `config/` or the feature's `constants/`; UI copy lives in per-language files (`copy/en.ts`, `copy/es.ts`), never inline.
 - Env vars are declared in `src/env.d.ts`; only `PUBLIC_` ones reach the client.
 - Import from `src` through the `@/` alias.
+- Recessed areas (inputs, photo frame, hours track) use the class pair `bg-recess shadow-recess`, not a component.

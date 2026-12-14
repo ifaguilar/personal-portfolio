@@ -1,0 +1,28 @@
+---
+import Tile from "@/components/ui/tile.astro";
+import type { IconName } from "@/components/ui/icons";
+
+type Props = {
+  icon: IconName;
+  label: string;
+  class?: string;
+};
+
+const { icon, label, class: className } = Astro.props;
+const hasValue = Astro.slots.has("default");
+---
+
+<div class:list={["flex items-center gap-3", className]}>
+  <Tile icon={icon} />
+  {
+    hasValue ? (
+      <div class="min-w-0 flex-1">
+        <p class="text-sm text-muted">{label}</p>
+        <slot />
+      </div>
+    ) : (
+      <p class="text-sm text-muted">{label}</p>
+    )
+  }
+  <slot name="end" />
+</div>
