@@ -2,6 +2,9 @@ import type { Copy } from "@/components/copy/en";
 import { site } from "@/config/site";
 
 export const es: Copy = {
+  a11y: {
+    newTab: "(se abre en una pestaña nueva)",
+  },
   meta: {
     title: `${site.name} · ${site.jobTitle}`,
     description:

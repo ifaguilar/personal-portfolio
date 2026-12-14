@@ -17,7 +17,6 @@ Astro 7 (Netlify adapter, MDX, sitemap), TypeScript 7, Tailwind CSS 4, Astro Act
 ```bash
 pnpm dev            # dev server on http://localhost:3000
 pnpm build
-pnpm build:showcase # adds the /showcase component page; never deployed
 pnpm preview
 pnpm lint           # runs astro sync first; type-checks .ts files, not .astro
 pnpm lint:fix
@@ -41,7 +40,6 @@ src/
   actions/            Astro Actions (contact form → Resend)
   config/             site.ts (name, title, links), constants.ts (contact form)
   lib/                i18n.ts (locales, locale URLs, copy picker)
-  showcase/           component page, routed only by build:showcase
 netlify/edge-functions/ bot filter and rate limit
 ```
 

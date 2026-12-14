@@ -1,6 +1,9 @@
 import { site } from "@/config/site";
 
 export const en = {
+  a11y: {
+    newTab: "(opens in a new tab)",
+  },
   meta: {
     title: `${site.name} · ${site.jobTitle}`,
     description:
