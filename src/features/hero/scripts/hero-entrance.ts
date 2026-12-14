@@ -7,12 +7,15 @@ import {
   prefersReducedMotion,
 } from "@/lib/motion";
 
-export const initHeroEntrance = (): void => {
+export function initHeroEntrance(): void {
   document.documentElement.setAttribute(motionReadyAttribute, "");
+
   const text = document.querySelector("[data-hero-text]");
+
   if (!text || prefersReducedMotion()) {
     return;
   }
+
   animate(
     [...text.children],
     { opacity: [0, 1], y: [heroEntrance.y, 0] },
@@ -24,4 +27,4 @@ export const initHeroEntrance = (): void => {
       }),
     },
   );
-};
+}

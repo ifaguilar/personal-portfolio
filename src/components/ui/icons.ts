@@ -110,5 +110,6 @@ export type IconName = LucideIconName | BrandIconName;
 
 export type LogoName = keyof typeof logos;
 
-export const isLucideIconName = (name: string): name is LucideIconName =>
-  Object.hasOwn(lucideIcons, name);
+export function isLucideIconName(name: string): name is LucideIconName {
+  return Object.hasOwn(lucideIcons, name);
+}
