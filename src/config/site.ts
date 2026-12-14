@@ -13,4 +13,6 @@ export const site = {
   sourceUrl,
   issuesUrl: `${sourceUrl}/issues/new`,
   efSetUrl: "#",
+  workHours: { start: 9, end: 17 },
+  utcOffset: -6,
 } as const;

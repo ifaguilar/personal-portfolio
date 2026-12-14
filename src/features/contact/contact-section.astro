@@ -9,6 +9,7 @@ import { site } from "@/config/site";
 import ContactList from "@/features/contact/contact-list.astro";
 import { en } from "@/features/contact/copy/en";
 import { es } from "@/features/contact/copy/es";
+import HoursCard from "@/features/contact/hours-card.astro";
 import { pick, toLocale } from "@/lib/i18n";
 
 const locale = toLocale(Astro.currentLocale);
@@ -22,6 +23,7 @@ const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
       class="flex flex-col gap-2 lg:col-span-5 lg:col-start-8 lg:row-start-1"
     >
       <ContactList />
+      <HoursCard />
       <Button
         variant="secondary"
         href={site.cvPath}
@@ -38,6 +40,8 @@ const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
 
 <script>
   import { initCopyEmail } from "@/features/contact/scripts/copy-email";
+  import { initHoursCard } from "@/features/contact/scripts/hours-card";
 
   initCopyEmail();
+  initHoursCard();
 </script>
