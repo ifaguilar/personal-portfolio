@@ -1,0 +1,18 @@
+---
+type Props = {
+  tone?: "neutral" | "red" | "emerald";
+};
+
+const { tone = "neutral" } = Astro.props;
+---
+
+<span
+  class:list={[
+    "rounded-md px-2 py-0.5 text-xs/normal font-medium shadow-edge",
+    tone === "neutral" && "bg-l2-hi",
+    tone === "red" && "bg-red-600 text-white",
+    tone === "emerald" && "bg-emerald-600 text-white tabular-nums",
+  ]}
+>
+  <slot />
+</span>
