@@ -4,7 +4,7 @@ Isaac Aguilar's portfolio site at https://isaacaguilar.dev: a one-page site in E
 
 ## Principles
 
-- **Static first:** pages are Astro components; interactivity is small TypeScript modules in Astro `<script>` tags; no UI framework (no React, no Base UI). Motion animates only what CSS can't, such as the dock highlight's spring.
+- **Static first:** pages are Astro components; interactivity is small TypeScript modules in Astro `<script>` tags; no UI framework (no React, no Base UI). Motion animates only what CSS can't, such as the dock highlight's spring and the hero entrance.
 - **Content in files:** copy and structured content live in typed files next to their feature; MDX stays configured for future posts.
 - **Cheap to abuse-proof:** bot probes are 404'd by `netlify.toml` redirects and edge functions filter scanners and rate-limit before SSR runs.
 
@@ -31,7 +31,7 @@ Copy `.env.example` to `.env` for local work; the contact form needs the Resend 
 ```
 src/
   pages/              Astro file routes: `/` and `/es/` render the shared home page; 404, 500
-  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav, `theme/` its theme menu and the pre-paint theme script, `footer/` the site footer
+  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav, `theme/` its theme menu and the pre-paint theme script, `footer/` the site footer, `hero/` the hero and its entrance
   components/
     layouts/          base-layout (head), page-layout (skip link, dock, main, footer slot)
     ui/               shared components; icons.ts maps Lucide icons, brand icons and logos
