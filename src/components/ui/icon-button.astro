@@ -5,7 +5,7 @@ import Icon from "@/components/ui/icon.astro";
 import type { IconName } from "@/components/ui/icons";
 
 type Common = {
-  icon: IconName;
+  icon?: IconName;
   label: string;
   external?: boolean;
   class?: string;
@@ -24,6 +24,7 @@ const {
   ...rest
 } = Astro.props;
 
+const hasIcons = Astro.slots.has("default");
 const Tag = href === undefined ? "button" : "a";
 const tagAttributes =
   href === undefined
@@ -47,7 +48,7 @@ const labelAttributes = external
     className,
   ]}
 >
-  <Icon name={icon} class="size-4" />
+  {hasIcons ? <slot /> : icon && <Icon name={icon} class="size-4" />}
   {external && <span class="sr-only">{label}</span>}
   {external && <ExternalSuffix />}
 </Tag>
