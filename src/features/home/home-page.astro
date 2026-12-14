@@ -1,13 +1,14 @@
 ---
 import PageLayout from "@/components/layouts/page-layout.astro";
 import { sections } from "@/config/sections";
+import AboutSection from "@/features/about/about-section.astro";
 import ExperienceSection from "@/features/experience/experience-section.astro";
 import Footer from "@/features/footer/footer.astro";
 import HeroSection from "@/features/hero/hero-section.astro";
 import ProjectsSection from "@/features/projects/projects-section.astro";
 import TechStackSection from "@/features/tech-stack/tech-stack-section.astro";
 
-const builtSections = new Set(["projects", "experience", "stack"]);
+const builtSections = new Set(["projects", "experience", "stack", "about"]);
 const placeholders = sections.filter(({ id }) => !builtSections.has(id));
 ---
 
@@ -16,6 +17,7 @@ const placeholders = sections.filter(({ id }) => !builtSections.has(id));
   <ProjectsSection />
   <ExperienceSection />
   <TechStackSection />
+  <AboutSection />
   {placeholders.map(({ id }) => <section id={id} class="min-h-svh" />)}
   <Footer slot="footer" />
 </PageLayout>

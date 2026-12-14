@@ -1,0 +1,38 @@
+---
+import Panel from "@/components/ui/panel.astro";
+import Section from "@/components/ui/section.astro";
+import StatusDot from "@/components/ui/status-dot.astro";
+import Surface from "@/components/ui/surface.astro";
+import { en } from "@/features/about/copy/en";
+import { es } from "@/features/about/copy/es";
+import EducationCard from "@/features/about/education-card.astro";
+import LanguagesCard from "@/features/about/languages-card.astro";
+import PhotoFrame from "@/features/about/photo-frame.astro";
+import { pick, toLocale } from "@/lib/i18n";
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<Section id="about" title={copy.title} lead={copy.lead}>
+  <Panel class="grid items-start gap-8 md:grid-cols-12 md:gap-10">
+    <PhotoFrame />
+    <div class="flex flex-col gap-6 md:col-span-7">
+      <p class="text-xl leading-relaxed text-pretty">{copy.p1}</p>
+      <p class="text-base leading-relaxed text-pretty text-muted sm:text-lg">
+        {copy.p2}
+      </p>
+      <Surface as="p" class="flex items-start gap-3 px-4 py-3 text-muted">
+        <StatusDot tone="brand" class="mt-2" />
+        <span>
+          <strong class="font-semibold text-fg">{copy.nowLabel}</strong>{" "}<span
+            >{copy.now}</span
+          >
+        </span>
+      </Surface>
+      <div class="grid gap-2 sm:grid-cols-2">
+        <EducationCard />
+        <LanguagesCard />
+      </div>
+    </div>
+  </Panel>
+</Section>
