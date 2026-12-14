@@ -1,10 +1,11 @@
 ---
-import ErrorLayout from '@/components/layouts/error-layout.astro';
-
+import BaseLayout from "@/components/layouts/base-layout.astro";
 ---
 
-<ErrorLayout
-  code="404"
-  title="Page not found"
-  description="The page you requested does not exist or may have been moved."
-/>
+<BaseLayout title="404 | Page not found">
+  <main>
+    <h1>404</h1>
+    <p>This page doesn't exist.</p>
+    <a href="/">Back to home</a>
+  </main>
+</BaseLayout>
