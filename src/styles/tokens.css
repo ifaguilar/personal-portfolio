@@ -1,55 +1,57 @@
 :root {
-  --page: #fafafa;
-  --panel: #ffffff;
-  --l2: #f5f5f5;
-  --l2-hi: #ffffff;
-  --l2-hover: #f5f5f5;
-  --raised: #ffffff;
-  --float: rgb(255 255 255 / 0.78);
-  --fg: #0a0a0a;
-  --muted: #525252;
-  --brand: #0040ff;
-  --on-brand: #ffffff;
-  --danger: #dc2626;
-  --danger-fill: rgb(239 68 68 / 0.09);
-  --success: #047857;
-  --mid: #0080ff;
-  --hairline: rgb(0 0 0 / 0.08);
-  --ring: rgb(0 0 0 / 0.08);
-  --hl: rgb(255 255 255 / 1);
-  --recess-fill: rgb(0 0 0 / 0.035);
-  --recess-shade: rgb(0 0 0 / 0.08);
-  --lift-1: 0 1px 2px rgb(0 0 0 / 0.04), 0 10px 28px -12px rgb(0 0 0 / 0.12);
-  --lift-2: 0 1px 2px rgb(0 0 0 / 0.05);
-  --lift-3: 0 2px 6px rgb(0 0 0 / 0.06), 0 24px 48px -16px rgb(0 0 0 / 0.24);
-  --neutral-fill: #a3a3a3;
+  --page: oklch(0.985 0 0);
+  --panel: oklch(1 0 0);
+  --l2: oklch(0.97 0 0);
+  --l2-hi: oklch(1 0 0);
+  --l2-hover: oklch(0.97 0 0);
+  --raised: oklch(1 0 0);
+  --float: oklch(1 0 0 / 0.78);
+  --fg: oklch(0.145 0 0);
+  --muted: oklch(0.439 0 0);
+  --brand: oklch(0.501 0.28 263.82);
+  --on-brand: oklch(1 0 0);
+  --danger: oklch(0.577 0.215 27.33);
+  --danger-fill: oklch(0.637 0.208 25.33 / 0.09);
+  --success: oklch(0.508 0.105 165.61);
+  --mid: oklch(0.615 0.211 256.1);
+  --hairline: oklch(0 0 0 / 0.08);
+  --ring: oklch(0 0 0 / 0.08);
+  --hl: oklch(1 0 0);
+  --recess-fill: oklch(0 0 0 / 0.035);
+  --recess-shade: oklch(0 0 0 / 0.08);
+  --lift-1:
+    0 1px 2px oklch(0 0 0 / 0.04), 0 10px 28px -12px oklch(0 0 0 / 0.12);
+  --lift-2: 0 1px 2px oklch(0 0 0 / 0.05);
+  --lift-3:
+    0 2px 6px oklch(0 0 0 / 0.06), 0 24px 48px -16px oklch(0 0 0 / 0.24);
+  --neutral-fill: oklch(0.715 0 0);
   color-scheme: light;
 }
 
 .dark {
-  --page: #0a0a0a;
-  --panel: #171717;
-  --l2: #1f1f1f;
-  --l2-hi: rgb(255 255 255 / 0.07);
-  --l2-hover: rgb(255 255 255 / 0.1);
-  --raised: #1f1f1f;
-  --float: rgb(23 23 23 / 0.72);
-  --fg: #ffffff;
-  --muted: #a3a3a3;
-  --brand: #00c0ff;
-  --on-brand: #0a0a0a;
-  --danger: #f87171;
-  --danger-fill: rgb(248 113 113 / 0.1);
-  --success: #10b981;
-  --hairline: rgb(255 255 255 / 0.08);
-  --ring: rgb(0 0 0 / 0.55);
-  --hl: rgb(255 255 255 / 0.07);
-  --recess-fill: rgb(0 0 0 / 0.28);
-  --recess-shade: rgb(0 0 0 / 0.55);
-  --lift-1: 0 1px 2px rgb(0 0 0 / 0.4), 0 10px 28px -12px rgb(0 0 0 / 0.6);
-  --lift-2: 0 1px 2px rgb(0 0 0 / 0.3);
-  --lift-3: 0 2px 6px rgb(0 0 0 / 0.4), 0 24px 48px -16px rgb(0 0 0 / 0.75);
-  --neutral-fill: #737373;
+  --page: oklch(0.145 0 0);
+  --panel: oklch(0.205 0 0);
+  --l2: oklch(0.239 0 0);
+  --l2-hi: oklch(1 0 0 / 0.07);
+  --l2-hover: oklch(1 0 0 / 0.1);
+  --raised: oklch(0.239 0 0);
+  --float: oklch(0.205 0 0 / 0.72);
+  --fg: oklch(1 0 0);
+  --muted: oklch(0.715 0 0);
+  --brand: oklch(0.758 0.153 231.09);
+  --on-brand: oklch(0.145 0 0);
+  --danger: oklch(0.711 0.166 22.22);
+  --danger-fill: oklch(0.711 0.166 22.22 / 0.1);
+  --success: oklch(0.6959 0.1491 162.48);
+  --hairline: oklch(1 0 0 / 0.08);
+  --ring: oklch(0 0 0 / 0.55);
+  --hl: oklch(1 0 0 / 0.07);
+  --recess-fill: oklch(0 0 0 / 0.28);
+  --recess-shade: oklch(0 0 0 / 0.55);
+  --lift-1: 0 1px 2px oklch(0 0 0 / 0.4), 0 10px 28px -12px oklch(0 0 0 / 0.6);
+  --lift-2: 0 1px 2px oklch(0 0 0 / 0.3);
+  --lift-3: 0 2px 6px oklch(0 0 0 / 0.4), 0 24px 48px -16px oklch(0 0 0 / 0.75);
+  --neutral-fill: oklch(0.556 0 0);
   color-scheme: dark;
 }
 
@@ -112,21 +114,22 @@
 @utility brand-fill {
   background-color: var(--brand);
   background-image: linear-gradient(
-    rgb(255 255 255 / 0.42),
-    rgb(255 255 255 / 0) 50%,
-    rgb(0 0 0 / 0.16)
+    in srgb,
+    oklch(1 0 0 / 0.42),
+    oklch(1 0 0 / 0) 50%,
+    oklch(0 0 0 / 0.16)
   );
   color: var(--on-brand);
   box-shadow:
-    inset 0 0.5px 0 rgb(255 255 255 / 0.5),
-    inset 0 -0.5px 0 rgb(0 0 0 / 0.12),
+    inset 0 0.5px 0 oklch(1 0 0 / 0.5),
+    inset 0 -0.5px 0 oklch(0 0 0 / 0.12),
     0 1px 2px color-mix(in srgb, var(--brand) 35%, transparent),
     0 4px 12px -4px color-mix(in srgb, var(--brand) 60%, transparent);
 
   &:active {
     box-shadow:
-      inset 0 0.5px 0 rgb(255 255 255 / 0.5),
-      inset 0 -0.5px 0 rgb(0 0 0 / 0.12);
+      inset 0 0.5px 0 oklch(1 0 0 / 0.5),
+      inset 0 -0.5px 0 oklch(0 0 0 / 0.12);
   }
 }
 
