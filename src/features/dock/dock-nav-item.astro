@@ -1,0 +1,18 @@
+---
+import Icon from "@/components/ui/icon.astro";
+import type { LucideIconName } from "@/components/ui/icons";
+import DockButton from "@/features/dock/dock-button.astro";
+
+type Props = {
+  id: string;
+  icon: LucideIconName;
+  label: string;
+};
+
+const { id, icon, label } = Astro.props;
+---
+
+<DockButton nav href={`#${id}`} data-nav={id} aria-label={label} data-tip="">
+  <Icon name={icon} class="size-4" />
+  <span class="hidden whitespace-nowrap md:inline">{label}</span>
+</DockButton>

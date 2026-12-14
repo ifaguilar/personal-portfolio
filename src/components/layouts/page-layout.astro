@@ -1,0 +1,39 @@
+---
+import { en } from "@/components/copy/en";
+import { es } from "@/components/copy/es";
+import BaseLayout from "@/components/layouts/base-layout.astro";
+import Button from "@/components/ui/button.astro";
+import Dock from "@/features/dock/dock.astro";
+import { pick, toLocale } from "@/lib/i18n";
+
+type Props = {
+  title?: string;
+  description?: string;
+  translated?: boolean;
+};
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<BaseLayout {...Astro.props}>
+  <Button
+    href="#main"
+    class="fixed top-3 left-3 z-100 -translate-y-24 focus:translate-y-0"
+  >
+    {copy.a11y.skip}
+  </Button>
+  <Dock />
+  <main id="main">
+    <slot />
+  </main>
+  <slot name="footer" />
+  <script>
+    import { initActiveSection } from "@/features/dock/scripts/active-section";
+    import { initDockHighlight } from "@/features/dock/scripts/dock-highlight";
+    import { initLanguageLink } from "@/features/dock/scripts/language-link";
+
+    initDockHighlight();
+    initLanguageLink();
+    initActiveSection();
+  </script>
+</BaseLayout>

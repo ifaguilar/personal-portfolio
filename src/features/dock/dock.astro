@@ -1,0 +1,45 @@
+---
+import { en } from "@/components/copy/en";
+import { es } from "@/components/copy/es";
+import Icon from "@/components/ui/icon.astro";
+import { homeSectionId, sections } from "@/config/sections";
+import { en as dockEn } from "@/features/dock/copy/en";
+import { es as dockEs } from "@/features/dock/copy/es";
+import DockButton from "@/features/dock/dock-button.astro";
+import DockNavItem from "@/features/dock/dock-nav-item.astro";
+import LanguageLink from "@/features/dock/language-link.astro";
+import { pick, toLocale } from "@/lib/i18n";
+
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
+const dockCopy = pick({ en: dockEn, es: dockEs }, locale);
+---
+
+<nav
+  aria-label={dockCopy.label}
+  class="pointer-events-none fixed inset-x-0 bottom-dock z-50 flex justify-center px-2"
+>
+  <div
+    data-dock-bar
+    class="pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-float p-1 shadow-floating backdrop-blur-float backdrop-saturate-140 max-2xs:gap-0"
+  >
+    <span
+      data-dock-highlight
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-1 left-0 w-0 rounded-full opacity-0 brand-fill"
+    ></span>
+    <DockButton href={`#${homeSectionId}`} aria-label={copy.nav.top} data-tip="">
+      <Icon logo="mark" class="size-5" />
+    </DockButton>
+    <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
+    ></span>
+    {
+      sections.map(({ id, icon }) => (
+        <DockNavItem id={id} icon={icon} label={copy.nav[id]} />
+      ))
+    }
+    <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
+    ></span>
+    <LanguageLink />
+  </div>
+</nav>

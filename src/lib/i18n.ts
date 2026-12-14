@@ -1,4 +1,4 @@
-import { getAbsoluteLocaleUrl } from "astro:i18n";
+import { getAbsoluteLocaleUrl, getRelativeLocaleUrl } from "astro:i18n";
 
 export const locales = ["en", "es"] as const;
 
@@ -31,6 +31,11 @@ export const localeUrl = (locale: Locale, path = ""): string => {
     url.pathname = `${url.pathname}/`;
   }
   return url.href;
+};
+
+export const localePath = (locale: Locale, path = ""): string => {
+  const url = getRelativeLocaleUrl(locale, path);
+  return url.endsWith("/") ? url : `${url}/`;
 };
 
 export const pathWithoutLocale = (pathname: string, locale: Locale): string => {

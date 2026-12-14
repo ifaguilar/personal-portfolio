@@ -4,13 +4,13 @@ Isaac Aguilar's portfolio site at https://isaacaguilar.dev: a one-page site in E
 
 ## Principles
 
-- **Static first:** pages are Astro components; interactivity is small TypeScript modules in Astro `<script>` tags, no UI framework.
+- **Static first:** pages are Astro components; interactivity is small TypeScript modules in Astro `<script>` tags; no UI framework (no React, no Base UI). Motion animates only what CSS can't, such as the dock highlight's spring.
 - **Content in files:** copy and structured content live in typed files next to their feature; MDX stays configured for future posts.
 - **Cheap to abuse-proof:** bot probes are 404'd by `netlify.toml` redirects and edge functions filter scanners and rate-limit before SSR runs.
 
 ## Tech stack
 
-Astro 7 (Netlify adapter, MDX, sitemap), TypeScript 7, Tailwind CSS 4, Astro Actions + Zod, Resend (email API), Netlify edge functions, oxlint, oxfmt, pnpm, Node 26.
+Astro 7 (Netlify adapter, MDX, sitemap), TypeScript 7, Tailwind CSS 4, Motion, Astro Actions + Zod, Resend (email API), Netlify edge functions, oxlint, oxfmt, pnpm, Node 26.
 
 ## Commands
 
@@ -31,15 +31,15 @@ Copy `.env.example` to `.env` for local work; the contact form needs the Resend 
 ```
 src/
   pages/              Astro file routes: `/` and `/es/` render the shared home page; 404, 500
-  features/<name>/    code grouped by feature, one folder per section
+  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav
   components/
-    layouts/          page layouts
+    layouts/          base-layout (head), page-layout (skip link, dock, main, footer slot)
     ui/               shared components; icons.ts maps Lucide icons, brand icons and logos
     scripts/          shared browser scripts, each exporting an init function
     copy/             shared UI copy, `en.ts` and `es.ts` (typed against `en.ts`)
   actions/            Astro Actions (contact form → Resend)
-  config/             site.ts (name, title, links), constants.ts (contact form)
-  lib/                i18n.ts (locales, locale URLs, copy picker)
+  config/             site.ts (name, title, links), sections.ts (section ids and icons), constants.ts (contact form)
+  lib/                i18n.ts (locales, locale URLs, copy picker), motion.ts (reduced motion, ease, spring)
 netlify/edge-functions/ bot filter and rate limit
 ```
 

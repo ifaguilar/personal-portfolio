@@ -1,0 +1,20 @@
+export const prefersReducedMotion = (): boolean =>
+  matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const easeOutQuint = { x1: 0.22, y1: 1, x2: 0.36, y2: 1 };
+
+export const ease = [
+  easeOutQuint.x1,
+  easeOutQuint.y1,
+  easeOutQuint.x2,
+  easeOutQuint.y2,
+] as const;
+
+export const spring = { type: "spring", stiffness: 380, damping: 34 } as const;
+
+export const instant = { duration: 0 } as const;
+
+export const durations = {
+  fade: 0.2,
+  menu: 0.22,
+} as const;

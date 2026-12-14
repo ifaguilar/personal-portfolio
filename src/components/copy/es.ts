@@ -4,10 +4,19 @@ import { site } from "@/config/site";
 export const es: Copy = {
   a11y: {
     newTab: "(se abre en una pestaña nueva)",
+    skip: "Saltar al contenido",
   },
   meta: {
     title: `${site.name} · ${site.jobTitle}`,
     description:
       "Isaac Aguilar, full‑stack software engineer en Tegucigalpa, Honduras (UTC−6), disponible para roles remotos.",
+  },
+  nav: {
+    top: "Volver arriba",
+    projects: "Proyectos",
+    experience: "Experiencia",
+    stack: "Tecnologías",
+    about: "Sobre mí",
+    contact: "Contacto",
   },
 };
