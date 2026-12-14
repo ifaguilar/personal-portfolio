@@ -22,11 +22,6 @@ export const site = {
   socialImage: "/og-image.png",
 } as const;
 
-export const projectLinkLabels = {
-  github: "GitHub",
-  website: "Website",
-} as const;
-
 export const navItems = [
   {
     href: "/#home",
