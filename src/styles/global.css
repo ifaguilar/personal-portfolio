@@ -108,6 +108,10 @@
   --container-page: 68rem;
   --container-page-wide: 76rem;
 
+  --spacing-dock: max(0.875rem, env(safe-area-inset-bottom));
+
+  --blur-float: 20px;
+
   --breakpoint-2xs: 22.5rem;
   --breakpoint-xs: 25rem;
   --breakpoint-3xl: 120rem;
