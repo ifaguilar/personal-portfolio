@@ -6,8 +6,8 @@ import {
   CONTACT_FORM_MAX_LENGTHS,
   CONTACT_FORM_MIN_LENGTHS,
   DEFAULT_SUBJECT,
-  NAME,
 } from "@/config/constants";
+import { site } from "@/config/site";
 
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
 
@@ -30,7 +30,7 @@ export const emails = {
       const subject = input.subject || DEFAULT_SUBJECT;
 
       const { data, error } = await resend.emails.send({
-        from: `${NAME} <${import.meta.env.RESEND_FROM_EMAIL}>`,
+        from: `${site.name} <${import.meta.env.RESEND_FROM_EMAIL}>`,
         to: [import.meta.env.RESEND_TO_EMAIL],
         replyTo: input.email,
         subject,

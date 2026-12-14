@@ -1,85 +1,135 @@
 ---
-import { JOB_TITLE, NAME, site } from "@/config/constants";
 import { Font } from "astro:assets";
+
+import { en } from "@/components/copy/en";
+import { es } from "@/components/copy/es";
+import { site } from "@/config/site";
+import {
+  defaultLocale,
+  localeUrl,
+  locales,
+  ogLocale,
+  pathWithoutLocale,
+  pick,
+  toLocale,
+} from "@/lib/i18n";
 import "@/styles/global.css";
 
 type Props = {
   title?: string;
   description?: string;
   socialImage?: string;
-}
+  translated?: boolean;
+};
+
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
 
 const {
-  title = site.title,
-  description = site.description,
+  title = copy.meta.title,
+  description = copy.meta.description,
   socialImage = site.socialImage,
+  translated = true,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const path = pathWithoutLocale(Astro.url.pathname, locale);
+const canonicalURL = localeUrl(locale, path);
 const socialImageURL = new URL(socialImage, Astro.site);
+const alternates = translated
+  ? locales.map((alternate) => ({
+      hreflang: alternate,
+      href: localeUrl(alternate, path),
+    }))
+  : [];
+const ogAlternates = translated
+  ? locales.filter((alternate) => alternate !== locale)
+  : [];
 
 const schemaData = {
-  	"@context": "https://schema.org",
-	"@type": "Person",
-	"name": NAME,
-	"jobTitle": JOB_TITLE,
-	"description": description,
-	"sameAs": [
-		import.meta.env.PUBLIC_LINKEDIN_URL,
-		import.meta.env.PUBLIC_GITHUB_URL
-		],
-	"url": String(Astro.site),
-}
-
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.jobTitle,
+  description,
+  sameAs: [site.linkedinUrl, site.githubUrl],
+  url: String(Astro.site),
+};
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<!-- Anti-FOUC theme script -->
-		<script is:inline>
-		(function () {
-			const storedTheme = localStorage.getItem('theme');
-			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			const isDark = storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
-			document.documentElement.classList.toggle('dark', isDark);
-		})();
-		</script>
+<html lang={locale}>
+  <head>
+    <script is:inline>
+      (function () {
+        const storedTheme = localStorage.getItem("theme");
+        const prefersDark = window.matchMedia(
+          "(prefers-color-scheme: dark)",
+        ).matches;
+        const isDark =
+          storedTheme === "dark" || (storedTheme !== "light" && prefersDark);
+        document.documentElement.classList.toggle("dark", isDark);
+      })();
+    </script>
 
-		<meta charset="utf-8" />
-		<Font cssVariable="--font-outfit" preload />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
+    <meta charset="utf-8" />
+    <Font cssVariable="--font-outfit" preload />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
 
-		<!-- SEO -->
-		<title>{title}</title>
-		<meta name="title" content={title} />
-		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalURL} />
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    {
+      alternates.map(({ hreflang, href }) => (
+        <link rel="alternate" hreflang={hreflang} href={href} />
+      ))
+    }
+    {
+      translated && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={localeUrl(defaultLocale, path)}
+        />
+      )
+    }
 
-		<!-- Open Graph -->
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content={socialImageURL} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {
+      ogAlternates.map((alternate) => (
+        <meta property="og:locale:alternate" content={ogLocale[alternate]} />
+      ))
+    }
 
-		<!-- X (Twitter) -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:url" content={canonicalURL} />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalURL} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
 
-		<!-- Sitemap -->
-  		<link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-		<!-- JSON-LD -->
-		<script type="application/ld+json" is:inline set:html={JSON.stringify(schemaData)} />
-	</head>
-	<body class="relative isolate bg-page font-sans text-fg antialiased selection:bg-mid/25">
-		<slot />
-	</body>
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(schemaData)}
+    />
+  </head>
+  <body
+    class="relative isolate bg-page font-sans text-fg antialiased selection:bg-mid/25"
+  >
+    <slot />
+  </body>
 </html>
