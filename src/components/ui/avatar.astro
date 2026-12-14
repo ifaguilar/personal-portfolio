@@ -1,0 +1,28 @@
+---
+import { Image } from "astro:assets";
+import avatar from "@/assets/avatar.jpg";
+
+const pixels = { md: 48, lg: 56 } as const;
+
+type Props = {
+  size: keyof typeof pixels;
+  loading?: "eager" | "lazy";
+  class?: string;
+};
+
+const { size, loading = "lazy", class: className } = Astro.props;
+---
+
+<Image
+  src={avatar}
+  alt=""
+  width={pixels[size]}
+  height={pixels[size]}
+  densities={[1, 2]}
+  loading={loading}
+  class:list={[
+    "rounded-full object-cover shadow-raised",
+    size === "md" ? "size-12" : "size-14",
+    className,
+  ]}
+/>

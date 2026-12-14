@@ -1,0 +1,59 @@
+---
+import Chip from "@/components/ui/chip.astro";
+import Icon from "@/components/ui/icon.astro";
+import InfoHeader from "@/components/ui/info-header.astro";
+import Panel from "@/components/ui/panel.astro";
+import Surface from "@/components/ui/surface.astro";
+import Tag from "@/components/ui/tag.astro";
+import TagList from "@/components/ui/tag-list.astro";
+import Tile from "@/components/ui/tile.astro";
+import reactDark from "@/assets/logos/react-dark.svg";
+import reactLight from "@/assets/logos/react-light.svg";
+import typescript from "@/assets/logos/typescript.svg";
+---
+
+<section id="surfaces" class="flex flex-col gap-4">
+  <h2 class="text-xl font-semibold">Panel, Surface, InfoHeader, Tile</h2>
+  <Panel data-cmp="panel" class="grid gap-2 sm:grid-cols-2">
+    <Surface data-cmp="surface" class="p-4">
+      <InfoHeader icon="graduation-cap" label="Education" />
+      <p class="mt-4 font-semibold">B.S. in Computer Science</p>
+    </Surface>
+    <Surface data-cmp="hours" class="p-4">
+      <InfoHeader icon="clock" label="Working hours">
+        <p class="font-medium">9 AM – 5 PM · UTC−6</p>
+      </InfoHeader>
+    </Surface>
+    <Surface as="p" class="flex items-start gap-3 px-4 py-3 text-muted">
+      Surface as a paragraph.
+    </Surface>
+    <Surface class="flex items-center gap-3 p-4">
+      <InfoHeader icon="mail" label="Email" class="flex-1">
+        <a href="#surfaces">hello@isaacaguilar.dev</a>
+        <Icon slot="end" name="arrow-up-right" class="size-3.5 text-muted" />
+      </InfoHeader>
+    </Surface>
+  </Panel>
+  <div data-cmp="tiles" class="flex items-center gap-4">
+    <Tile icon="graduation-cap" />
+    <Tile icon="check" size="lg" tone="success" />
+    <Tile icon="circle-exclamation-point" size="lg" tone="danger" />
+    <div class="bg-recess shadow-recess h-10 w-32 rounded-sm"></div>
+  </div>
+</section>
+
+<section id="tags" class="flex flex-col gap-4">
+  <h2 class="text-xl font-semibold">Tag, TagList, Chip</h2>
+  <Panel data-cmp="bento" as="article" variant="bento" style={{ "--project": "var(--color-red-600)" }}>
+    <div class="flex flex-col gap-3 p-4">
+      <Tag dot>Entertainment</Tag>
+      <TagList tags={["TanStack Start", "React", "TypeScript"]} />
+    </div>
+  </Panel>
+  <ul data-cmp="chips" class="flex flex-wrap gap-2">
+    <Chip image={typescript}>TypeScript</Chip>
+    <Chip image={{ light: reactLight, dark: reactDark }}>React</Chip>
+    <Chip logo="express">Express</Chip>
+    <Chip icon="globe">REST APIs</Chip>
+  </ul>
+</section>

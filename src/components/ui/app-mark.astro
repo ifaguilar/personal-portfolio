@@ -1,0 +1,29 @@
+---
+import { Image } from "astro:assets";
+
+type Props =
+  | { image: ImageMetadata; initials?: never; from?: never; to?: never }
+  | { initials: string; from: string; to: string; image?: never };
+
+const { image, initials, from, to } = Astro.props;
+---
+
+{
+  image !== undefined ? (
+    <Image
+      src={image}
+      alt=""
+      width={40}
+      height={40}
+      class="grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg shadow-raised"
+    />
+  ) : (
+    <span
+      class="grid size-10 shrink-0 place-items-center rounded-lg bg-linear-to-b/srgb from-(--c1) to-(--c2) text-sm/normal font-semibold text-white shadow-raised"
+      style={{ "--c1": from, "--c2": to }}
+      aria-hidden="true"
+    >
+      {initials}
+    </span>
+  )
+}

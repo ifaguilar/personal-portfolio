@@ -1,0 +1,14 @@
+---
+import Tag from "@/components/ui/tag.astro";
+
+type Props = {
+  tags: readonly string[];
+  class?: string;
+};
+
+const { tags, class: className } = Astro.props;
+---
+
+<ul class:list={["flex flex-wrap gap-2", className]}>
+  {tags.map((tag) => <Tag as="li">{tag}</Tag>)}
+</ul>
