@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 
 import { en } from "@/components/copy/en";
+import IconSprite from "@/components/ui/icon-sprite.astro";
 import { es } from "@/components/copy/es";
 import { site } from "@/config/site";
 import {
@@ -130,6 +131,12 @@ const schemaData = {
   <body
     class="relative isolate bg-page font-sans text-fg antialiased selection:bg-mid/25"
   >
+    <IconSprite />
     <slot />
+    <script>
+      import { initTooltips } from "@/components/scripts/tooltips";
+
+      initTooltips();
+    </script>
   </body>
 </html>

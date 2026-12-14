@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:showcase": "SHOWCASE=1 astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "astro sync && oxlint",

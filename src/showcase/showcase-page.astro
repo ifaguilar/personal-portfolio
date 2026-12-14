@@ -1,0 +1,100 @@
+---
+import BaseLayout from "@/components/layouts/base-layout.astro";
+import Icon from "@/components/ui/icon.astro";
+import IconSlot from "@/components/ui/icon-slot.astro";
+import { icons, logos } from "@/components/ui/icons";
+import type { IconName, LogoName } from "@/components/ui/icons";
+
+const iconNames = Object.keys(icons).filter((name): name is IconName =>
+  Object.hasOwn(icons, name),
+);
+const logoNames = Object.keys(logos).filter((name): name is LogoName =>
+  Object.hasOwn(logos, name),
+);
+const sizes = ["size-4", "size-5", "size-6"];
+---
+
+<BaseLayout title="Showcase" translated={false}>
+  <main class="mx-auto flex max-w-page flex-col gap-12 px-4 py-12 sm:px-8">
+    <h1 class="text-heading font-semibold tracking-tight">Showcase</h1>
+
+    <section id="icons" class="flex flex-col gap-4">
+      <h2 class="text-xl font-semibold">Icon</h2>
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {
+          iconNames.map((name) => (
+            <li class="flex items-center gap-3 text-muted" data-icon={name}>
+              {sizes.map((size) => (
+                <Icon name={name} class={size} />
+              ))}
+              <span class="text-sm">{name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="logos" class="flex flex-col gap-4">
+      <h2 class="text-xl font-semibold">Icon (logo)</h2>
+      <ul class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {
+          logoNames.map((logo) => (
+            <li class="flex items-center gap-3 text-fg" data-logo={logo}>
+              <Icon logo={logo} class="size-5" />
+              <span class="text-sm text-muted">{logo}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section id="icon-slot" class="flex flex-col gap-4">
+      <h2 class="text-xl font-semibold">IconSlot</h2>
+      <ul class="flex flex-col gap-2 text-sm text-muted">
+        <li class="flex items-center gap-2">
+          <IconSlot><Icon name="mail" class="size-4" /></IconSlot>
+          Icon at 16 px
+        </li>
+        <li class="flex items-center gap-2">
+          <IconSlot><Icon logo="docker" class="size-4" /></IconSlot>
+          Logo at 16 px
+        </li>
+        <li class="flex items-center gap-2">
+          <IconSlot><Icon name="check" class="size-3" /></IconSlot>
+          Smaller icon, centred in the slot
+        </li>
+      </ul>
+    </section>
+
+    <section id="tooltips" class="flex flex-col gap-4">
+      <h2 class="text-xl font-semibold">Tooltip</h2>
+      <div class="flex gap-4 pt-12">
+        <button
+          type="button"
+          class="inline-grid size-10 place-items-center rounded-full bg-l2-hi text-muted shadow-raised"
+          aria-label="Copy email"
+          data-tip
+        >
+          <Icon name="copy" class="size-4" />
+        </button>
+        <button
+          type="button"
+          class="inline-grid size-10 place-items-center rounded-full bg-l2-hi text-muted shadow-raised"
+          aria-label="Theme"
+          data-tip
+          data-tip-label="Theme: system"
+        >
+          <Icon name="monitor" class="size-4" />
+        </button>
+        <a
+          href="#tooltips"
+          class="inline-grid size-10 place-items-center rounded-full bg-l2-hi text-muted shadow-raised"
+          aria-label="GitHub"
+          data-tip
+        >
+          <Icon name="github" class="size-4" />
+        </a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

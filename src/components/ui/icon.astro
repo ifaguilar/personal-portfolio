@@ -1,0 +1,15 @@
+---
+import type { IconName, LogoName } from "@/components/ui/icons";
+
+type Props = { class: string } & (
+  | { name: IconName; logo?: never }
+  | { logo: LogoName; name?: never }
+);
+
+const { class: className, name, logo } = Astro.props;
+const href = name ? `#i-${name}` : `#logo-${logo}`;
+---
+
+<svg class:list={["shrink-0", className]} aria-hidden="true">
+  <use href={href}></use>
+</svg>
