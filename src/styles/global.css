@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant motion-ok (&:where(.motion-ok *));
 
 :root {
   --page: var(--color-neutral-50);

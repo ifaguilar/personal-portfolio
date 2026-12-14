@@ -1,14 +1,12 @@
 ---
 import PageLayout from "@/components/layouts/page-layout.astro";
-import { homeSectionId, sections } from "@/config/sections";
-import { site } from "@/config/site";
+import { sections } from "@/config/sections";
 import Footer from "@/features/footer/footer.astro";
+import HeroSection from "@/features/hero/hero-section.astro";
 ---
 
 <PageLayout>
-  <section id={homeSectionId} class="min-h-svh">
-    <h1>{site.name}</h1>
-  </section>
+  <HeroSection />
   {sections.map(({ id }) => <section id={id} class="min-h-svh" />)}
   <Footer slot="footer" />
 </PageLayout>

@@ -18,3 +18,16 @@ export const durations = {
   fade: 0.2,
   menu: 0.22,
 } as const;
+
+export const heroEntrance = {
+  y: 14,
+  duration: 0.55,
+  stagger: 0.06,
+  startDelay: 0.1,
+} as const;
+
+export const motionOkClass = "motion-ok";
+
+export const motionReadyAttribute = "data-motion-ready";
+
+export const motionFailSafeMs = 3000;
