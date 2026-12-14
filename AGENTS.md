@@ -17,8 +17,9 @@ Astro 7 (Netlify adapter, MDX, sitemap), TypeScript 7, Tailwind CSS 4, Astro Act
 ```bash
 pnpm dev            # dev server on http://localhost:3000
 pnpm build
+pnpm build:showcase # adds the /showcase component page; never deployed
 pnpm preview
-pnpm lint           # runs astro sync first, includes type checking
+pnpm lint           # runs astro sync first; type-checks .ts files, not .astro
 pnpm lint:fix
 pnpm format
 pnpm format:check
@@ -34,10 +35,13 @@ src/
   features/<name>/    code grouped by feature, one folder per section
   components/
     layouts/          page layouts
+    ui/               shared components; icons.ts maps Lucide icons, brand icons and logos
+    scripts/          shared browser scripts, each exporting an init function
     copy/             shared UI copy, `en.ts` and `es.ts` (typed against `en.ts`)
   actions/            Astro Actions (contact form → Resend)
   config/             site.ts (name, title, links), constants.ts (contact form)
   lib/                i18n.ts (locales, locale URLs, copy picker)
+  showcase/           component page, routed only by build:showcase
 netlify/edge-functions/ bot filter and rate limit
 ```
 

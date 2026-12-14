@@ -1,0 +1,25 @@
+---
+import { isLucideIconName, lucideIcons } from "@/components/ui/icons";
+import type { IconName, LogoName } from "@/components/ui/icons";
+
+type Props = { class: string } & (
+  | { name: IconName; logo?: never }
+  | { logo: LogoName; name?: never }
+);
+
+const { class: className, name, logo } = Astro.props;
+const classes = `shrink-0 ${className}`;
+const LucideIcon =
+  name !== undefined && isLucideIconName(name) ? lucideIcons[name] : null;
+const href = logo === undefined ? `#i-${name}` : `#logo-${logo}`;
+---
+
+{
+  LucideIcon ? (
+    <LucideIcon class={classes} />
+  ) : (
+    <svg class={classes} aria-hidden="true">
+      <use href={href} />
+    </svg>
+  )
+}

@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:showcase": "SHOWCASE=1 astro build",
     "preview": "astro preview",
     "astro": "astro",
     "lint": "astro sync && oxlint",
@@ -20,6 +21,7 @@
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/netlify": "^8.2.15",
     "@astrojs/sitemap": "^3.7.8",
+    "@lucide/astro": "1.91.0",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "resend": "^6.44.0",
