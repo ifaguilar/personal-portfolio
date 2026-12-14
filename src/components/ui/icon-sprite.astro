@@ -1,5 +1,5 @@
 ---
-import { icons, logos } from "@/components/ui/icons";
+import { brandIcons, logos } from "@/components/ui/icons";
 ---
 
 <svg class="absolute size-0 overflow-hidden" aria-hidden="true">
@@ -22,7 +22,7 @@ import { icons, logos } from "@/components/ui/icons";
     ))
   }
   {
-    Object.entries(icons).map(([name, body]) => (
+    Object.entries(brandIcons).map(([name, body]) => (
       <symbol
         id={`i-${name}`}
         viewBox="0 0 24 24"

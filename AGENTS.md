@@ -35,7 +35,7 @@ src/
   features/<name>/    code grouped by feature, one folder per section
   components/
     layouts/          page layouts
-    ui/               shared components; icon sprite data in icons.ts
+    ui/               shared components; icons.ts maps Lucide icons, brand icons and logos
     scripts/          shared browser scripts, each exporting an init function
     copy/             shared UI copy, `en.ts` and `es.ts` (typed against `en.ts`)
   actions/            Astro Actions (contact form → Resend)

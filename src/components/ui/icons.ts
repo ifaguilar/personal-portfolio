@@ -1,48 +1,66 @@
-export const icons = {
-  "arrow-up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
-  "send-horizontal":
-    '<path d="M3.714 3.048a.498.498 0 0 0-.683.627l2.843 7.627a2 2 0 0 1 0 1.396l-2.842 7.627a.498.498 0 0 0 .682.627l18-8.5a.5.5 0 0 0 0-.904z"/><path d="M6 12h16"/>',
-  download:
-    '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/>',
-  mail: '<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>',
-  pin: '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
-  globe:
-    '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
-  bot: '<path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/>',
-  prompt:
-    '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M13 8H7"/><path d="M17 12H7"/>',
-  database:
-    '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
-  workflow:
-    '<rect width="8" height="8" x="3" y="3" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect width="8" height="8" x="13" y="13" rx="2"/>',
-  plug: '<path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/>',
-  clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
-  user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
-  briefcase:
-    '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
-  grid: '<rect width="7" height="7" x="3" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="3" rx="1.5"/><rect width="7" height="7" x="14" y="14" rx="1.5"/><rect width="7" height="7" x="3" y="14" rx="1.5"/>',
-  layers:
-    '<path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/>',
-  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>',
-  moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
-  monitor:
-    '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8m-4-4v4"/>',
-  copy: '<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
-  check: '<path d="M20 6 9 17l-5-5"/>',
-  "circle-alert":
-    '<circle cx="12" cy="12" r="10"/><path d="M12 8v4"/><path d="M12 16h.01"/>',
-  x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
-  graduation:
-    '<path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/>',
-  languages:
-    '<path d="m5 8 6 6m-7 0 6-6 2-3M2 5h12M7 2h1m14 20-5-10-5 10m2-4h6"/>',
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Bot from "@lucide/astro/icons/bot";
+import Briefcase from "@lucide/astro/icons/briefcase";
+import Check from "@lucide/astro/icons/check";
+import CircleExclamationPoint from "@lucide/astro/icons/circle-exclamation-point";
+import Clock from "@lucide/astro/icons/clock";
+import Copy from "@lucide/astro/icons/copy";
+import Database from "@lucide/astro/icons/database";
+import Download from "@lucide/astro/icons/download";
+import Globe from "@lucide/astro/icons/globe";
+import GraduationCap from "@lucide/astro/icons/graduation-cap";
+import Image from "@lucide/astro/icons/image";
+import Languages from "@lucide/astro/icons/languages";
+import Layers from "@lucide/astro/icons/layers";
+import LayoutGrid from "@lucide/astro/icons/layout-grid";
+import Mail from "@lucide/astro/icons/mail";
+import MapPin from "@lucide/astro/icons/map-pin";
+import MessageSquareText from "@lucide/astro/icons/message-square-text";
+import Monitor from "@lucide/astro/icons/monitor";
+import Moon from "@lucide/astro/icons/moon";
+import Plug from "@lucide/astro/icons/plug";
+import Search from "@lucide/astro/icons/search";
+import SendHorizontal from "@lucide/astro/icons/send-horizontal";
+import Sun from "@lucide/astro/icons/sun";
+import User from "@lucide/astro/icons/user";
+import Workflow from "@lucide/astro/icons/workflow";
+import X from "@lucide/astro/icons/x";
+
+export const lucideIcons = {
+  "arrow-up-right": ArrowUpRight,
+  "send-horizontal": SendHorizontal,
+  download: Download,
+  mail: Mail,
+  "map-pin": MapPin,
+  globe: Globe,
+  bot: Bot,
+  "message-square-text": MessageSquareText,
+  database: Database,
+  workflow: Workflow,
+  plug: Plug,
+  clock: Clock,
+  user: User,
+  briefcase: Briefcase,
+  "layout-grid": LayoutGrid,
+  layers: Layers,
+  sun: Sun,
+  moon: Moon,
+  monitor: Monitor,
+  copy: Copy,
+  check: Check,
+  "circle-exclamation-point": CircleExclamationPoint,
+  x: X,
+  "graduation-cap": GraduationCap,
+  languages: Languages,
+  image: Image,
+  search: Search,
+};
+
+export const brandIcons = {
   github:
     '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/><path d="M9 18c-4.51 2-5-2-8-2"/>',
   linkedin:
     '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
-  image:
-    '<rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>',
-  search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
 } as const;
 
 export const logos = {
@@ -84,6 +102,13 @@ export const logos = {
   },
 } as const;
 
-export type IconName = keyof typeof icons;
+export type LucideIconName = keyof typeof lucideIcons;
+
+export type BrandIconName = keyof typeof brandIcons;
+
+export type IconName = LucideIconName | BrandIconName;
 
 export type LogoName = keyof typeof logos;
+
+export const isLucideIconName = (name: string): name is LucideIconName =>
+  Object.hasOwn(lucideIcons, name);
