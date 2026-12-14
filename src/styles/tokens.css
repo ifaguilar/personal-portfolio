@@ -7,7 +7,7 @@
   --raised: oklch(1 0 0);
   --float: oklch(1 0 0 / 0.78);
   --fg: oklch(0.145 0 0);
-  --muted: oklch(0.439 0 0);
+  --muted: oklch(0.44 0 0);
   --brand: oklch(0.501 0.28 263.82);
   --on-brand: oklch(1 0 0);
   --danger: oklch(0.577 0.215 27.33);
@@ -31,10 +31,10 @@
 .dark {
   --page: oklch(0.145 0 0);
   --panel: oklch(0.205 0 0);
-  --l2: oklch(0.239 0 0);
+  --l2: oklch(0.24 0 0);
   --l2-hi: oklch(1 0 0 / 0.07);
   --l2-hover: oklch(1 0 0 / 0.1);
-  --raised: oklch(0.239 0 0);
+  --raised: oklch(0.24 0 0);
   --float: oklch(0.205 0 0 / 0.72);
   --fg: oklch(1 0 0);
   --muted: oklch(0.715 0 0);
