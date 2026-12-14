@@ -1,0 +1,17 @@
+---
+import Panel from "@/components/ui/panel.astro";
+import Section from "@/components/ui/section.astro";
+import { en } from "@/features/tech-stack/copy/en";
+import { es } from "@/features/tech-stack/copy/es";
+import { stackGroups } from "@/features/tech-stack/data/stack";
+import StackGroup from "@/features/tech-stack/stack-group.astro";
+import { pick, toLocale } from "@/lib/i18n";
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<Section id="stack" title={copy.title} lead={copy.lead}>
+  <Panel variant="bento" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+    {stackGroups.map((group) => <StackGroup group={group} />)}
+  </Panel>
+</Section>

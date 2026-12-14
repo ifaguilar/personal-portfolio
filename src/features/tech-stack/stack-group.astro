@@ -1,0 +1,22 @@
+---
+import Chip from "@/components/ui/chip.astro";
+import Surface from "@/components/ui/surface.astro";
+import { en } from "@/features/tech-stack/copy/en";
+import { es } from "@/features/tech-stack/copy/es";
+import type { StackGroup } from "@/features/tech-stack/types";
+import { pick, toLocale } from "@/lib/i18n";
+
+type Props = {
+  group: StackGroup;
+};
+
+const { group } = Astro.props;
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<Surface class="p-5">
+  <h3 class="font-semibold">{copy.groups[group.id]}</h3>
+  <ul class="mt-4 flex flex-wrap gap-2">
+    {group.items.map(({ name, ...item }) => <Chip {...item}>{name}</Chip>)}
+  </ul>
+</Surface>

@@ -5,16 +5,17 @@ import ExperienceSection from "@/features/experience/experience-section.astro";
 import Footer from "@/features/footer/footer.astro";
 import HeroSection from "@/features/hero/hero-section.astro";
 import ProjectsSection from "@/features/projects/projects-section.astro";
+import TechStackSection from "@/features/tech-stack/tech-stack-section.astro";
 
-const placeholders = sections.filter(
-  ({ id }) => id !== "projects" && id !== "experience",
-);
+const builtSections = new Set(["projects", "experience", "stack"]);
+const placeholders = sections.filter(({ id }) => !builtSections.has(id));
 ---
 
 <PageLayout>
   <HeroSection />
   <ProjectsSection />
   <ExperienceSection />
+  <TechStackSection />
   {placeholders.map(({ id }) => <section id={id} class="min-h-svh" />)}
   <Footer slot="footer" />
 </PageLayout>
