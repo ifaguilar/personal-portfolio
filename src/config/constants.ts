@@ -1,7 +1,3 @@
-export const NAME = "Isaac Aguilar";
-
-export const JOB_TITLE = "Software Engineer & Full Stack Developer";
-
 export const DEFAULT_SUBJECT = "New Portfolio Contact";
 
 export const CONTACT_FORM_MAX_LENGTHS = {
@@ -14,10 +10,4 @@ export const CONTACT_FORM_MAX_LENGTHS = {
 export const CONTACT_FORM_MIN_LENGTHS = {
   fullName: 2,
   message: 10,
-} as const;
-
-export const site = {
-  title: `${NAME} | ${JOB_TITLE}`,
-  description: "Portfolio and projects by Isaac Aguilar.",
-  socialImage: "/og-image.png",
 } as const;

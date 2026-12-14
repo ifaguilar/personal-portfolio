@@ -30,17 +30,19 @@ Copy `.env.example` to `.env` for local work; the contact form needs the Resend 
 
 ```
 src/
-  pages/              Astro file routes (index, 404, 500)
+  pages/              Astro file routes: `/` and `/es/` render the shared home page; 404, 500
   features/<name>/    code grouped by feature, one folder per section
   components/
     layouts/          page layouts
+    copy/             shared UI copy, `en.ts` and `es.ts` (typed against `en.ts`)
   actions/            Astro Actions (contact form → Resend)
-  config/constants.ts site-wide constants and nav/contact items
+  config/             site.ts (name, title, links), constants.ts (contact form)
+  lib/                i18n.ts (locales, locale URLs, copy picker)
 netlify/edge-functions/ bot filter and rate limit
 ```
 
 ## Conventions
 
-- Named constants, strings included, live in `config/constants.ts` or the feature's `constants/`.
+- Named constants live in `config/` or the feature's `constants/`; UI copy lives in per-language files (`copy/en.ts`, `copy/es.ts`), never inline.
 - Env vars are declared in `src/env.d.ts`; only `PUBLIC_` ones reach the client.
 - Import from `src` through the `@/` alias.
