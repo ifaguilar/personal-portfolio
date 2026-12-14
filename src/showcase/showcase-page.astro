@@ -1,5 +1,9 @@
 ---
 import BaseLayout from "@/components/layouts/base-layout.astro";
+import Backdrop from "@/components/ui/backdrop.astro";
+import Container from "@/components/ui/container.astro";
+import DisplayHeading from "@/components/ui/display-heading.astro";
+import Section from "@/components/ui/section.astro";
 import Icon from "@/components/ui/icon.astro";
 import IconSlot from "@/components/ui/icon-slot.astro";
 import { brandIcons, logos, lucideIcons } from "@/components/ui/icons";
@@ -19,7 +23,37 @@ const sizes = ["size-4", "size-5", "size-6"];
 ---
 
 <BaseLayout title="Showcase" translated={false}>
-  <main class="mx-auto flex max-w-page flex-col gap-12 px-4 py-12 sm:px-8">
+  <main>
+    <section id="hero-demo" class="relative isolate flex min-h-svh items-center">
+      <Backdrop variant="hero" />
+      <Container class="pt-12 pb-32 sm:pt-16">
+        <div class="flex flex-col items-start gap-6">
+          <DisplayHeading
+          title="Isaac Aguilar"
+          subtitle="Full‑stack software engineer designing, building and shipping web products."
+        />
+        </div>
+      </Container>
+    </section>
+
+    <Section
+      id="section-demo"
+      title="Projects"
+      lead="Products I designed, built and shipped."
+    >
+      <p class="text-muted">Section without a backdrop.</p>
+    </Section>
+
+    <Section
+      id="contact-demo"
+      title="Contact"
+      lead="Hiring remotely? Let's talk."
+      backdrop
+    >
+      <div class="h-96"></div>
+    </Section>
+
+    <Container class="flex flex-col gap-12 py-12">
     <h1 class="text-heading font-semibold tracking-tight">Showcase</h1>
 
     <section id="icons" class="flex flex-col gap-4">
@@ -100,5 +134,6 @@ const sizes = ["size-4", "size-5", "size-6"];
         </a>
       </div>
     </section>
+    </Container>
   </main>
 </BaseLayout>
