@@ -105,9 +105,12 @@
   --text-heading-lg--line-height: 1.1;
   --text-display: 7.5rem;
   --text-display--line-height: 1;
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1.5;
 
   --container-page: 68rem;
   --container-page-wide: 76rem;
+  --container-mock-screen: min(88%, 34rem);
 
   --spacing-dock: max(0.875rem, env(safe-area-inset-bottom));
 

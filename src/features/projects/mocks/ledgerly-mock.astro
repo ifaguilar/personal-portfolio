@@ -1,0 +1,52 @@
+---
+import MiniStat from "@/features/projects/mocks/mini-stat.astro";
+import MockLabel from "@/features/projects/mocks/mock-label.astro";
+import MockPill from "@/features/projects/mocks/mock-pill.astro";
+
+const line =
+  "M0 48 L20 42 L40 45 L60 33 L80 36 L100 24 L120 28 L140 17 L160 21 L180 10 L200 6";
+const stats = [
+  { label: "Rent", value: "32%" },
+  { label: "Food", value: "18%" },
+  { label: "Saved", value: "24%" },
+];
+---
+
+<div class="p-4">
+  <div class="flex items-end justify-between">
+    <div>
+      <MockLabel as="p">Total balance</MockLabel>
+      <p class="text-xl font-semibold tabular-nums">$24,380.12</p>
+    </div>
+    <MockPill tone="emerald">+4.2%</MockPill>
+  </div>
+  <svg
+    viewBox="0 0 200 60"
+    class="mt-3 h-16 w-full"
+    preserveAspectRatio="none"
+    aria-hidden="true"
+  >
+    <defs>
+      <linearGradient id="ledgerly-area" x1="0" y1="0" x2="0" y2="1">
+        <stop
+          offset="0"
+          stop-opacity=".35"
+          style={{ "stop-color": "var(--color-emerald-500)" }}></stop>
+        <stop
+          offset="1"
+          stop-opacity="0"
+          style={{ "stop-color": "var(--color-emerald-500)" }}></stop>
+      </linearGradient>
+    </defs>
+    <path d={`${line} L200 60 L0 60Z`} fill="url(#ledgerly-area)"></path>
+    <path
+      d={line}
+      fill="none"
+      class="stroke-emerald-500"
+      stroke-width="2"
+      vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <div class="mt-3 grid grid-cols-3 gap-2">
+    {stats.map((stat) => <MiniStat {...stat} />)}
+  </div>
+</div>

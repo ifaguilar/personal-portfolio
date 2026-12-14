@@ -1,0 +1,30 @@
+<div
+  aria-hidden="true"
+  class="well relative h-60 overflow-hidden rounded-surface shadow-recess before:absolute before:inset-0 before:opacity-0 before:transition-opacity before:duration-300 before:ease-out-quint group-hover:before:opacity-100 md:h-80"
+>
+  <div
+    class="absolute top-10 -bottom-8 left-1/2 w-mock-screen -translate-x-1/2 overflow-hidden rounded-xl bg-raised text-fg shadow-floating motion-safe:transition-transform motion-safe:duration-300 motion-safe:ease-out-quint md:top-14 motion-safe:group-hover:-translate-y-1.5"
+  >
+    <slot />
+  </div>
+</div>
+
+<style>
+  .well {
+    background:
+      radial-gradient(
+        75% 95% at 50% 0%,
+        color-mix(in srgb, var(--project) 60%, transparent),
+        transparent 75%
+      ),
+      var(--recess-fill);
+  }
+
+  .well::before {
+    background: radial-gradient(
+      80% 100% at 50% 0%,
+      color-mix(in srgb, var(--project) 45%, transparent),
+      transparent 78%
+    );
+  }
+</style>
