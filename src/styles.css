@@ -1,8 +1,0 @@
-@import "tailwindcss";
-@import "@fontsource-variable/outfit";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --font-sans: "Outfit Variable", sans-serif;
-}

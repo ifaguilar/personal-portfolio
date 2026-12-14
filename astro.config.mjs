@@ -4,7 +4,7 @@ import mdx from "@astrojs/mdx";
 import netlify from "@astrojs/netlify";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 export default defineConfig({
   server: {
@@ -18,6 +18,17 @@ export default defineConfig({
       },
     },
   },
+  fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: "Outfit",
+      cssVariable: "--font-outfit",
+      weights: ["300 800"],
+      styles: ["normal"],
+      subsets: ["latin"],
+      fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
+    },
+  ],
   integrations: [mdx(), sitemap()],
   adapter: netlify(),
   site: "https://isaacaguilar.dev",

@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --page: oklch(0.985 0 0);
+  --panel: oklch(1 0 0);
+  --l2: oklch(0.97 0 0);
+  --l2-hi: oklch(1 0 0);
+  --l2-hover: oklch(0.97 0 0);
+  --raised: oklch(1 0 0);
+  --float: oklch(1 0 0 / 0.78);
+  --fg: oklch(0.145 0 0);
+  --muted: oklch(0.44 0 0);
+  --brand: oklch(0.501 0.28 263.82);
+  --on-brand: oklch(1 0 0);
+  --danger: oklch(0.577 0.215 27.33);
+  --danger-fill: oklch(0.637 0.208 25.33 / 0.09);
+  --success: oklch(0.508 0.105 165.61);
+  --mid: oklch(0.615 0.211 256.1);
+  --hairline: oklch(0 0 0 / 0.08);
+  --ring: oklch(0 0 0 / 0.08);
+  --hl: oklch(1 0 0);
+  --recess-fill: oklch(0 0 0 / 0.035);
+  --recess-shade: oklch(0 0 0 / 0.08);
+  --lift-1:
+    0 1px 2px oklch(0 0 0 / 0.04), 0 10px 28px -12px oklch(0 0 0 / 0.12);
+  --lift-2: 0 1px 2px oklch(0 0 0 / 0.05);
+  --lift-3:
+    0 2px 6px oklch(0 0 0 / 0.06), 0 24px 48px -16px oklch(0 0 0 / 0.24);
+  --neutral-fill: oklch(0.715 0 0);
+  color-scheme: light;
+}
+
+.dark {
+  --page: oklch(0.145 0 0);
+  --panel: oklch(0.205 0 0);
+  --l2: oklch(0.24 0 0);
+  --l2-hi: oklch(1 0 0 / 0.07);
+  --l2-hover: oklch(1 0 0 / 0.1);
+  --raised: oklch(0.24 0 0);
+  --float: oklch(0.205 0 0 / 0.72);
+  --fg: oklch(1 0 0);
+  --muted: oklch(0.715 0 0);
+  --brand: oklch(0.758 0.153 231.09);
+  --on-brand: oklch(0.145 0 0);
+  --danger: oklch(0.711 0.166 22.22);
+  --danger-fill: oklch(0.711 0.166 22.22 / 0.1);
+  --success: oklch(0.6959 0.1491 162.48);
+  --hairline: oklch(1 0 0 / 0.08);
+  --ring: oklch(0 0 0 / 0.55);
+  --hl: oklch(1 0 0 / 0.07);
+  --recess-fill: oklch(0 0 0 / 0.28);
+  --recess-shade: oklch(0 0 0 / 0.55);
+  --lift-1: 0 1px 2px oklch(0 0 0 / 0.4), 0 10px 28px -12px oklch(0 0 0 / 0.6);
+  --lift-2: 0 1px 2px oklch(0 0 0 / 0.3);
+  --lift-3: 0 2px 6px oklch(0 0 0 / 0.4), 0 24px 48px -16px oklch(0 0 0 / 0.75);
+  --neutral-fill: oklch(0.556 0 0);
+  color-scheme: dark;
+}
+
+:root,
+.dark {
+  --edge: 0 0 0 0.5px var(--ring), inset 0 0.5px 0 var(--hl);
+  --recess: inset 0 1px 2px var(--recess-shade), 0 0 0 0.5px var(--ring);
+}
+
+@theme inline {
+  --font-sans: var(--font-outfit);
+
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-l2: var(--l2);
+  --color-l2-hi: var(--l2-hi);
+  --color-l2-hover: var(--l2-hover);
+  --color-raised: var(--raised);
+  --color-float: var(--float);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-mid: var(--mid);
+  --color-danger: var(--danger);
+  --color-danger-fill: var(--danger-fill);
+  --color-success: var(--success);
+  --color-hairline: var(--hairline);
+  --color-neutral-fill: var(--neutral-fill);
+  --color-recess: var(--recess-fill);
+
+  --shadow-edge: var(--edge);
+  --shadow-panel: var(--edge), var(--lift-1);
+  --shadow-raised: var(--edge), var(--lift-2);
+  --shadow-floating: var(--edge), var(--lift-3);
+  --shadow-recess: var(--recess);
+}
+
+@theme {
+  --radius-panel: 1.75rem;
+  --radius-surface: 1.25rem;
+
+  --text-heading: 1.75rem;
+  --text-heading--line-height: 1.15;
+  --text-heading-lg: 2.5rem;
+  --text-heading-lg--line-height: 1.1;
+  --text-display: 7.5rem;
+  --text-display--line-height: 1;
+
+  --container-page: 68rem;
+  --container-page-wide: 76rem;
+
+  --breakpoint-2xs: 22.5rem;
+  --breakpoint-xs: 25rem;
+  --breakpoint-3xl: 120rem;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@utility brand-fill {
+  background-color: var(--brand);
+  background-image: linear-gradient(
+    in srgb,
+    oklch(1 0 0 / 0.42),
+    oklch(1 0 0 / 0) 50%,
+    oklch(0 0 0 / 0.16)
+  );
+  color: var(--on-brand);
+  box-shadow:
+    inset 0 0.5px 0 oklch(1 0 0 / 0.5),
+    inset 0 -0.5px 0 oklch(0 0 0 / 0.12),
+    0 1px 2px color-mix(in srgb, var(--brand) 35%, transparent),
+    0 4px 12px -4px color-mix(in srgb, var(--brand) 60%, transparent);
+
+  &:active {
+    box-shadow:
+      inset 0 0.5px 0 oklch(1 0 0 / 0.5),
+      inset 0 -0.5px 0 oklch(0 0 0 / 0.12);
+  }
+}
+
+@utility glow-hover {
+  @media (hover: hover) {
+    &:hover {
+      box-shadow:
+        var(--edge),
+        var(--lift-1),
+        0 16px 48px -16px
+          color-mix(in srgb, var(--glow, var(--brand)) 70%, transparent);
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 1.5rem;
+    scroll-padding-bottom: 5rem;
+    overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--mid);
+    outline-offset: 3px;
+  }
+
+  [tabindex="-1"]:focus {
+    outline: none;
+  }
+
+  a {
+    border-radius: 0.25rem;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}

@@ -20,7 +20,6 @@
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/netlify": "^8.2.15",
     "@astrojs/sitemap": "^3.7.8",
-    "@fontsource-variable/outfit": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "resend": "^6.44.0",
