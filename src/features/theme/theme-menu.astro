@@ -1,0 +1,64 @@
+---
+import Icon from "@/components/ui/icon.astro";
+import type { LucideIconName } from "@/components/ui/icons";
+import DockButton from "@/components/ui/dock-button.astro";
+import { defaultTheme, themes } from "@/features/theme/constants";
+import type { Theme } from "@/features/theme/constants";
+import { en } from "@/features/theme/copy/en";
+import { es } from "@/features/theme/copy/es";
+import { pick, toLocale } from "@/lib/i18n";
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+const menuId = "theme-menu";
+const icons: Record<Theme, LucideIconName> = {
+  light: "sun",
+  dark: "moon",
+  system: "monitor",
+};
+---
+
+<div class="relative">
+  <DockButton
+    data-theme-button
+    data-theme-label={copy.label}
+    aria-haspopup="menu"
+    aria-expanded="false"
+    aria-controls={menuId}
+    aria-label={`${copy.label}: ${copy[defaultTheme]}`}
+    data-tip=""
+  >
+    {
+      themes.map((theme) => (
+        <span
+          data-theme-icon={theme}
+          class="contents"
+          hidden={theme !== defaultTheme}
+        >
+          <Icon name={icons[theme]} class="size-4" />
+        </span>
+      ))
+    }
+  </DockButton>
+  <div
+    id={menuId}
+    role="menu"
+    hidden
+    class="absolute bottom-full left-1/2 mb-3 flex w-38 -translate-x-1/2 flex-col gap-0.5 rounded-2xl bg-panel p-1 shadow-floating"
+  >
+    {
+      themes.map((theme) => (
+        <button
+          type="button"
+          role="menuitemradio"
+          tabindex="-1"
+          aria-checked={String(theme === defaultTheme)}
+          data-theme-option={theme}
+          class="flex h-9.5 items-center gap-2.5 rounded-xl px-3 text-left text-sm leading-normal text-muted hover:bg-l2-hover hover:text-fg hover:shadow-edge focus-visible:bg-l2-hover focus-visible:text-fg focus-visible:shadow-edge focus-visible:ring-2 focus-visible:ring-mid focus-visible:outline-transparent focus-visible:outline-offset-0 aria-checked:font-semibold aria-checked:text-brand dark:hover:bg-l2-hi dark:focus-visible:bg-l2-hi"
+        >
+          <Icon name={icons[theme]} class="size-4" />
+          <span>{copy[theme]}</span>
+        </button>
+      ))
+    }
+  </div>
+</div>

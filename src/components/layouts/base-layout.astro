@@ -5,6 +5,8 @@ import { en } from "@/components/copy/en";
 import IconSprite from "@/components/ui/icon-sprite.astro";
 import { es } from "@/components/copy/es";
 import { site } from "@/config/site";
+import { themeColors } from "@/features/theme/constants";
+import ThemeHeadScript from "@/features/theme/theme-head-script.astro";
 import {
   defaultLocale,
   localeUrl,
@@ -60,25 +62,14 @@ const schemaData = {
 <!doctype html>
 <html lang={locale}>
   <head>
-    <script is:inline>
-      (function () {
-        const storedTheme = localStorage.getItem("theme");
-        const prefersDark = window.matchMedia(
-          "(prefers-color-scheme: dark)",
-        ).matches;
-        const isDark =
-          storedTheme === "dark" || (storedTheme !== "light" && prefersDark);
-        document.documentElement.classList.toggle("dark", isDark);
-      })();
-    </script>
-
     <meta charset="utf-8" />
     <Font cssVariable="--font-outfit" preload />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#0a0a0a" />
+    <meta name="theme-color" content={themeColors.dark} />
+    <ThemeHeadScript />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="generator" content={Astro.generator} />

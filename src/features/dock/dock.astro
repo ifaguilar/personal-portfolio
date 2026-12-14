@@ -5,9 +5,10 @@ import Icon from "@/components/ui/icon.astro";
 import { homeSectionId, sections } from "@/config/sections";
 import { en as dockEn } from "@/features/dock/copy/en";
 import { es as dockEs } from "@/features/dock/copy/es";
-import DockButton from "@/features/dock/dock-button.astro";
+import DockButton from "@/components/ui/dock-button.astro";
 import DockNavItem from "@/features/dock/dock-nav-item.astro";
 import LanguageLink from "@/features/dock/language-link.astro";
+import ThemeMenu from "@/features/theme/theme-menu.astro";
 import { pick, toLocale } from "@/lib/i18n";
 
 const locale = toLocale(Astro.currentLocale);
@@ -40,6 +41,7 @@ const dockCopy = pick({ en: dockEn, es: dockEs }, locale);
     }
     <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
     ></span>
+    <ThemeMenu />
     <LanguageLink />
   </div>
 </nav>
