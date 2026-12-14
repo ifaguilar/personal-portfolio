@@ -20,13 +20,11 @@ cp .env.example .env   # then fill in the values
 pnpm dev               # http://localhost:3000
 ```
 
-| Variable                                   | Used for                                               |
-| ------------------------------------------ | ------------------------------------------------------ |
-| `PUBLIC_GITHUB_URL`, `PUBLIC_LINKEDIN_URL` | Social links in the header, footer and contact section |
-| `PUBLIC_CONTACT_EMAIL`                     | Public contact address                                 |
-| `RESEND_API_KEY`                           | Sending contact form email                             |
-| `RESEND_FROM_EMAIL`                        | Sender address, on a domain verified in Resend         |
-| `RESEND_TO_EMAIL`                          | Inbox that receives contact form messages              |
+| Variable            | Used for                                       |
+| ------------------- | ---------------------------------------------- |
+| `RESEND_API_KEY`    | Sending contact form email                     |
+| `RESEND_FROM_EMAIL` | Sender address, on a domain verified in Resend |
+| `RESEND_TO_EMAIL`   | Inbox that receives contact form messages      |
 
 ## Scripts
 
