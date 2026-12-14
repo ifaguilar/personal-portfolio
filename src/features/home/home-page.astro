@@ -2,6 +2,7 @@
 import PageLayout from "@/components/layouts/page-layout.astro";
 import { homeSectionId, sections } from "@/config/sections";
 import { site } from "@/config/site";
+import Footer from "@/features/footer/footer.astro";
 ---
 
 <PageLayout>
@@ -9,4 +10,5 @@ import { site } from "@/config/site";
     <h1>{site.name}</h1>
   </section>
   {sections.map(({ id }) => <section id={id} class="min-h-svh" />)}
+  <Footer slot="footer" />
 </PageLayout>

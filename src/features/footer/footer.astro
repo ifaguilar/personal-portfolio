@@ -1,0 +1,78 @@
+---
+import { en } from "@/components/copy/en";
+import { es } from "@/components/copy/es";
+import Container from "@/components/ui/container.astro";
+import IconButton from "@/components/ui/icon-button.astro";
+import Link from "@/components/ui/link.astro";
+import ThemedImage from "@/components/ui/themed-image.astro";
+import logoDark from "@/assets/brand/logo-full.svg";
+import logoLight from "@/assets/brand/logo-full-light.svg";
+import { homeSectionId, sections } from "@/config/sections";
+import { site } from "@/config/site";
+import { en as footerEn } from "@/features/footer/copy/en";
+import { es as footerEs } from "@/features/footer/copy/es";
+import FooterLinks from "@/features/footer/footer-links.astro";
+import { pick, toLocale } from "@/lib/i18n";
+
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
+const footerCopy = pick({ en: footerEn, es: footerEs }, locale);
+const year = Temporal.Now.plainDateISO().year;
+
+const navLinks = sections.map(({ id }) => ({
+  href: `#${id}`,
+  label: copy.nav[id],
+}));
+
+const moreLinks = [
+  { href: site.cvPath, label: copy.cvDownload, download: true },
+  { href: site.reposUrl, label: footerCopy.repos, external: true },
+  { href: site.sourceUrl, label: footerCopy.source, external: true },
+];
+---
+
+<footer id="footer" class="border-t border-hairline pt-16 pb-32">
+  <Container class="grid grid-cols-2 gap-10 md:grid-cols-4">
+    <div class="col-span-2 flex flex-col items-start gap-4">
+      <a href={`#${homeSectionId}`} aria-label={footerCopy.homeLogo}>
+        <ThemedImage
+          light={logoLight}
+          dark={logoDark}
+          width={183}
+          height={32}
+          class="h-8 w-auto"
+        />
+      </a>
+      <p class="max-w-xs leading-relaxed text-pretty text-muted">
+        {footerCopy.desc}
+      </p>
+      <div class="flex gap-2">
+        <IconButton href={site.githubUrl} icon="github" label="GitHub" external />
+        <IconButton
+          href={site.linkedinUrl}
+          icon="linkedin"
+          label="LinkedIn"
+          external
+        />
+        <IconButton href={`mailto:${site.email}`} icon="mail" label={copy.email} />
+      </div>
+    </div>
+    <FooterLinks
+      heading={footerCopy.navigate}
+      links={navLinks}
+      navLabel={footerCopy.navLabel}
+    />
+    <FooterLinks heading={footerCopy.more} links={moreLinks} />
+  </Container>
+  <Container class="mt-12">
+    <div
+      class="flex flex-col items-start gap-3 border-t border-hairline pt-6 text-sm text-muted lg:flex-row lg:items-center lg:justify-between"
+    >
+      <p>© {year} {site.name}.</p>
+      <p>{footerCopy.built}</p>
+      <Link href={site.issuesUrl} external arrow class="text-sm">
+        {footerCopy.issue}
+      </Link>
+    </div>
+  </Container>
+</footer>

@@ -31,14 +31,14 @@ Copy `.env.example` to `.env` for local work; the contact form needs the Resend 
 ```
 src/
   pages/              Astro file routes: `/` and `/es/` render the shared home page; 404, 500
-  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav, `theme/` its theme menu and the pre-paint theme script
+  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav, `theme/` its theme menu and the pre-paint theme script, `footer/` the site footer
   components/
     layouts/          base-layout (head), page-layout (skip link, dock, main, footer slot)
     ui/               shared components; icons.ts maps Lucide icons, brand icons and logos
     scripts/          shared browser scripts, each exporting an init function
     copy/             shared UI copy, `en.ts` and `es.ts` (typed against `en.ts`)
   actions/            Astro Actions (contact form → Resend)
-  config/             site.ts (name, title, links), sections.ts (section ids and icons), constants.ts (contact form)
+  config/             site.ts (name, title, email, CV path, links), sections.ts (section ids and icons), constants.ts (contact form)
   lib/                i18n.ts (locales, locale URLs, copy picker), motion.ts (reduced motion, ease, spring)
 netlify/edge-functions/ bot filter and rate limit
 ```
