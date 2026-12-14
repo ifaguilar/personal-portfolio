@@ -1,0 +1,61 @@
+---
+import Button from "@/components/ui/button.astro";
+import Icon from "@/components/ui/icon.astro";
+import Panel from "@/components/ui/panel.astro";
+import TagList from "@/components/ui/tag-list.astro";
+import { en } from "@/features/projects/copy/en";
+import { es } from "@/features/projects/copy/es";
+import ProjectHeader from "@/features/projects/project-header.astro";
+import type { FeaturedProject } from "@/features/projects/types";
+import { pick, toLocale } from "@/lib/i18n";
+
+type Props = {
+  project: FeaturedProject;
+};
+
+const { project } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
+---
+
+<Panel
+  as="article"
+  variant="bento"
+  class="transition-shadow duration-300 ease-out-quint glow-hover"
+  style={{ "--project": project.color, "--glow": "var(--project)" }}
+>
+  <div class="grid gap-4 p-4 sm:p-8 lg:grid-cols-featured lg:gap-x-10">
+    <ProjectHeader project={project} featured />
+    <p
+      class="max-w-2xl leading-relaxed text-pretty text-muted lg:col-start-1 lg:row-start-2"
+    >
+      {project.description[locale]}
+    </p>
+    <div
+      class="flex flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-2"
+    >
+      <p class="text-sm text-muted">{copy.builtWith}</p>
+      <TagList tags={project.tags} />
+    </div>
+    <div class="flex flex-wrap gap-2 pt-2 lg:col-start-1 lg:row-start-3">
+      <Button
+        href={project.siteUrl}
+        size="sm"
+        external
+        arrow
+        context={project.name}
+      >
+        {copy.live}
+      </Button>
+      <Button
+        href={project.repoUrl}
+        variant="secondary"
+        size="sm"
+        external
+        context={project.name}
+      >
+        <Icon name="github" class="size-4" /><span>GitHub</span>
+      </Button>
+    </div>
+  </div>
+</Panel>

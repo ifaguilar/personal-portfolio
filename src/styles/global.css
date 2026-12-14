@@ -142,6 +142,10 @@
   }
 }
 
+@utility grid-cols-featured {
+  grid-template-columns: minmax(0, 1fr) 22rem;
+}
+
 @utility glow-hover {
   @media (hover: hover) {
     &:hover {

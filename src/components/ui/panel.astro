@@ -2,7 +2,7 @@
 import type { HTMLTag, Polymorphic } from "astro/types";
 
 type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
-  variant?: "default" | "bento";
+  variant?: "default" | "bento" | "card";
 };
 
 const {
@@ -16,7 +16,9 @@ const {
 <Tag
   class:list={[
     "rounded-panel bg-panel shadow-panel",
-    variant === "bento" ? "p-2" : "p-5 md:p-10",
+    variant === "default" && "p-5 md:p-10",
+    variant === "bento" && "p-2",
+    variant === "card" && "p-5 md:p-8",
     className,
   ]}
   {...rest}
