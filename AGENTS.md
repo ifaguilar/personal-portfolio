@@ -1,16 +1,16 @@
 # Personal Portfolio
 
-Isaac Aguilar's portfolio site at https://isaacaguilar.dev: a home page (hero, projects, about, contact), project pages and blog posts written in Markdown/MDX, and a contact form that emails the owner.
+Isaac Aguilar's portfolio site at https://isaacaguilar.dev: a one-page site in English and Spanish (hero, projects, experience, tech stack, about, contact) and a contact form that emails the owner. It is being ported from an approved HTML prototype; until the port lands, the pages on `dev` are bare.
 
 ## Principles
 
-- **Static first:** pages are Astro; React islands only where something is interactive (navigation, theme menu).
-- **Content in files:** projects and posts are Markdown/MDX content collections validated by Zod schemas.
+- **Static first:** pages are Astro components; interactivity is small TypeScript modules in Astro `<script>` tags, no UI framework.
+- **Content in files:** copy and structured content live in typed files next to their feature; MDX stays configured for future posts.
 - **Cheap to abuse-proof:** bot probes are 404'd by `netlify.toml` redirects and edge functions filter scanners and rate-limit before SSR runs.
 
 ## Tech stack
 
-Astro 7 (Netlify adapter, MDX, React 19, sitemap), TypeScript 7, Tailwind CSS 4, shadcn/ui on Base UI, Astro Actions + Zod, Resend (email API), Netlify edge functions, oxlint, oxfmt, pnpm, Node 26.
+Astro 7 (Netlify adapter, MDX, sitemap), TypeScript 7, Tailwind CSS 4, Astro Actions + Zod, Resend (email API), Netlify edge functions, oxlint, oxfmt, pnpm, Node 26.
 
 ## Commands
 
@@ -30,16 +30,12 @@ Copy `.env.example` to `.env` for local work; the contact form needs the Resend 
 
 ```
 src/
-  pages/              Astro file routes (index, projects/, blog/, 404, 500)
-  features/<name>/    code grouped by feature: home sections, projects and blog content
+  pages/              Astro file routes (index, 404, 500)
+  features/<name>/    code grouped by feature, one folder per section
   components/
-    astro/            shared Astro components (header, footer, contact form)
-    react/            interactive islands
     layouts/          page layouts
-    ui/               shadcn components; don't hand-edit
   actions/            Astro Actions (contact form → Resend)
   config/constants.ts site-wide constants and nav/contact items
-  content.config.ts   collection schemas
 netlify/edge-functions/ bot filter and rate limit
 ```
 

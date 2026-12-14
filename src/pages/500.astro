@@ -1,10 +1,11 @@
 ---
-import ErrorLayout from '@/components/layouts/error-layout.astro';
-
+import BaseLayout from "@/components/layouts/base-layout.astro";
 ---
 
-<ErrorLayout
-  code="500"
-  title="Something went wrong"
-  description="An unexpected issue happened on our side. Please head back home and try again."
-/>
+<BaseLayout title="500 | Something went wrong">
+  <main>
+    <h1>500</h1>
+    <p>Something went wrong on my end.</p>
+    <a href="/">Back to home</a>
+  </main>
+</BaseLayout>

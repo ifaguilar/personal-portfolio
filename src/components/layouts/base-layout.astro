@@ -1,5 +1,4 @@
 ---
-import { Toaster } from "@/components/ui/sonner";
 import { JOB_TITLE, NAME, site } from "@/config/constants";
 import "@/styles.css";
 
@@ -41,7 +40,6 @@ const schemaData = {
 		(function () {
 			const storedTheme = localStorage.getItem('theme');
 			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			// Keep in sync with applyTheme in src/hooks/use-theme.ts: anything but "light" or "dark" means System.
 			const isDark = storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
 			document.documentElement.classList.toggle('dark', isDark);
 		})();
@@ -81,6 +79,5 @@ const schemaData = {
 	</head>
 	<body>
 		<slot />
-		<Toaster position="top-center" richColors client:load />
 	</body>
 </html>
