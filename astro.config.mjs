@@ -1,5 +1,4 @@
 import path from "node:path";
-import process from "node:process";
 
 import mdx from "@astrojs/mdx";
 import netlify from "@astrojs/netlify";
@@ -38,22 +37,6 @@ export default defineConfig({
     },
   },
   integrations: [
-    {
-      name: "showcase",
-      hooks: {
-        "astro:config:setup": ({ injectRoute }) => {
-          if (process.env.SHOWCASE) {
-            for (const pattern of ["/showcase", "/es/showcase"]) {
-              injectRoute({
-                pattern,
-                entrypoint: "./src/showcase/showcase-page.astro",
-                prerender: true,
-              });
-            }
-          }
-        },
-      },
-    },
     mdx(),
     sitemap({
       i18n: {
