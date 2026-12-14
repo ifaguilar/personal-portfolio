@@ -108,6 +108,8 @@
   --text-2xs: 0.625rem;
   --text-2xs--line-height: 1.5;
 
+  --leading-bullets: 1.65;
+
   --container-page: 68rem;
   --container-page-wide: 76rem;
   --container-mock-screen: min(88%, 34rem);

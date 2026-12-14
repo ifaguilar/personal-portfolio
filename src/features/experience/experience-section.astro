@@ -1,0 +1,19 @@
+---
+import Panel from "@/components/ui/panel.astro";
+import Section from "@/components/ui/section.astro";
+import Company from "@/features/experience/company.astro";
+import { en } from "@/features/experience/copy/en";
+import { es } from "@/features/experience/copy/es";
+import { companies } from "@/features/experience/data/experience";
+import { pick, toLocale } from "@/lib/i18n";
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<Section id="experience" title={copy.title} lead={copy.lead}>
+  <Panel>
+    <ol class="flex flex-col">
+      {companies.map((company) => <Company company={company} />)}
+    </ol>
+  </Panel>
+</Section>
