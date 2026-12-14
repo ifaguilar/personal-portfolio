@@ -6,6 +6,8 @@ export const es: Copy = {
     newTab: "(se abre en una pestaña nueva)",
     skip: "Saltar al contenido",
   },
+  cvDownload: "Descargar CV",
+  email: "Correo",
   meta: {
     title: `${site.name} · ${site.jobTitle}`,
     description:

@@ -5,6 +5,8 @@ export const en = {
     newTab: "(opens in a new tab)",
     skip: "Skip to content",
   },
+  cvDownload: "Download CV",
+  email: "Email",
   meta: {
     title: `${site.name} · ${site.jobTitle}`,
     description:
