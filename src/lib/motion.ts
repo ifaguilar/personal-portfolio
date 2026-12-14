@@ -1,5 +1,6 @@
-export const prefersReducedMotion = (): boolean =>
-  matchMedia("(prefers-reduced-motion: reduce)").matches;
+export function prefersReducedMotion(): boolean {
+  return matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 const easeOutQuint = { x1: 0.22, y1: 1, x2: 0.36, y2: 1 };
 
