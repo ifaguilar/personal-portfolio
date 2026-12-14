@@ -1,0 +1,41 @@
+---
+import ExternalSuffix from "@/components/ui/external-suffix.astro";
+import InfoHeader from "@/components/ui/info-header.astro";
+import type { IconName } from "@/components/ui/icons";
+import Surface from "@/components/ui/surface.astro";
+
+type Props = {
+  icon: IconName;
+  label: string;
+  href: string;
+  value: string;
+  external?: boolean;
+};
+
+const { icon, label, href, value, external = false } = Astro.props;
+const externalAttributes = external
+  ? { target: "_blank", rel: "noopener noreferrer" }
+  : {};
+---
+
+<Surface
+  as="li"
+  class="contact-row group relative p-3 transition duration-200 ease-out-quint hover:bg-l2-hover"
+>
+  <InfoHeader icon={icon} label={label}>
+    <a
+      href={href}
+      {...externalAttributes}
+      class="contact-value block truncate font-medium text-fg underline-offset-4 group-hover:text-brand after:absolute after:inset-0 after:rounded-surface focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-mid"
+    >
+      {value}{external && <ExternalSuffix />}
+    </a>
+    <slot name="end" slot="end" />
+  </InfoHeader>
+</Surface>
+
+<style>
+  .contact-row:has(.contact-value:active) {
+    translate: 0 1px;
+  }
+</style>
