@@ -1,0 +1,32 @@
+---
+import { Picture } from "astro:assets";
+
+import type { Screenshot } from "#/features/projects/types.ts";
+
+type Props = {
+  screenshot: Screenshot;
+};
+
+const { screenshot } = Astro.props;
+---
+
+<Picture
+  src={screenshot.light}
+  alt=""
+  formats={["avif", "webp"]}
+  fallbackFormat="webp"
+  widths={[400, 600, 800, 1088]}
+  sizes="(min-width: 768px) 34rem, 80vw"
+  loading="lazy"
+  class="size-full object-cover object-top-left dark:hidden"
+/>
+<Picture
+  src={screenshot.dark}
+  alt=""
+  formats={["avif", "webp"]}
+  fallbackFormat="webp"
+  widths={[400, 600, 800, 1088]}
+  sizes="(min-width: 768px) 34rem, 80vw"
+  loading="lazy"
+  class="hidden size-full object-cover object-top-left dark:block"
+/>

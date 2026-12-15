@@ -7,7 +7,12 @@ export type ProjectMark =
   | { image: ImageMetadata }
   | { initials: string; from: string; to: string };
 
-export type Project = {
+export type Screenshot = {
+  light: ImageMetadata;
+  dark: ImageMetadata;
+};
+
+type ProjectBase = {
   id: string;
   name: string;
   color: string;
@@ -19,6 +24,14 @@ export type Project = {
   repoUrl: string;
 };
 
-export type FeaturedId = "hooked" | "resume-builder" | "ledgerly";
+export type FeaturedProject = ProjectBase & {
+  featured: true;
+  screenshot: Screenshot;
+};
 
-export type FeaturedProject = Project & { id: FeaturedId };
+export type ListedProject = ProjectBase & {
+  featured: false;
+  screenshot?: never;
+};
+
+export type Project = FeaturedProject | ListedProject;

@@ -2,23 +2,43 @@
 import Section from "#/components/ui/section.astro";
 import { en } from "#/features/projects/copy/en.ts";
 import { es } from "#/features/projects/copy/es.ts";
-import { featuredProjects, moreProjects } from "#/features/projects/data/projects.ts";
+import { projects } from "#/features/projects/data/projects.ts";
 import FeaturedProject from "#/features/projects/featured-project.astro";
 import ProjectCard from "#/features/projects/project-card.astro";
 import RepoCard from "#/features/projects/repo-card.astro";
+import type {
+  FeaturedProject as Featured,
+  ListedProject,
+} from "#/features/projects/types.ts";
 import { pick, toLocale } from "#/lib/i18n.ts";
 
+const lastRowProjects = 2;
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+const featured = projects.filter(
+  (project): project is Featured => project.featured,
+);
+const listed = projects
+  .filter((project): project is ListedProject => !project.featured)
+  .slice(0, lastRowProjects);
+const single = listed.length === 1;
 ---
 
 <Section id="projects" title={copy.title} lead={copy.lead}>
   <div class="flex flex-col gap-6">
-    {featuredProjects.map((project) => <FeaturedProject project={project} />)}
+    {featured.map((project) => <FeaturedProject project={project} />)}
   </div>
-  <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-    {moreProjects.map((project) => <ProjectCard project={project} />)}
-    <li class="md:col-span-2 lg:col-span-1">
-      <RepoCard />
-    </li>
-  </ul>
+  {
+    listed.length > 0 && (
+      <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {listed.map((project) => <ProjectCard project={project} />)}
+        <li
+          class:list={[
+            single ? "lg:col-span-2" : "md:col-span-2 lg:col-span-1",
+          ]}
+        >
+          <RepoCard />
+        </li>
+      </ul>
+    )
+  }
 </Section>

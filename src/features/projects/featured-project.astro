@@ -5,12 +5,10 @@ import Panel from "#/components/ui/panel.astro";
 import TagList from "#/components/ui/tag-list.astro";
 import { en } from "#/features/projects/copy/en.ts";
 import { es } from "#/features/projects/copy/es.ts";
-import HookedMock from "#/features/projects/mocks/hooked-mock.astro";
-import LedgerlyMock from "#/features/projects/mocks/ledgerly-mock.astro";
-import ResumeMock from "#/features/projects/mocks/resume-mock.astro";
 import ProjectHeader from "#/features/projects/project-header.astro";
+import ProjectScreenshot from "#/features/projects/project-screenshot.astro";
 import ProjectWell from "#/features/projects/project-well.astro";
-import type { FeaturedId, FeaturedProject } from "#/features/projects/types.ts";
+import type { FeaturedProject } from "#/features/projects/types.ts";
 import { pick, toLocale } from "#/lib/i18n.ts";
 
 type Props = {
@@ -20,12 +18,6 @@ type Props = {
 const { project } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const copy = pick({ en, es }, locale);
-const mocks = {
-  hooked: HookedMock,
-  "resume-builder": ResumeMock,
-  ledgerly: LedgerlyMock,
-} satisfies Record<FeaturedId, unknown>;
-const Mock = mocks[project.id];
 ---
 
 <Panel
@@ -35,7 +27,7 @@ const Mock = mocks[project.id];
   style={{ "--project": project.color, "--glow": "var(--project)" }}
 >
   <ProjectWell>
-    <Mock />
+    <ProjectScreenshot screenshot={project.screenshot} />
   </ProjectWell>
   <div class="grid gap-4 p-4 sm:p-8 lg:grid-cols-featured lg:gap-x-10">
     <ProjectHeader project={project} featured />
