@@ -37,5 +37,4 @@ export const es: ContactCopy = {
   failed: "Mensaje no enviado.",
   failedBody:
     "Algo falló de mi lado. Tu mensaje sigue aquí, así que puedes intentarlo de nuevo o escribirme a",
-  retry: "Intentar de nuevo",
 };

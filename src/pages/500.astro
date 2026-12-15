@@ -1,11 +1,5 @@
 ---
-import BaseLayout from "#/components/layouts/base-layout.astro";
+import ErrorPage from "#/features/errors/error-page.astro";
 ---
 
-<BaseLayout title="500 | Something went wrong" translated={false}>
-  <main>
-    <h1>500</h1>
-    <p>Something went wrong on my end.</p>
-    <a href="/">Back to home</a>
-  </main>
-</BaseLayout>
+<ErrorPage kind="serverError" />

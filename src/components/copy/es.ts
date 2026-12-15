@@ -6,6 +6,7 @@ export const es: Copy = {
     newTab: "(se abre en una pestaña nueva)",
     skip: "Saltar al contenido",
   },
+  contactMe: "Contáctame",
   cvDownload: "Descargar CV",
   email: "Correo",
   meta: {
@@ -15,10 +16,12 @@ export const es: Copy = {
   },
   nav: {
     top: "Volver arriba",
+    home: "Inicio",
     projects: "Proyectos",
     experience: "Experiencia",
     stack: "Tecnologías",
     about: "Sobre mí",
     contact: "Contacto",
   },
+  tryAgain: "Intentar de nuevo",
 };

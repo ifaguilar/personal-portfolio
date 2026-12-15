@@ -11,6 +11,12 @@ import LanguageLink from "#/features/dock/language-link.astro";
 import ThemeMenu from "#/features/theme/theme-menu.astro";
 import { pick, toLocale } from "#/lib/i18n.ts";
 
+type Props = {
+  homePath?: string;
+  languageHref?: string;
+};
+
+const { homePath, languageHref } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const copy = pick({ en, es }, locale);
 const dockCopy = pick({ en: dockEn, es: dockEs }, locale);
@@ -29,19 +35,28 @@ const dockCopy = pick({ en: dockEn, es: dockEs }, locale);
       aria-hidden="true"
       class="pointer-events-none absolute inset-y-1 left-0 w-0 rounded-full opacity-0 brand-fill"
     ></span>
-    <DockButton href={`#${homeSectionId}`} aria-label={copy.nav.top} data-tip="">
+    <DockButton
+      href={homePath ?? `#${homeSectionId}`}
+      aria-label={homePath === undefined ? copy.nav.top : copy.nav.home}
+      data-tip=""
+    >
       <Icon logo="mark" class="size-5" />
     </DockButton>
     <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
     ></span>
     {
       sections.map(({ id, icon }) => (
-        <DockNavItem id={id} icon={icon} label={copy.nav[id]} />
+        <DockNavItem
+          id={id}
+          href={`${homePath ?? ""}#${id}`}
+          icon={icon}
+          label={copy.nav[id]}
+        />
       ))
     }
     <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
     ></span>
     <ThemeMenu />
-    <LanguageLink />
+    <LanguageLink href={languageHref} />
   </div>
 </nav>

@@ -14,13 +14,18 @@ import { es as footerEs } from "#/features/footer/copy/es.ts";
 import FooterLinks from "#/features/footer/footer-links.astro";
 import { pick, toLocale } from "#/lib/i18n.ts";
 
+type Props = {
+  homePath?: string;
+};
+
+const { homePath } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const copy = pick({ en, es }, locale);
 const footerCopy = pick({ en: footerEn, es: footerEs }, locale);
 const year = Temporal.Now.plainDateISO().year;
 
 const navLinks = sections.map(({ id }) => ({
-  href: `#${id}`,
+  href: `${homePath ?? ""}#${id}`,
   label: copy.nav[id],
 }));
 
@@ -34,7 +39,10 @@ const moreLinks = [
 <footer id="footer" class="border-t border-hairline pt-16 pb-32">
   <Container class="grid grid-cols-2 gap-10 md:grid-cols-4">
     <div class="col-span-2 flex flex-col items-start gap-4">
-      <a href={`#${homeSectionId}`} aria-label={footerCopy.homeLogo}>
+      <a
+        href={homePath ?? `#${homeSectionId}`}
+        aria-label={homePath === undefined ? footerCopy.homeLogo : footerCopy.homeLink}
+      >
         <ThemedImage
           light={logoLight}
           dark={logoDark}

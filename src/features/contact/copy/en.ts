@@ -37,7 +37,6 @@ export const en = {
   failed: "Message not sent.",
   failedBody:
     "Something went wrong on my end. Your message is still here, so you can try again or email me at",
-  retry: "Try again",
 };
 
 export type ContactCopy = typeof en;
