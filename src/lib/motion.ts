@@ -43,6 +43,14 @@ export const resultEntrance = {
   stagger: 0.06,
 } as const;
 
+export const reveal = {
+  y: 12,
+  blur: 8,
+  duration: 0.6,
+  stagger: 0.06,
+  margin: "0px 0px -15% 0px",
+} as const;
+
 export const motionOkClass = "motion-ok";
 
 export const motionReadyAttribute = "data-motion-ready";
