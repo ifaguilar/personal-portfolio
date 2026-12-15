@@ -1,3 +1,5 @@
+import ingenieriaDigital from "#/assets/companies/ingenieria-digital.svg";
+import tcevaluator from "#/assets/companies/tcevaluator.svg";
 import type { Company } from "#/features/experience/types.ts";
 
 export const companies: readonly Company[] = [
@@ -6,11 +8,7 @@ export const companies: readonly Company[] = [
     name: "TCEvaluator",
     url: "https://tcevaluator.com/",
     sector: "EdTech",
-    mark: {
-      initials: "TC",
-      from: "oklch(0.586 0.227 281.34)",
-      to: "oklch(0.356 0.172 285.76)",
-    },
+    mark: { image: tcevaluator },
     dates: { en: "May 2025 – Nov 2026", es: "may 2025 – nov 2026" },
     details: { en: "Remote · Contract", es: "Remoto · Contrato" },
     roles: [
@@ -73,11 +71,7 @@ export const companies: readonly Company[] = [
     name: { text: "Ingeniería Digital", lang: "es" },
     url: "https://www.ingenieria.digital/",
     sector: "HealthTech · InsurTech",
-    mark: {
-      initials: "ID",
-      from: "oklch(0.7299 0.1323 225.24)",
-      to: "oklch(0.384 0.175 272.99)",
-    },
+    mark: { image: ingenieriaDigital },
     dates: { en: "Sep 2023 – May 2025", es: "sep 2023 – may 2025" },
     details: {
       en: "On-site (Tegucigalpa) · Full‑time",
