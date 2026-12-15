@@ -2,6 +2,8 @@
 import Icon from "#/components/ui/icon.astro";
 import type { LucideIconName } from "#/components/ui/icons.ts";
 import DockButton from "#/components/ui/dock-button.astro";
+import Swap from "#/components/ui/swap.astro";
+import SwapItem from "#/components/ui/swap-item.astro";
 import { defaultTheme, themes } from "#/features/theme/constants.ts";
 import type { Theme } from "#/features/theme/constants.ts";
 import { en } from "#/features/theme/copy/en.ts";
@@ -27,17 +29,15 @@ const icons: Record<Theme, LucideIconName> = {
     aria-label={`${copy.label}: ${copy[defaultTheme]}`}
     data-tip=""
   >
-    {
-      themes.map((theme) => (
-        <span
-          data-theme-icon={theme}
-          class="contents"
-          hidden={theme !== defaultTheme}
-        >
-          <Icon name={icons[theme]} class="size-4" />
-        </span>
-      ))
-    }
+    <Swap>
+      {
+        themes.map((theme) => (
+          <SwapItem data-theme-icon={theme} active={theme === defaultTheme}>
+            <Icon name={icons[theme]} class="size-4" />
+          </SwapItem>
+        ))
+      }
+    </Swap>
   </DockButton>
   <div
     id={menuId}

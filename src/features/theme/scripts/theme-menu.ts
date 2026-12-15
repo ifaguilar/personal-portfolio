@@ -27,6 +27,7 @@ function setUpThemeMenu(button: HTMLElement, menu: HTMLElement): void {
   const items = [...menu.querySelectorAll<HTMLElement>("[data-theme-option]")];
   const stored = localStorage.getItem(themeStorageKey);
   let preference: Theme = isTheme(stored) ? stored : defaultTheme;
+  let applied = false;
 
   function label() {
     const current = items.find(
@@ -45,9 +46,23 @@ function setUpThemeMenu(button: HTMLElement, menu: HTMLElement): void {
     root.classList.toggle("dark", dark);
     meta?.setAttribute("content", dark ? themeColors.dark : themeColors.light);
     const icon = preference === "system" ? "system" : dark ? "dark" : "light";
+    const instant = !applied;
+    applied = true;
 
     for (const element of icons) {
-      element.hidden = element.dataset.themeIcon !== icon;
+      if (instant) {
+        element.style.transition = "none";
+      }
+
+      element.setAttribute(
+        "aria-hidden",
+        String(element.dataset.themeIcon !== icon),
+      );
+
+      if (instant) {
+        element.getBoundingClientRect();
+        element.style.removeProperty("transition");
+      }
     }
 
     for (const item of items) {

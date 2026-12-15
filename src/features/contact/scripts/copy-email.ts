@@ -8,7 +8,7 @@ function setUpCopyButton(button: HTMLElement, status: HTMLElement): void {
 
   function show(state: CopyState, message: string) {
     for (const icon of icons) {
-      icon.hidden = icon.dataset.copyIcon !== state;
+      icon.setAttribute("aria-hidden", String(icon.dataset.copyIcon !== state));
     }
 
     button.toggleAttribute("data-copied", state === "copied");
