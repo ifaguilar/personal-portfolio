@@ -10,19 +10,22 @@ type Props = {
   title?: string;
   description?: string;
   translated?: boolean;
+  homePath?: string;
+  languageHref?: string;
 };
 
+const { homePath, languageHref, ...layoutProps } = Astro.props;
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---
 
-<BaseLayout {...Astro.props}>
+<BaseLayout {...layoutProps}>
   <Button
     href="#main"
     class="fixed top-3 left-3 z-100 -translate-y-24 focus:translate-y-0"
   >
     {copy.a11y.skip}
   </Button>
-  <Dock />
+  <Dock homePath={homePath} languageHref={languageHref} />
   <main id="main">
     <slot />
   </main>

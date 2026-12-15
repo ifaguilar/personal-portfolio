@@ -1,4 +1,6 @@
 ---
+import { en as sharedEn } from "#/components/copy/en.ts";
+import { es as sharedEs } from "#/components/copy/es.ts";
 import Backdrop from "#/components/ui/backdrop.astro";
 import Button from "#/components/ui/button.astro";
 import Container from "#/components/ui/container.astro";
@@ -11,7 +13,9 @@ import HeroFacts from "#/features/hero/hero-facts.astro";
 import HeroStatus from "#/features/hero/hero-status.astro";
 import { pick, toLocale } from "#/lib/i18n.ts";
 
-const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
+const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
 ---
 
 <section
@@ -35,7 +39,7 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
         <div class="flex flex-wrap items-center gap-x-3 gap-y-4">
           <Button href="#projects">{copy.ctaProjects}</Button>
           <Button href="#contact" variant="secondary">
-            {copy.ctaContact}
+            {sharedCopy.contactMe}
           </Button>
         </div>
         <HeroFacts

@@ -11,10 +11,16 @@ import {
   toLocale,
 } from "#/lib/i18n.ts";
 
+type Props = {
+  href?: string;
+};
+
 const locale = toLocale(Astro.currentLocale);
 const other = otherLocale(locale);
 const copy = pick({ en, es }, locale);
-const href = localePath(other, pathWithoutLocale(Astro.url.pathname, locale));
+const {
+  href = localePath(other, pathWithoutLocale(Astro.url.pathname, locale)),
+} = Astro.props;
 ---
 
 <DockButton

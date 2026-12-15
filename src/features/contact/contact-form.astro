@@ -71,5 +71,5 @@ const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
   <p class="max-w-sm leading-relaxed text-pretty text-muted">
     {copy.failedBody}{" "}<Link inline href={`mailto:${site.email}`}>{site.email}</Link>.
   </p>
-  <Button slot="action" size="sm" data-retry-form>{copy.retry}</Button>
+  <Button slot="action" size="sm" data-retry-form>{sharedCopy.tryAgain}</Button>
 </FormResult>
