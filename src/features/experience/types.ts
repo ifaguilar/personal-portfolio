@@ -10,9 +10,7 @@ export type Role = {
 };
 
 export type CompanyMark = {
-  initials: string;
-  from: string;
-  to: string;
+  image: ImageMetadata;
 };
 
 export type Company = {
