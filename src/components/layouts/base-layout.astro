@@ -1,86 +1,136 @@
 ---
-import { Toaster } from "@/components/ui/sonner";
-import { JOB_TITLE, NAME, site } from "@/config/constants";
-import "@/styles.css";
+import { Font } from "astro:assets";
+
+import { en } from "#/components/copy/en.ts";
+import MotionHeadScript from "#/components/layouts/motion-head-script.astro";
+import IconSprite from "#/components/ui/icon-sprite.astro";
+import { es } from "#/components/copy/es.ts";
+import { site } from "#/config/site.ts";
+import { themeColors } from "#/features/theme/constants.ts";
+import ThemeHeadScript from "#/features/theme/theme-head-script.astro";
+import {
+  defaultLocale,
+  localeUrl,
+  locales,
+  ogLocale,
+  pathWithoutLocale,
+  pick,
+  toLocale,
+} from "#/lib/i18n.ts";
+import "#/styles/global.css";
 
 type Props = {
   title?: string;
   description?: string;
   socialImage?: string;
-}
+  indexable?: boolean;
+};
+
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
 
 const {
-  title = site.title,
-  description = site.description,
+  title = copy.meta.title,
+  description = copy.meta.description,
   socialImage = site.socialImage,
+  indexable = true,
 } = Astro.props;
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const path = pathWithoutLocale(Astro.url.pathname, locale);
+const canonicalURL = localeUrl(locale, path);
 const socialImageURL = new URL(socialImage, Astro.site);
+const alternates = indexable
+  ? locales.map((alternate) => ({
+      hreflang: alternate,
+      href: localeUrl(alternate, path),
+    }))
+  : [];
+const ogAlternates = indexable
+  ? locales.filter((alternate) => alternate !== locale)
+  : [];
 
 const schemaData = {
-  	"@context": "https://schema.org",
-	"@type": "Person",
-	"name": NAME,
-	"jobTitle": JOB_TITLE,
-	"description": description,
-	"sameAs": [
-		import.meta.env.PUBLIC_LINKEDIN_URL,
-		import.meta.env.PUBLIC_GITHUB_URL
-		],
-	"url": String(Astro.site),
-}
-
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  jobTitle: site.jobTitle,
+  description,
+  sameAs: [site.linkedinUrl, site.githubUrl],
+  url: String(Astro.site),
+};
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<!-- Anti-FOUC theme script -->
-		<script is:inline>
-		(function () {
-			const storedTheme = localStorage.getItem('theme');
-			const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-			// Keep in sync with applyTheme in src/hooks/use-theme.ts: anything but "light" or "dark" means System.
-			const isDark = storedTheme === 'dark' || (storedTheme !== 'light' && prefersDark);
-			document.documentElement.classList.toggle('dark', isDark);
-		})();
-		</script>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <Font cssVariable="--font-outfit" preload />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content={themeColors.dark} />
+    <ThemeHeadScript />
+    <MotionHeadScript />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
 
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    <meta name="title" content={title} />
+    <meta name="description" content={description} />
+    {!indexable && <meta name="robots" content="noindex" />}
+    {indexable && <link rel="canonical" href={canonicalURL} />}
+    {
+      alternates.map(({ hreflang, href }) => (
+        <link rel="alternate" hreflang={hreflang} href={href} />
+      ))
+    }
+    {
+      indexable && (
+        <link
+          rel="alternate"
+          hreflang="x-default"
+          href={localeUrl(defaultLocale, path)}
+        />
+      )
+    }
 
-		<!-- SEO -->
-		<title>{title}</title>
-		<meta name="title" content={title} />
-		<meta name="description" content={description} />
-		<link rel="canonical" href={canonicalURL} />
+    <meta property="og:type" content="website" />
+    {indexable && <meta property="og:url" content={canonicalURL} />}
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={socialImageURL} />
+    <meta property="og:locale" content={ogLocale[locale]} />
+    {
+      ogAlternates.map((alternate) => (
+        <meta property="og:locale:alternate" content={ogLocale[alternate]} />
+      ))
+    }
 
-		<!-- Open Graph -->
-		<meta property="og:type" content="website" />
-		<meta property="og:url" content={canonicalURL} />
-		<meta property="og:title" content={title} />
-		<meta property="og:description" content={description} />
-		<meta property="og:image" content={socialImageURL} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {indexable && <meta name="twitter:url" content={canonicalURL} />}
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImageURL} />
 
-		<!-- X (Twitter) -->
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:url" content={canonicalURL} />
-		<meta name="twitter:title" content={title} />
-		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={socialImageURL} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
 
-		<!-- Sitemap -->
-  		<link rel="sitemap" href="/sitemap-index.xml" />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(schemaData)}
+    />
+  </head>
+  <body
+    class="relative isolate bg-page font-sans text-fg antialiased selection:bg-mid/25"
+  >
+    <IconSprite />
+    <slot />
+    <script>
+      import { initTooltips } from "#/components/scripts/tooltips.ts";
 
-		<!-- JSON-LD -->
-		<script type="application/ld+json" is:inline set:html={JSON.stringify(schemaData)} />
-	</head>
-	<body>
-		<slot />
-		<Toaster position="top-center" richColors client:load />
-	</body>
+      initTooltips();
+    </script>
+  </body>
 </html>

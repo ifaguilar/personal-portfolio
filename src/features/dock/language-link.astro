@@ -1,0 +1,51 @@
+---
+import { en } from "#/features/dock/copy/en.ts";
+import { es } from "#/features/dock/copy/es.ts";
+import DockButton from "#/components/ui/dock-button.astro";
+import {
+  localePath,
+  locales,
+  otherLocale,
+  pathWithoutLocale,
+  pick,
+  toLocale,
+} from "#/lib/i18n.ts";
+
+type Props = {
+  href?: string;
+};
+
+const locale = toLocale(Astro.currentLocale);
+const other = otherLocale(locale);
+const copy = pick({ en, es }, locale);
+const {
+  href = localePath(other, pathWithoutLocale(Astro.url.pathname, locale)),
+} = Astro.props;
+---
+
+<DockButton
+  href={href}
+  hreflang={other}
+  data-tip=""
+  data-tip-label={copy.switchLanguage}
+  data-language-link
+  class="font-semibold"
+>
+  <span class="inline-flex items-center gap-2">
+    {
+      locales.map((option, index) => (
+        <>
+          {index > 0 && (
+            <span class="opacity-30 max-sm:hidden" aria-hidden="true">
+              /
+            </span>
+          )}
+          <span class:list={[option === locale ? "text-brand" : "max-sm:hidden"]}>
+            {option.toUpperCase()}
+          </span>
+        </>
+      ))
+    }
+  </span>
+  <span class="sr-only" lang={other}>{copy.switchLanguage}</span>
+</DockButton>

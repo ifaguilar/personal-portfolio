@@ -1,0 +1,45 @@
+---
+import Surface from "#/components/ui/surface.astro";
+import TagList from "#/components/ui/tag-list.astro";
+import Phrases from "#/features/experience/phrases.astro";
+import type { Role } from "#/features/experience/types.ts";
+import { toLocale } from "#/lib/i18n.ts";
+
+type Props = {
+  role: Role;
+};
+
+const { role } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+---
+
+<Surface as="li" class="p-4 sm:p-5">
+  <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+    <h4 class="text-lg font-semibold tracking-tight">{role.title}</h4>
+    <p class="text-sm text-muted tabular-nums">{role.dates[locale]}</p>
+  </div>
+  <ul class="bullets mt-3 flex flex-col gap-2 leading-bullets text-pretty text-muted">
+    {
+      role.bullets.map((bullet) => (
+        <li class="relative pl-4.5">
+          <Phrases text={bullet[locale]} />
+        </li>
+      ))
+    }
+  </ul>
+  <TagList tags={role.tags} class="mt-4" />
+</Surface>
+
+<style>
+  .bullets > li::before {
+    content: "";
+    position: absolute;
+    left: 0.125rem;
+    top: 0.72em;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    border-radius: 9999px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+</style>

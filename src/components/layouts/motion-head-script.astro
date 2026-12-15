@@ -1,0 +1,23 @@
+---
+import {
+  motionFailSafeMs,
+  motionOkClass,
+  motionReadyAttribute,
+} from "#/lib/motion.ts";
+---
+
+<script
+  is:inline
+  define:vars={{ motionOkClass, motionReadyAttribute, motionFailSafeMs }}
+>
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const root = document.documentElement;
+    root.classList.add(motionOkClass);
+
+    setTimeout(() => {
+      if (!root.hasAttribute(motionReadyAttribute)) {
+        root.classList.remove(motionOkClass);
+      }
+    }, motionFailSafeMs);
+  }
+</script>

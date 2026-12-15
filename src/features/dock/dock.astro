@@ -1,0 +1,62 @@
+---
+import { en } from "#/components/copy/en.ts";
+import { es } from "#/components/copy/es.ts";
+import Icon from "#/components/ui/icon.astro";
+import { homeSectionId, sections } from "#/config/sections.ts";
+import { en as dockEn } from "#/features/dock/copy/en.ts";
+import { es as dockEs } from "#/features/dock/copy/es.ts";
+import DockButton from "#/components/ui/dock-button.astro";
+import DockNavItem from "#/features/dock/dock-nav-item.astro";
+import LanguageLink from "#/features/dock/language-link.astro";
+import ThemeMenu from "#/features/theme/theme-menu.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
+
+type Props = {
+  homePath?: string;
+  languageHref?: string;
+};
+
+const { homePath, languageHref } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
+const dockCopy = pick({ en: dockEn, es: dockEs }, locale);
+---
+
+<nav
+  aria-label={dockCopy.label}
+  class="pointer-events-none fixed inset-x-0 bottom-dock z-50 flex justify-center px-2"
+>
+  <div
+    data-dock-bar
+    class="pointer-events-auto relative flex items-center gap-0.5 rounded-full bg-float p-1 shadow-floating backdrop-blur-float backdrop-saturate-140 max-2xs:gap-0"
+  >
+    <span
+      data-dock-highlight
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-y-1 left-0 w-0 rounded-full opacity-0 brand-fill"
+    ></span>
+    <DockButton
+      href={homePath ?? `#${homeSectionId}`}
+      aria-label={homePath === undefined ? copy.nav.top : copy.nav.home}
+      data-tip=""
+    >
+      <Icon logo="mark" class="size-5" />
+    </DockButton>
+    <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
+    ></span>
+    {
+      sections.map(({ id, icon }) => (
+        <DockNavItem
+          id={id}
+          href={`${homePath ?? ""}#${id}`}
+          icon={icon}
+          label={copy.nav[id]}
+        />
+      ))
+    }
+    <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
+    ></span>
+    <ThemeMenu />
+    <LanguageLink href={languageHref} />
+  </div>
+</nav>

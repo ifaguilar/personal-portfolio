@@ -1,0 +1,29 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Common = {
+  nav?: boolean;
+  class?: string;
+};
+
+type Props =
+  | (Common & { href: string } & Omit<HTMLAttributes<"a">, "class">)
+  | (Common & { href?: never } & Omit<HTMLAttributes<"button">, "class">);
+
+const { nav = false, class: className, href, ...rest } = Astro.props;
+
+const Tag = href === undefined ? "button" : "a";
+const tagAttributes = href === undefined ? { type: "button" } : { href };
+---
+
+<Tag
+  {...tagAttributes}
+  {...rest}
+  class:list={[
+    "relative inline-flex h-9.5 min-w-9.5 items-center justify-center gap-2 rounded-full px-2 text-sm leading-normal font-medium text-muted transition duration-200 ease-out-quint hover:text-fg active:translate-y-px aria-current:text-on-brand max-2xs:min-w-8.5 max-2xs:px-1.5 xs:h-10.5 xs:min-w-10.5",
+    nav && "md:px-2.5 md:after:hidden lg:px-3.5",
+    className,
+  ]}
+>
+  <slot />
+</Tag>

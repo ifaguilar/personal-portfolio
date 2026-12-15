@@ -2,60 +2,32 @@ name: CI
 
 on:
   pull_request:
-    branches: ["main", "dev"]
+    branches: [main, dev]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
+permissions:
+  contents: read
+
 jobs:
-  lint:
+  check:
+    name: ${{ matrix.task }}
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [format:check, lint, build]
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup pnpm and Node.js
-        uses: pnpm/setup@v3
+      - uses: actions/checkout@v7
         with:
+          persist-credentials: false
+
+      - uses: pnpm/setup@v3
+        with:
+          runtime: node@lts
           cache: true
           require-lockfile: true
 
-      - name: Run linter
-        run: pnpm lint
-
-  format:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup pnpm and Node.js
-        uses: pnpm/setup@v3
-        with:
-          cache: true
-          require-lockfile: true
-
-      - name: Run formatter
-        run: pnpm format:check
-
-  build:
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup pnpm and Node.js
-        uses: pnpm/setup@v3
-        with:
-          cache: true
-          require-lockfile: true
-
-      - name: Run build
-        run: pnpm build
+      - run: pnpm ${{ matrix.task }}

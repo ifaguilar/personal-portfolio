@@ -1,0 +1,20 @@
+---
+import type { Phrase } from "#/features/experience/types.ts";
+
+type Props = {
+  text: Phrase | readonly Phrase[];
+};
+
+const { text } = Astro.props;
+const phrases = Array.isArray(text) ? text : [text];
+---
+
+{
+  phrases.map((phrase) =>
+    typeof phrase === "string" ? (
+      phrase
+    ) : (
+      <span lang={phrase.lang}>{phrase.text}</span>
+    ),
+  )
+}

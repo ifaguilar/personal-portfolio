@@ -1,0 +1,16 @@
+---
+type Props = {
+  class?: string;
+};
+
+const { class: className } = Astro.props;
+---
+
+<div
+  class:list={[
+    "mx-auto w-full max-w-page px-4 sm:px-8 3xl:max-w-page-wide",
+    className,
+  ]}
+>
+  <slot />
+</div>

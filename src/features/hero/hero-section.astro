@@ -1,0 +1,59 @@
+---
+import { en as sharedEn } from "#/components/copy/en.ts";
+import { es as sharedEs } from "#/components/copy/es.ts";
+import Backdrop from "#/components/ui/backdrop.astro";
+import Button from "#/components/ui/button.astro";
+import Container from "#/components/ui/container.astro";
+import DisplayHeading from "#/components/ui/display-heading.astro";
+import { homeSectionId } from "#/config/sections.ts";
+import { site } from "#/config/site.ts";
+import { en } from "#/features/hero/copy/en.ts";
+import { es } from "#/features/hero/copy/es.ts";
+import HeroFacts from "#/features/hero/hero-facts.astro";
+import HeroStatus from "#/features/hero/hero-status.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
+
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
+const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
+---
+
+<section
+  id={homeSectionId}
+  class="relative isolate flex min-h-svh items-center"
+>
+  <Backdrop variant="hero" />
+  <Container class="pt-12 pb-32 sm:pt-16">
+    <div class="grid items-center gap-8 md:grid-cols-12 md:gap-6">
+      <div
+        data-hero-text
+        class="flex flex-col items-start gap-6 motion-ok:*:opacity-0 md:col-span-full"
+      >
+        <HeroStatus status={copy.status} />
+        <DisplayHeading title={site.name} subtitle={copy.role} />
+        <p
+          class="max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg"
+        >
+          {copy.body}
+        </p>
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-4">
+          <Button href="#projects">{copy.ctaProjects}</Button>
+          <Button href="#contact" variant="secondary">
+            {sharedCopy.contactMe}
+          </Button>
+        </div>
+        <HeroFacts
+          label={copy.metaLabel}
+          location={copy.location}
+          languages={copy.langs}
+        />
+      </div>
+    </div>
+  </Container>
+</section>
+
+<script>
+  import { initHeroEntrance } from "#/features/hero/scripts/hero-entrance.ts";
+
+  void initHeroEntrance();
+</script>

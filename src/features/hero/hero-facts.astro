@@ -1,0 +1,26 @@
+---
+import Icon from "#/components/ui/icon.astro";
+
+type Props = {
+  label: string;
+  location: string;
+  languages: string;
+};
+
+const { label, location, languages } = Astro.props;
+const facts = [
+  { icon: "map-pin", text: location },
+  { icon: "globe", text: languages },
+] as const;
+---
+
+<ul aria-label={label} class="flex flex-wrap gap-x-5 gap-y-2 text-sm/normal text-muted">
+  {
+    facts.map(({ icon, text }) => (
+      <li class="inline-flex items-center gap-2">
+        <Icon name={icon} class="size-4" />
+        <span>{text}</span>
+      </li>
+    ))
+  }
+</ul>

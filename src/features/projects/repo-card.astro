@@ -1,0 +1,30 @@
+---
+import Avatar from "#/components/ui/avatar.astro";
+import ExternalSuffix from "#/components/ui/external-suffix.astro";
+import Icon from "#/components/ui/icon.astro";
+import Panel from "#/components/ui/panel.astro";
+import { site } from "#/config/site.ts";
+import { en } from "#/features/projects/copy/en.ts";
+import { es } from "#/features/projects/copy/es.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<Panel
+  as="a"
+  variant="card"
+  href={site.githubUrl}
+  target="_blank"
+  rel="noopener noreferrer"
+  class="flex h-full flex-col items-start justify-center gap-3 transition duration-300 ease-out-quint glow-hover active:translate-y-px"
+>
+  <Avatar size="lg" />
+  <span class="text-xl font-semibold tracking-tight text-balance text-brand">
+    <span>{copy.allRepos}</span><Icon
+      name="arrow-up-right"
+      class="ml-1 inline-block size-4 align-middle"
+    />
+  </span>{" "}
+  <span class="text-muted">{copy.allReposLine}</span><ExternalSuffix />
+</Panel>

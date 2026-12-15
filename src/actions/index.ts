@@ -1,5 +1,5 @@
-import { emails } from "@/actions/send-email";
+import { contact } from "#/actions/contact.ts";
 
 export const server = {
-  emails,
+  contact,
 };

@@ -1,20 +1,44 @@
 ---
-import BaseLayout from '@/components/layouts/base-layout.astro';
-import Header from "@/components/astro/header.astro";
-import Footer from "@/components/astro/footer.astro";
+import { en } from "#/components/copy/en.ts";
+import { es } from "#/components/copy/es.ts";
+import BaseLayout from "#/components/layouts/base-layout.astro";
+import Button from "#/components/ui/button.astro";
+import Dock from "#/features/dock/dock.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 type Props = {
   title?: string;
   description?: string;
-  socialImage?: string;
-}
+  indexable?: boolean;
+  homePath?: string;
+  languageHref?: string;
+};
 
+const { homePath, languageHref, ...layoutProps } = Astro.props;
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---
 
-<BaseLayout {...Astro.props}>
-    <Header />
-    <main class="grow flex flex-col gap-16">
-        <slot />
-    </main>
-    <Footer />
+<BaseLayout {...layoutProps}>
+  <Button
+    href="#main"
+    class="fixed top-3 left-3 z-100 -translate-y-24 focus:translate-y-0"
+  >
+    {copy.a11y.skip}
+  </Button>
+  <Dock homePath={homePath} languageHref={languageHref} />
+  <main id="main">
+    <slot />
+  </main>
+  <slot name="footer" />
+  <script>
+    import { initActiveSection } from "#/features/dock/scripts/active-section.ts";
+    import { initDockHighlight } from "#/features/dock/scripts/dock-highlight.ts";
+    import { initLanguageLink } from "#/features/dock/scripts/language-link.ts";
+    import { initThemeMenu } from "#/features/theme/scripts/theme-menu.ts";
+
+    initDockHighlight();
+    initLanguageLink();
+    initActiveSection();
+    initThemeMenu();
+  </script>
 </BaseLayout>

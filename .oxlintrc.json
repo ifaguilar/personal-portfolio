@@ -1,14 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": [
-    "eslint",
-    "typescript",
-    "unicorn",
-    "oxc",
-    "import",
-    "react",
-    "jsx-a11y"
-  ],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc", "import", "jsx-a11y"],
   "categories": {
     "correctness": "error",
     "suspicious": "error",
@@ -28,7 +20,7 @@
         "patterns": [
           {
             "regex": "^\\.{1,2}/",
-            "message": "Use the project's absolute import alias, not a relative path."
+            "message": "Import from src through #/ (package.json imports), not a relative path."
           }
         ]
       }
@@ -60,20 +52,12 @@
     "typescript/no-non-null-assertion": "error",
     "typescript/consistent-type-definitions": ["error", "type"],
     "import/consistent-type-specifier-style": ["error", "prefer-top-level"],
-    "no-restricted-globals": [
-      "error",
-      {
-        "name": "Date",
-        "message": "Use Temporal instead of Date."
-      }
-    ],
     "import/no-unassigned-import": [
       "error",
       {
         "allow": ["**/*.css"]
       }
-    ],
-    "react/react-in-jsx-scope": "off"
+    ]
   },
   "overrides": [
     {
@@ -98,20 +82,6 @@
       "files": ["scripts/**"],
       "rules": {
         "eslint/no-console": "off"
-      }
-    },
-    {
-      "files": ["**/components/ui/**"],
-      "rules": {
-        "jsx-a11y/label-has-associated-control": "off",
-        "jsx-a11y/prefer-tag-over-role": "off",
-        "jsx-a11y/click-events-have-key-events": "off",
-        "jsx-a11y/no-noninteractive-element-interactions": "off",
-        "react/no-array-index-key": "off",
-        "react/jsx-no-constructed-context-values": "off",
-        "eslint/eqeqeq": "off",
-        "typescript/no-unsafe-type-assertion": "off",
-        "no-magic-numbers": "off"
       }
     }
   ],

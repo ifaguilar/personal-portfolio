@@ -1,0 +1,32 @@
+---
+import InfoHeader from "#/components/ui/info-header.astro";
+import Link from "#/components/ui/link.astro";
+import Surface from "#/components/ui/surface.astro";
+import { site } from "#/config/site.ts";
+import { en } from "#/features/about/copy/en.ts";
+import { es } from "#/features/about/copy/es.ts";
+import LanguageRow from "#/features/about/language-row.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<Surface class="p-4">
+  <InfoHeader icon="languages" label={copy.langLabel} />
+  <ul class="@container mt-4 flex flex-col gap-2 @max-languages:gap-3">
+    <LanguageRow name={copy.langEs}>
+      <span class="ml-auto text-sm text-muted @max-languages:ml-0">
+        {copy.native}
+      </span>
+    </LanguageRow>
+    <LanguageRow name={copy.langEn}>
+      <span
+        class="ml-auto flex flex-col items-end gap-0.5 text-right @max-languages:ml-0 @max-languages:items-start @max-languages:text-left"
+      >
+        <span class="text-sm text-muted">{copy.pro}</span>{" "}<Link href={site.efSetUrl} external arrow class="text-sm">
+          {copy.cert}
+        </Link>
+      </span>
+    </LanguageRow>
+  </ul>
+</Surface>

@@ -1,0 +1,22 @@
+---
+import Backdrop from "#/components/ui/backdrop.astro";
+import Container from "#/components/ui/container.astro";
+import SectionHeading from "#/components/ui/section-heading.astro";
+
+type Props = {
+  id: string;
+  title: string;
+  lead: string;
+  backdrop?: boolean;
+};
+
+const { id, title, lead, backdrop = false } = Astro.props;
+---
+
+<section id={id} class:list={["py-12 md:py-18", backdrop && "relative isolate"]}>
+  {backdrop && <Backdrop variant="orbs" />}
+  <Container>
+    <SectionHeading title={title} lead={lead} />
+    <slot />
+  </Container>
+</section>

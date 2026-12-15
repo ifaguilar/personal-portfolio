@@ -1,0 +1,16 @@
+---
+type Props = {
+  kind: "both" | "me" | "you";
+  class: string;
+};
+
+const { kind, class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    kind === "both" && "bg-brand inset-shadow-highlight",
+    kind === "me" && "inset-shadow-outline",
+    kind === "you" && "bg-neutral-fill/45",
+    className,
+  ]}></span>

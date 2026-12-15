@@ -1,0 +1,39 @@
+---
+import Link from "#/components/ui/link.astro";
+import Panel from "#/components/ui/panel.astro";
+import TagList from "#/components/ui/tag-list.astro";
+import { en } from "#/features/projects/copy/en.ts";
+import { es } from "#/features/projects/copy/es.ts";
+import ProjectHeader from "#/features/projects/project-header.astro";
+import type { Project } from "#/features/projects/types.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
+
+type Props = {
+  project: Project;
+};
+
+const { project } = Astro.props;
+const locale = toLocale(Astro.currentLocale);
+const copy = pick({ en, es }, locale);
+---
+
+<Panel
+  as="li"
+  variant="card"
+  class="flex h-full flex-col gap-4 transition-shadow duration-300 ease-out-quint glow-hover"
+  style={{ "--project": project.color, "--glow": "var(--project)" }}
+>
+  <ProjectHeader project={project} />
+  <p class="leading-relaxed text-pretty text-muted">
+    {project.description[locale]}
+  </p>
+  <TagList tags={project.tags} />
+  <div class="mt-auto flex flex-wrap gap-x-5 gap-y-2 pt-2">
+    <Link href={project.siteUrl} external arrow context={project.name}>
+      <span>{copy.live}</span>
+    </Link>
+    <Link href={project.repoUrl} external arrow context={project.name}>
+      <span>GitHub</span>
+    </Link>
+  </div>
+</Panel>

@@ -1,0 +1,26 @@
+---
+import Icon from "#/components/ui/icon.astro";
+import type { IconName } from "#/components/ui/icons.ts";
+
+type Props = {
+  icon: IconName;
+  size?: "md" | "lg";
+  tone?: "muted" | "danger" | "success";
+  class?: string;
+};
+
+const { icon, size = "md", tone = "muted", class: className } = Astro.props;
+---
+
+<span
+  class:list={[
+    "inline-grid shrink-0 place-items-center rounded-lg bg-l2-hi shadow-raised",
+    size === "lg" ? "size-10" : "size-9",
+    tone === "muted" && "text-muted",
+    tone === "danger" && "text-danger",
+    tone === "success" && "text-success",
+    className,
+  ]}
+>
+  <Icon name={icon} class={size === "lg" ? "size-5" : "size-4"} />
+</span>

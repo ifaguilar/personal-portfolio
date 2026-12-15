@@ -1,0 +1,41 @@
+---
+import type { HTMLAttributes } from "astro/types";
+import ExternalSuffix from "#/components/ui/external-suffix.astro";
+
+type Props = Omit<HTMLAttributes<"a">, "class"> & {
+  href: string;
+  external?: boolean;
+  context?: string;
+  arrow?: boolean;
+  inline?: boolean;
+  class?: string;
+};
+
+const {
+  href,
+  external = false,
+  context,
+  arrow = false,
+  inline = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const externalAttributes = external
+  ? { target: "_blank", rel: "noopener noreferrer" }
+  : {};
+---
+
+<a
+  href={href}
+  {...externalAttributes}
+  {...rest}
+  class:list={[
+    inline ? "inline" : "inline-flex",
+    "items-center gap-1 font-medium text-brand underline-offset-4 hover:underline pointer-coarse:-my-2.5 pointer-coarse:py-2.5",
+    className,
+  ]}
+>
+  <slot />
+  {external && <ExternalSuffix context={context} arrow={arrow} />}
+</a>

@@ -1,0 +1,19 @@
+---
+import InfoHeader from "#/components/ui/info-header.astro";
+import Surface from "#/components/ui/surface.astro";
+import { en } from "#/features/about/copy/en.ts";
+import { es } from "#/features/about/copy/es.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+<Surface class="p-4">
+  <InfoHeader icon="graduation-cap" label={copy.eduLabel} />
+  <p class="mt-4 font-semibold">{copy.eduDegree}</p>
+  <p class="mt-1 text-sm text-muted">
+    <span class="block" lang="es">{copy.eduSchool}</span>{" "}<span
+      class="block tabular-nums">{copy.eduYears}</span
+    >
+  </p>
+</Surface>

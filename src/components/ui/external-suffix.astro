@@ -1,0 +1,18 @@
+---
+import { en } from "#/components/copy/en.ts";
+import { es } from "#/components/copy/es.ts";
+import Icon from "#/components/ui/icon.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
+
+type Props = {
+  context?: string;
+  arrow?: boolean;
+};
+
+const { context, arrow = false } = Astro.props;
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+---
+
+{context !== undefined && <span class="sr-only">, {context}</span>}
+{arrow && <Icon name="arrow-up-right" class="size-3.5" />}
+<span class="sr-only">{copy.a11y.newTab}</span>

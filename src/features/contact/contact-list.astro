@@ -1,0 +1,44 @@
+---
+import { en } from "#/components/copy/en.ts";
+import { es } from "#/components/copy/es.ts";
+import Icon from "#/components/ui/icon.astro";
+import { site } from "#/config/site.ts";
+import ContactRow from "#/features/contact/contact-row.astro";
+import CopyButton from "#/features/contact/copy-button.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
+
+const copy = pick({ en, es }, toLocale(Astro.currentLocale));
+
+function handle(url: string): string {
+  return new URL(url).pathname.split("/").findLast(Boolean) ?? "";
+}
+---
+
+<ul class="flex flex-col gap-2">
+  <ContactRow
+    icon="mail"
+    label={copy.email}
+    href={`mailto:${site.email}`}
+    value={site.email}
+  >
+    <CopyButton slot="end" />
+  </ContactRow>
+  <ContactRow
+    icon="linkedin"
+    label="LinkedIn"
+    href={site.linkedinUrl}
+    value={`in/${handle(site.linkedinUrl)}`}
+    external
+  >
+    <Icon slot="end" name="arrow-up-right" class="size-3.5 text-muted" />
+  </ContactRow>
+  <ContactRow
+    icon="github"
+    label="GitHub"
+    href={site.githubUrl}
+    value={handle(site.githubUrl)}
+    external
+  >
+    <Icon slot="end" name="arrow-up-right" class="size-3.5 text-muted" />
+  </ContactRow>
+</ul>

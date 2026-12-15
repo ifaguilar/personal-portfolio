@@ -1,0 +1,42 @@
+---
+import Icon from "#/components/ui/icon.astro";
+import MockField from "#/features/projects/mocks/mock-field.astro";
+import MockPill from "#/features/projects/mocks/mock-pill.astro";
+import Poster from "#/features/projects/mocks/poster.astro";
+
+const posters = [
+  {
+    from: "var(--color-orange-500)",
+    to: "var(--color-orange-900)",
+    rating: "8.4",
+  },
+  { from: "var(--color-sky-500)", to: "var(--color-blue-900)", rating: "7.9" },
+  {
+    from: "var(--color-rose-600)",
+    to: "var(--color-rose-950)",
+    rating: "8.1",
+  },
+  {
+    from: "var(--color-lime-500)",
+    to: "var(--color-green-900)",
+    rating: "7.6",
+  },
+];
+---
+
+<div class="flex items-center gap-2 border-b border-hairline px-4 py-3">
+  <MockField class="flex-1">
+    <Icon name="search" class="size-3" />Search movies, shows, people
+  </MockField>
+</div>
+<div class="p-4">
+  <p class="mb-3 text-sm font-semibold">Trending this week</p>
+  <div class="grid grid-cols-4 gap-2">
+    {posters.map((poster) => <Poster {...poster} />)}
+  </div>
+  <div class="mt-3 flex gap-1.5">
+    <MockPill tone="red">Movies</MockPill><MockPill>TV</MockPill><MockPill
+      >People</MockPill
+    >
+  </div>
+</div>

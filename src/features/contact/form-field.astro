@@ -1,0 +1,53 @@
+---
+import Icon from "#/components/ui/icon.astro";
+import { limits } from "#/features/contact/form-rules.ts";
+import type { FieldName } from "#/features/contact/form-rules.ts";
+
+type Props = {
+  name: FieldName;
+  label: string;
+  placeholder: string;
+  autocomplete?: "name" | "email";
+  class?: string;
+};
+
+const {
+  name,
+  label,
+  placeholder,
+  autocomplete,
+  class: className,
+} = Astro.props;
+const id = `contact-${name}`;
+const errorId = `${name}-error`;
+const fieldLimits: { min?: number; max: number } = limits[name];
+const multiline = name === "message";
+const Control = multiline ? "textarea" : "input";
+const controlAttributes = {
+  id,
+  name,
+  required: true,
+  minlength: fieldLimits.min,
+  maxlength: fieldLimits.max,
+  placeholder,
+  ...(multiline
+    ? {}
+    : { type: name === "email" ? "email" : undefined, autocomplete }),
+};
+---
+
+<div class:list={["flex flex-col gap-1.5 text-sm/normal font-medium", className]}>
+  <label for={id}>{label}</label>
+  <Control
+    {...controlAttributes}
+    data-field={name}
+    class:list={[
+      "w-full rounded-xl bg-recess px-3.5 text-base font-normal text-fg shadow-recess placeholder:text-muted focus-visible:outline-offset-2 aria-invalid:bg-danger-fill aria-invalid:placeholder:text-transparent",
+      multiline ? "min-h-36 resize-y py-3" : "min-h-11 py-2.5",
+    ]}
+  />
+  <p id={errorId} class="mt-0.5 flex gap-1.5 text-sm text-danger" hidden>
+    <Icon name="circle-exclamation-point" class="mt-0.5 size-4" />
+    <span data-error-text></span>
+  </p>
+</div>

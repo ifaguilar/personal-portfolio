@@ -1,0 +1,25 @@
+---
+import type { HTMLTag, Polymorphic } from "astro/types";
+
+type Props<Tag extends HTMLTag> = Polymorphic<{ as: Tag }> & {
+  dot?: boolean;
+};
+
+const {
+  as: Tag = "span",
+  dot = false,
+  class: className,
+  ...rest
+} = Astro.props;
+---
+
+<Tag
+  class:list={[
+    "inline-flex items-center gap-1.5 rounded-md bg-l2-hi px-2 py-0.5 text-sm/normal text-muted shadow-raised",
+    dot && "before:size-1.5 before:rounded-full before:bg-(--project)",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>
