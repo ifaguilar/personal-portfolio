@@ -4,20 +4,27 @@ import ExternalSuffix from "#/components/ui/external-suffix.astro";
 
 type Common = {
   variant?: "primary" | "secondary";
-  size?: "md" | "sm";
   external?: boolean;
   context?: string;
   arrow?: boolean;
   class?: string;
 };
 
-type Props =
-  | (Common & { href: string } & Omit<HTMLAttributes<"a">, "class">)
-  | (Common & { href?: never } & Omit<HTMLAttributes<"button">, "class">);
+type Size =
+  | { size?: "md" | "sm"; label?: never }
+  | { size: "icon"; label: string };
+
+type Props = Common &
+  Size &
+  (
+    | ({ href: string } & Omit<HTMLAttributes<"a">, "class">)
+    | ({ href?: never } & Omit<HTMLAttributes<"button">, "class">)
+  );
 
 const {
   variant = "primary",
   size = "md",
+  label,
   external = false,
   context,
   arrow = false,
@@ -34,14 +41,25 @@ const tagAttributes =
         href,
         ...(external && { target: "_blank", rel: "noopener noreferrer" }),
       };
+const iconAttributes =
+  label === undefined
+    ? {}
+    : {
+        "data-tip": "",
+        ...(external ? { "data-tip-label": label } : { "aria-label": label }),
+      };
 ---
 
 <Tag
   {...tagAttributes}
+  {...iconAttributes}
   {...rest}
   class:list={[
     "group/action inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition duration-200 ease-out-quint motion-safe:hover:not-aria-disabled:-translate-y-px motion-safe:active:not-aria-disabled:scale-97 motion-safe:active:duration-80",
-    size === "sm" ? "h-10 px-4 text-sm/normal" : "h-11 px-5 text-base",
+    size === "md" && "h-11 px-5 text-base",
+    size === "sm" && "h-10 px-4 text-sm/normal",
+    size === "icon" &&
+      "size-10 shrink-0 data-copied:text-success data-failed:text-danger",
     variant === "primary" &&
       "brand-fill brand-lift hover:not-aria-disabled:brightness-106 aria-disabled:cursor-progress aria-disabled:saturate-70",
     variant === "secondary" && "button-secondary",
@@ -49,5 +67,6 @@ const tagAttributes =
   ]}
 >
   <slot />
+  {external && label !== undefined && <span class="sr-only">{label}</span>}
   {external && <ExternalSuffix context={context} arrow={arrow} />}
 </Tag>
