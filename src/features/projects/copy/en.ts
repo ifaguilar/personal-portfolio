@@ -8,9 +8,6 @@ export const en = {
   categories: {
     entertainment: "Entertainment",
     productivity: "Productivity",
-    finance: "Finance",
-    devops: "DevOps",
-    ecommerce: "E-commerce",
   },
 };
 

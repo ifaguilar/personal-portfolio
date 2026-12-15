@@ -10,8 +10,5 @@ export const es: ProjectsCopy = {
   categories: {
     entertainment: "Entretenimiento",
     productivity: "Productividad",
-    finance: "Finanzas",
-    devops: "DevOps",
-    ecommerce: "E-commerce",
   },
 };
