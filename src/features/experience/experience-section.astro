@@ -11,7 +11,7 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---
 
 <Section id="experience" title={copy.title} lead={copy.lead}>
-  <Panel>
+  <Panel data-reveal>
     <ol class="flex flex-col">
       {companies.map((company) => <Company company={company} />)}
     </ol>

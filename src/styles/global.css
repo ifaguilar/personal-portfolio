@@ -201,6 +201,12 @@
     cursor: pointer;
   }
 
+  @media screen {
+    .motion-ok [data-reveal] {
+      opacity: 0;
+    }
+  }
+
   [data-tip] {
     position: relative;
   }

@@ -4,7 +4,7 @@ Isaac Aguilar's portfolio site at https://isaacaguilar.dev: a one-page site in E
 
 ## Principles
 
-- **Static first:** pages are Astro components; interactivity is small TypeScript modules in Astro `<script>` tags; no UI framework (no React, no Base UI). Motion animates only what CSS can't, such as the dock highlight's spring and the hero entrance; it is loaded through `loadMotion()` in `lib/motion.ts`, never imported statically, so a failed load costs only the animation.
+- **Static first:** pages are Astro components; interactivity is small TypeScript modules in Astro `<script>` tags; no UI framework (no React, no Base UI). Motion animates what CSS can't, such as the dock highlight's spring, the hero entrance and the scroll reveals; it is loaded through `loadMotion()` in `lib/motion.ts`, never imported statically, so a failed load costs only the animation.
 - **Content in files:** copy and structured content live in typed files next to their feature; MDX stays configured for future posts.
 - **Cheap to abuse-proof:** bot probes are 404'd by `netlify.toml` redirects and edge functions filter scanners and rate-limit before SSR runs.
 
