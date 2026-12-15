@@ -1,3 +1,13 @@
+type Motion = typeof import("#/lib/motion-api.ts");
+
+let motion: Promise<Motion | null> | undefined;
+
+export function loadMotion(): Promise<Motion | null> {
+  motion ??= import("#/lib/motion-api.ts").catch(() => null);
+
+  return motion;
+}
+
 export function prefersReducedMotion(): boolean {
   return matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

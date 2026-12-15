@@ -30,7 +30,7 @@ export function showResult(views: FormViews, view: ResultView): void {
   views.results.success.hidden = view !== "success";
   views.results.failure.hidden = view !== "failure";
   result.querySelector("h3")?.focus();
-  playResultEntrance(result);
+  void playResultEntrance(result);
 }
 
 export function showForm(views: FormViews): void {

@@ -1,5 +1,3 @@
-import { animate } from "motion";
-
 import {
   defaultTheme,
   themeColors,
@@ -7,7 +5,12 @@ import {
   themes,
 } from "#/features/theme/constants.ts";
 import type { Theme } from "#/features/theme/constants.ts";
-import { durations, ease, prefersReducedMotion } from "#/lib/motion.ts";
+import {
+  durations,
+  ease,
+  loadMotion,
+  prefersReducedMotion,
+} from "#/lib/motion.ts";
 
 const menuOffset = 8;
 const menuScale = 0.96;
@@ -66,12 +69,18 @@ function setUpThemeMenu(button: HTMLElement, menu: HTMLElement): void {
     )?.focus();
 
     if (!prefersReducedMotion()) {
-      animate(
-        menu,
-        { opacity: [0, 1], y: [menuOffset, 0], scale: [menuScale, 1] },
-        { duration: durations.menu, ease },
-      );
+      void animateOpen();
     }
+  }
+
+  async function animateOpen() {
+    const motion = await loadMotion();
+
+    motion?.animate(
+      menu,
+      { opacity: [0, 1], y: [menuOffset, 0], scale: [menuScale, 1] },
+      { duration: durations.menu, ease },
+    );
   }
 
   function close(focusButton: boolean) {
