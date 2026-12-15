@@ -1,14 +1,14 @@
 ---
-import Panel from "@/components/ui/panel.astro";
-import Section from "@/components/ui/section.astro";
-import StatusDot from "@/components/ui/status-dot.astro";
-import Surface from "@/components/ui/surface.astro";
-import { en } from "@/features/about/copy/en";
-import { es } from "@/features/about/copy/es";
-import EducationCard from "@/features/about/education-card.astro";
-import LanguagesCard from "@/features/about/languages-card.astro";
-import PhotoFrame from "@/features/about/photo-frame.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import Panel from "#/components/ui/panel.astro";
+import Section from "#/components/ui/section.astro";
+import StatusDot from "#/components/ui/status-dot.astro";
+import Surface from "#/components/ui/surface.astro";
+import { en } from "#/features/about/copy/en.ts";
+import { es } from "#/features/about/copy/es.ts";
+import EducationCard from "#/features/about/education-card.astro";
+import LanguagesCard from "#/features/about/languages-card.astro";
+import PhotoFrame from "#/features/about/photo-frame.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---

@@ -1,4 +1,4 @@
-import type { FooterCopy } from "@/features/footer/copy/en";
+import type { FooterCopy } from "#/features/footer/copy/en.ts";
 
 export const es: FooterCopy = {
   desc: "Full‑stack software engineer en Honduras: diseño, construyo y lanzo productos web para equipos remotos.",

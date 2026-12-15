@@ -1,13 +1,13 @@
 ---
-import InfoHeader from "@/components/ui/info-header.astro";
-import Surface from "@/components/ui/surface.astro";
-import { site } from "@/config/site";
-import { en } from "@/features/contact/copy/en";
-import { es } from "@/features/contact/copy/es";
-import HoursFill from "@/features/contact/hours-fill.astro";
-import { formatHourRange } from "@/features/contact/lib/local-time";
-import { dayHours, utcLabel } from "@/features/contact/lib/overlap";
-import { intlLocale, pick, toLocale } from "@/lib/i18n";
+import InfoHeader from "#/components/ui/info-header.astro";
+import Surface from "#/components/ui/surface.astro";
+import { site } from "#/config/site.ts";
+import { en } from "#/features/contact/copy/en.ts";
+import { es } from "#/features/contact/copy/es.ts";
+import HoursFill from "#/features/contact/hours-fill.astro";
+import { formatHourRange } from "#/features/contact/lib/local-time.ts";
+import { dayHours, utcLabel } from "#/features/contact/lib/overlap.ts";
+import { intlLocale, pick, toLocale } from "#/lib/i18n.ts";
 
 const locale = toLocale(Astro.currentLocale);
 const copy = pick({ en, es }, locale);

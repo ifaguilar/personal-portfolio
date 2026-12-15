@@ -1,12 +1,12 @@
 ---
-import Avatar from "@/components/ui/avatar.astro";
-import ExternalSuffix from "@/components/ui/external-suffix.astro";
-import Icon from "@/components/ui/icon.astro";
-import Panel from "@/components/ui/panel.astro";
-import { site } from "@/config/site";
-import { en } from "@/features/projects/copy/en";
-import { es } from "@/features/projects/copy/es";
-import { pick, toLocale } from "@/lib/i18n";
+import Avatar from "#/components/ui/avatar.astro";
+import ExternalSuffix from "#/components/ui/external-suffix.astro";
+import Icon from "#/components/ui/icon.astro";
+import Panel from "#/components/ui/panel.astro";
+import { site } from "#/config/site.ts";
+import { en } from "#/features/projects/copy/en.ts";
+import { es } from "#/features/projects/copy/es.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---

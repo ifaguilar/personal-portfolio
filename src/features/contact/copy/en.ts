@@ -1,4 +1,4 @@
-import type { FieldErrorKey } from "@/features/contact/form-rules";
+import type { FieldErrorKey } from "#/features/contact/form-rules.ts";
 
 export const en = {
   title: "Contact",

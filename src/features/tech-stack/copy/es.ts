@@ -1,4 +1,4 @@
-import type { StackCopy } from "@/features/tech-stack/copy/en";
+import type { StackCopy } from "#/features/tech-stack/copy/en.ts";
 
 export const es: StackCopy = {
   title: "Tecnologías",

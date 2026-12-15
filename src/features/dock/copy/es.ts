@@ -1,4 +1,4 @@
-import type { DockCopy } from "@/features/dock/copy/en";
+import type { DockCopy } from "#/features/dock/copy/en.ts";
 
 export const es: DockCopy = {
   label: "Principal",

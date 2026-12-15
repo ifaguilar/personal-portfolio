@@ -1,11 +1,11 @@
 ---
-import { en } from "@/components/copy/en";
-import { es } from "@/components/copy/es";
-import Icon from "@/components/ui/icon.astro";
-import { site } from "@/config/site";
-import ContactRow from "@/features/contact/contact-row.astro";
-import CopyButton from "@/features/contact/copy-button.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import { en } from "#/components/copy/en.ts";
+import { es } from "#/components/copy/es.ts";
+import Icon from "#/components/ui/icon.astro";
+import { site } from "#/config/site.ts";
+import ContactRow from "#/features/contact/contact-row.astro";
+import CopyButton from "#/features/contact/copy-button.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 

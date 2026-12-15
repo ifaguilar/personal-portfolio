@@ -20,7 +20,7 @@
         "patterns": [
           {
             "regex": "^\\.{1,2}/",
-            "message": "Use the project's absolute import alias, not a relative path."
+            "message": "Import from src through #/ (package.json imports), not a relative path."
           }
         ]
       }

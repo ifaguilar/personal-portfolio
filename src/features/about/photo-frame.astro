@@ -1,9 +1,9 @@
 ---
-import Icon from "@/components/ui/icon.astro";
-import Tile from "@/components/ui/tile.astro";
-import { en } from "@/features/about/copy/en";
-import { es } from "@/features/about/copy/es";
-import { pick, toLocale } from "@/lib/i18n";
+import Icon from "#/components/ui/icon.astro";
+import Tile from "#/components/ui/tile.astro";
+import { en } from "#/features/about/copy/en.ts";
+import { es } from "#/features/about/copy/es.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---

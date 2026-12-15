@@ -1,12 +1,12 @@
 ---
-import Icon from "@/components/ui/icon.astro";
-import type { LucideIconName } from "@/components/ui/icons";
-import DockButton from "@/components/ui/dock-button.astro";
-import { defaultTheme, themes } from "@/features/theme/constants";
-import type { Theme } from "@/features/theme/constants";
-import { en } from "@/features/theme/copy/en";
-import { es } from "@/features/theme/copy/es";
-import { pick, toLocale } from "@/lib/i18n";
+import Icon from "#/components/ui/icon.astro";
+import type { LucideIconName } from "#/components/ui/icons.ts";
+import DockButton from "#/components/ui/dock-button.astro";
+import { defaultTheme, themes } from "#/features/theme/constants.ts";
+import type { Theme } from "#/features/theme/constants.ts";
+import { en } from "#/features/theme/copy/en.ts";
+import { es } from "#/features/theme/copy/es.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 const menuId = "theme-menu";

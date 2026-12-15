@@ -1,4 +1,4 @@
-import type { ThemeCopy } from "@/features/theme/copy/en";
+import type { ThemeCopy } from "#/features/theme/copy/en.ts";
 
 export const es: ThemeCopy = {
   label: "Tema",

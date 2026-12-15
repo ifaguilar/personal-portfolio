@@ -1,10 +1,10 @@
 ---
-import { en } from "@/components/copy/en";
-import { es } from "@/components/copy/es";
-import BaseLayout from "@/components/layouts/base-layout.astro";
-import Button from "@/components/ui/button.astro";
-import Dock from "@/features/dock/dock.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import { en } from "#/components/copy/en.ts";
+import { es } from "#/components/copy/es.ts";
+import BaseLayout from "#/components/layouts/base-layout.astro";
+import Button from "#/components/ui/button.astro";
+import Dock from "#/features/dock/dock.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 type Props = {
   title?: string;
@@ -28,10 +28,10 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
   </main>
   <slot name="footer" />
   <script>
-    import { initActiveSection } from "@/features/dock/scripts/active-section";
-    import { initDockHighlight } from "@/features/dock/scripts/dock-highlight";
-    import { initLanguageLink } from "@/features/dock/scripts/language-link";
-    import { initThemeMenu } from "@/features/theme/scripts/theme-menu";
+    import { initActiveSection } from "#/features/dock/scripts/active-section.ts";
+    import { initDockHighlight } from "#/features/dock/scripts/dock-highlight.ts";
+    import { initLanguageLink } from "#/features/dock/scripts/language-link.ts";
+    import { initThemeMenu } from "#/features/theme/scripts/theme-menu.ts";
 
     initDockHighlight();
     initLanguageLink();

@@ -1,15 +1,15 @@
 ---
-import { en } from "@/components/copy/en";
-import { es } from "@/components/copy/es";
-import Icon from "@/components/ui/icon.astro";
-import { homeSectionId, sections } from "@/config/sections";
-import { en as dockEn } from "@/features/dock/copy/en";
-import { es as dockEs } from "@/features/dock/copy/es";
-import DockButton from "@/components/ui/dock-button.astro";
-import DockNavItem from "@/features/dock/dock-nav-item.astro";
-import LanguageLink from "@/features/dock/language-link.astro";
-import ThemeMenu from "@/features/theme/theme-menu.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import { en } from "#/components/copy/en.ts";
+import { es } from "#/components/copy/es.ts";
+import Icon from "#/components/ui/icon.astro";
+import { homeSectionId, sections } from "#/config/sections.ts";
+import { en as dockEn } from "#/features/dock/copy/en.ts";
+import { es as dockEs } from "#/features/dock/copy/es.ts";
+import DockButton from "#/components/ui/dock-button.astro";
+import DockNavItem from "#/features/dock/dock-nav-item.astro";
+import LanguageLink from "#/features/dock/language-link.astro";
+import ThemeMenu from "#/features/theme/theme-menu.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const locale = toLocale(Astro.currentLocale);
 const copy = pick({ en, es }, locale);

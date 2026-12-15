@@ -1,18 +1,18 @@
-import { site } from "@/config/site";
-import { hoursRefreshMs } from "@/features/contact/constants";
+import { site } from "#/config/site.ts";
+import { hoursRefreshMs } from "#/features/contact/constants.ts";
 import {
   formatClock,
   formatHourRange,
   nowHours,
   visitorOffset,
   visitorZoneCity,
-} from "@/features/contact/lib/local-time";
+} from "#/features/contact/lib/local-time.ts";
 import {
   dayHours,
   overlapWindows,
   utcLabel,
-} from "@/features/contact/lib/overlap";
-import type { HourWindow } from "@/features/contact/lib/overlap";
+} from "#/features/contact/lib/overlap.ts";
+import type { HourWindow } from "#/features/contact/lib/overlap.ts";
 
 const percent = 100;
 const tenths = 10;

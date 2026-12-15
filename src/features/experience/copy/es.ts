@@ -1,4 +1,4 @@
-import type { ExperienceCopy } from "@/features/experience/copy/en";
+import type { ExperienceCopy } from "#/features/experience/copy/en.ts";
 
 export const es: ExperienceCopy = {
   title: "Experiencia",

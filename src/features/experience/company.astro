@@ -1,10 +1,10 @@
 ---
-import AppMark from "@/components/ui/app-mark.astro";
-import Link from "@/components/ui/link.astro";
-import Phrases from "@/features/experience/phrases.astro";
-import Role from "@/features/experience/role.astro";
-import type { Company } from "@/features/experience/types";
-import { toLocale } from "@/lib/i18n";
+import AppMark from "#/components/ui/app-mark.astro";
+import Link from "#/components/ui/link.astro";
+import Phrases from "#/features/experience/phrases.astro";
+import Role from "#/features/experience/role.astro";
+import type { Company } from "#/features/experience/types.ts";
+import { toLocale } from "#/lib/i18n.ts";
 
 type Props = {
   company: Company;

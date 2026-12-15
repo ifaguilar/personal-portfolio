@@ -6,8 +6,8 @@ import {
   CONTACT_FORM_MAX_LENGTHS,
   CONTACT_FORM_MIN_LENGTHS,
   DEFAULT_SUBJECT,
-} from "@/config/constants";
-import { site } from "@/config/site";
+} from "#/config/constants.ts";
+import { site } from "#/config/site.ts";
 
 const resend = new Resend(import.meta.env.RESEND_API_KEY);
 

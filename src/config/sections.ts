@@ -1,4 +1,4 @@
-import type { LucideIconName } from "@/components/ui/icons";
+import type { LucideIconName } from "#/components/ui/icons.ts";
 
 export const sections = [
   { id: "projects", icon: "layout-grid" },

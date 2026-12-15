@@ -1,4 +1,4 @@
-import { copyResetMs } from "@/features/contact/constants";
+import { copyResetMs } from "#/features/contact/constants.ts";
 
 type CopyState = "idle" | "copied" | "failed";
 

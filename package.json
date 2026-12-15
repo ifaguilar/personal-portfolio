@@ -6,6 +6,9 @@
   "license": "MIT",
   "author": "Isaac Aguilar",
   "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",

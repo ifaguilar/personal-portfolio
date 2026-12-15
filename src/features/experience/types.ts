@@ -1,4 +1,4 @@
-import type { Locale } from "@/lib/i18n";
+import type { Locale } from "#/lib/i18n.ts";
 
 export type Phrase = string | { text: string; lang: Locale };
 

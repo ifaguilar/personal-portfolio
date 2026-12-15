@@ -1,6 +1,6 @@
-import { homeSectionId, sections } from "@/config/sections";
-import type { SectionId } from "@/config/sections";
-import { emitSectionChange } from "@/features/dock/scripts/section-change";
+import { homeSectionId, sections } from "#/config/sections.ts";
+import type { SectionId } from "#/config/sections.ts";
+import { emitSectionChange } from "#/features/dock/scripts/section-change.ts";
 
 const observerMargin = "-45% 0px -50% 0px";
 

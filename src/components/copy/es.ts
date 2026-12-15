@@ -1,5 +1,5 @@
-import type { Copy } from "@/components/copy/en";
-import { site } from "@/config/site";
+import type { Copy } from "#/components/copy/en.ts";
+import { site } from "#/config/site.ts";
 
 export const es: Copy = {
   a11y: {

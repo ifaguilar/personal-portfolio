@@ -1,12 +1,12 @@
 ---
-import { en as sharedEn } from "@/components/copy/en";
-import { es as sharedEs } from "@/components/copy/es";
-import Button from "@/components/ui/button.astro";
-import Icon from "@/components/ui/icon.astro";
-import { en } from "@/features/contact/copy/en";
-import { es } from "@/features/contact/copy/es";
-import FormField from "@/features/contact/form-field.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import { en as sharedEn } from "#/components/copy/en.ts";
+import { es as sharedEs } from "#/components/copy/es.ts";
+import Button from "#/components/ui/button.astro";
+import Icon from "#/components/ui/icon.astro";
+import { en } from "#/features/contact/copy/en.ts";
+import { es } from "#/features/contact/copy/es.ts";
+import FormField from "#/features/contact/form-field.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const locale = toLocale(Astro.currentLocale);
 const copy = pick({ en, es }, locale);

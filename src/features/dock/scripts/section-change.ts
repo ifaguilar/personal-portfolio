@@ -1,4 +1,4 @@
-import type { SectionId } from "@/config/sections";
+import type { SectionId } from "#/config/sections.ts";
 
 type Listener = (id: SectionId | null) => void;
 

@@ -1,4 +1,4 @@
-import type { ProjectsCopy } from "@/features/projects/copy/en";
+import type { ProjectsCopy } from "#/features/projects/copy/en.ts";
 
 export const es: ProjectsCopy = {
   title: "Proyectos",

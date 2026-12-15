@@ -1,15 +1,15 @@
 ---
-import Backdrop from "@/components/ui/backdrop.astro";
-import Button from "@/components/ui/button.astro";
-import Container from "@/components/ui/container.astro";
-import DisplayHeading from "@/components/ui/display-heading.astro";
-import { homeSectionId } from "@/config/sections";
-import { site } from "@/config/site";
-import { en } from "@/features/hero/copy/en";
-import { es } from "@/features/hero/copy/es";
-import HeroFacts from "@/features/hero/hero-facts.astro";
-import HeroStatus from "@/features/hero/hero-status.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import Backdrop from "#/components/ui/backdrop.astro";
+import Button from "#/components/ui/button.astro";
+import Container from "#/components/ui/container.astro";
+import DisplayHeading from "#/components/ui/display-heading.astro";
+import { homeSectionId } from "#/config/sections.ts";
+import { site } from "#/config/site.ts";
+import { en } from "#/features/hero/copy/en.ts";
+import { es } from "#/features/hero/copy/es.ts";
+import HeroFacts from "#/features/hero/hero-facts.astro";
+import HeroStatus from "#/features/hero/hero-status.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---
@@ -49,7 +49,7 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 </section>
 
 <script>
-  import { initHeroEntrance } from "@/features/hero/scripts/hero-entrance";
+  import { initHeroEntrance } from "#/features/hero/scripts/hero-entrance.ts";
 
   initHeroEntrance();
 </script>

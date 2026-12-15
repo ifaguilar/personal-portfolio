@@ -1,4 +1,4 @@
-import type { ContactCopy } from "@/features/contact/copy/en";
+import type { ContactCopy } from "#/features/contact/copy/en.ts";
 
 export const es: ContactCopy = {
   title: "Contacto",

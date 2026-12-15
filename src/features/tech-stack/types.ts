@@ -1,5 +1,5 @@
-import type { IconName, LogoName } from "@/components/ui/icons";
-import type { StackCopy } from "@/features/tech-stack/copy/en";
+import type { IconName, LogoName } from "#/components/ui/icons.ts";
+import type { StackCopy } from "#/features/tech-stack/copy/en.ts";
 
 export type TechImage =
   | ImageMetadata

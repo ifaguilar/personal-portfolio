@@ -1,17 +1,17 @@
 ---
-import Button from "@/components/ui/button.astro";
-import Icon from "@/components/ui/icon.astro";
-import Panel from "@/components/ui/panel.astro";
-import TagList from "@/components/ui/tag-list.astro";
-import { en } from "@/features/projects/copy/en";
-import { es } from "@/features/projects/copy/es";
-import HookedMock from "@/features/projects/mocks/hooked-mock.astro";
-import LedgerlyMock from "@/features/projects/mocks/ledgerly-mock.astro";
-import ResumeMock from "@/features/projects/mocks/resume-mock.astro";
-import ProjectHeader from "@/features/projects/project-header.astro";
-import ProjectWell from "@/features/projects/project-well.astro";
-import type { FeaturedId, FeaturedProject } from "@/features/projects/types";
-import { pick, toLocale } from "@/lib/i18n";
+import Button from "#/components/ui/button.astro";
+import Icon from "#/components/ui/icon.astro";
+import Panel from "#/components/ui/panel.astro";
+import TagList from "#/components/ui/tag-list.astro";
+import { en } from "#/features/projects/copy/en.ts";
+import { es } from "#/features/projects/copy/es.ts";
+import HookedMock from "#/features/projects/mocks/hooked-mock.astro";
+import LedgerlyMock from "#/features/projects/mocks/ledgerly-mock.astro";
+import ResumeMock from "#/features/projects/mocks/resume-mock.astro";
+import ProjectHeader from "#/features/projects/project-header.astro";
+import ProjectWell from "#/features/projects/project-well.astro";
+import type { FeaturedId, FeaturedProject } from "#/features/projects/types.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 type Props = {
   project: FeaturedProject;

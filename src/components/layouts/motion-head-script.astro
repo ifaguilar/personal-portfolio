@@ -3,7 +3,7 @@ import {
   motionFailSafeMs,
   motionOkClass,
   motionReadyAttribute,
-} from "@/lib/motion";
+} from "#/lib/motion.ts";
 ---
 
 <script
@@ -13,6 +13,7 @@ import {
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const root = document.documentElement;
     root.classList.add(motionOkClass);
+
     setTimeout(() => {
       if (!root.hasAttribute(motionReadyAttribute)) {
         root.classList.remove(motionOkClass);

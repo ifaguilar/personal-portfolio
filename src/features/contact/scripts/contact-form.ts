@@ -1,5 +1,8 @@
-import { checkField, fieldNames } from "@/features/contact/form-rules";
-import type { FieldErrorKey, FieldName } from "@/features/contact/form-rules";
+import { checkField, fieldNames } from "#/features/contact/form-rules.ts";
+import type {
+  FieldErrorKey,
+  FieldName,
+} from "#/features/contact/form-rules.ts";
 
 type Field = {
   control: HTMLInputElement | HTMLTextAreaElement;

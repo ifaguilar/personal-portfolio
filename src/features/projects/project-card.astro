@@ -1,12 +1,12 @@
 ---
-import Link from "@/components/ui/link.astro";
-import Panel from "@/components/ui/panel.astro";
-import TagList from "@/components/ui/tag-list.astro";
-import { en } from "@/features/projects/copy/en";
-import { es } from "@/features/projects/copy/es";
-import ProjectHeader from "@/features/projects/project-header.astro";
-import type { Project } from "@/features/projects/types";
-import { pick, toLocale } from "@/lib/i18n";
+import Link from "#/components/ui/link.astro";
+import Panel from "#/components/ui/panel.astro";
+import TagList from "#/components/ui/tag-list.astro";
+import { en } from "#/features/projects/copy/en.ts";
+import { es } from "#/features/projects/copy/es.ts";
+import ProjectHeader from "#/features/projects/project-header.astro";
+import type { Project } from "#/features/projects/types.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 type Props = {
   project: Project;

@@ -1,11 +1,11 @@
 ---
-import Panel from "@/components/ui/panel.astro";
-import Section from "@/components/ui/section.astro";
-import { en } from "@/features/tech-stack/copy/en";
-import { es } from "@/features/tech-stack/copy/es";
-import { stackGroups } from "@/features/tech-stack/data/stack";
-import StackGroup from "@/features/tech-stack/stack-group.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import Panel from "#/components/ui/panel.astro";
+import Section from "#/components/ui/section.astro";
+import { en } from "#/features/tech-stack/copy/en.ts";
+import { es } from "#/features/tech-stack/copy/es.ts";
+import { stackGroups } from "#/features/tech-stack/data/stack.ts";
+import StackGroup from "#/features/tech-stack/stack-group.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---

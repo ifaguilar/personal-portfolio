@@ -1,13 +1,13 @@
 ---
 import { Font } from "astro:assets";
 
-import { en } from "@/components/copy/en";
-import MotionHeadScript from "@/components/layouts/motion-head-script.astro";
-import IconSprite from "@/components/ui/icon-sprite.astro";
-import { es } from "@/components/copy/es";
-import { site } from "@/config/site";
-import { themeColors } from "@/features/theme/constants";
-import ThemeHeadScript from "@/features/theme/theme-head-script.astro";
+import { en } from "#/components/copy/en.ts";
+import MotionHeadScript from "#/components/layouts/motion-head-script.astro";
+import IconSprite from "#/components/ui/icon-sprite.astro";
+import { es } from "#/components/copy/es.ts";
+import { site } from "#/config/site.ts";
+import { themeColors } from "#/features/theme/constants.ts";
+import ThemeHeadScript from "#/features/theme/theme-head-script.astro";
 import {
   defaultLocale,
   localeUrl,
@@ -16,8 +16,8 @@ import {
   pathWithoutLocale,
   pick,
   toLocale,
-} from "@/lib/i18n";
-import "@/styles/global.css";
+} from "#/lib/i18n.ts";
+import "#/styles/global.css";
 
 type Props = {
   title?: string;
@@ -127,7 +127,7 @@ const schemaData = {
     <IconSprite />
     <slot />
     <script>
-      import { initTooltips } from "@/components/scripts/tooltips";
+      import { initTooltips } from "#/components/scripts/tooltips.ts";
 
       initTooltips();
     </script>
