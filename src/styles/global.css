@@ -16,7 +16,6 @@
   --brand: oklch(0.501 0.28 263.82);
   --on-brand: oklch(1 0 0);
   --danger: var(--color-red-600);
-  --danger-fill: color-mix(in oklab, var(--color-red-500) 9%, transparent);
   --success: var(--color-emerald-700);
   --mid: oklch(0.615 0.211 256.1);
   --hairline: oklch(0 0 0 / 0.08);
@@ -30,6 +29,12 @@
   --lift-3:
     0 2px 6px oklch(0 0 0 / 0.06), 0 24px 48px -16px oklch(0 0 0 / 0.24);
   --neutral-fill: var(--color-neutral-400);
+  --button: oklch(1 0 0);
+  --button-hover: var(--color-neutral-100);
+  --button-ring: oklch(0 0 0 / 0.16);
+  --button-hl: oklch(1 0 0 / 0.7);
+  --button-drop: oklch(0 0 0 / 0.07);
+  --button-lift: oklch(0 0 0 / 0.35);
   color-scheme: light;
 }
 
@@ -46,7 +51,6 @@
   --brand: oklch(0.758 0.153 231.09);
   --on-brand: var(--color-neutral-950);
   --danger: var(--color-red-400);
-  --danger-fill: color-mix(in oklab, var(--color-red-400) 10%, transparent);
   --success: var(--color-emerald-500);
   --hairline: oklch(1 0 0 / 0.08);
   --ring: oklch(0 0 0 / 0.55);
@@ -57,6 +61,12 @@
   --lift-2: 0 1px 2px oklch(0 0 0 / 0.3);
   --lift-3: 0 2px 6px oklch(0 0 0 / 0.4), 0 24px 48px -16px oklch(0 0 0 / 0.75);
   --neutral-fill: var(--color-neutral-500);
+  --button: oklch(1 0 0 / 0.11);
+  --button-hover: oklch(1 0 0 / 0.16);
+  --button-ring: oklch(0 0 0 / 0.45);
+  --button-hl: oklch(1 0 0 / 0.12);
+  --button-drop: oklch(0 0 0 / 0.3);
+  --button-lift: oklch(0 0 0 / 0.6);
   color-scheme: dark;
 }
 
@@ -82,7 +92,6 @@
   --color-on-brand: var(--on-brand);
   --color-mid: var(--mid);
   --color-danger: var(--danger);
-  --color-danger-fill: var(--danger-fill);
   --color-success: var(--success);
   --color-hairline: var(--hairline);
   --color-neutral-fill: var(--neutral-fill);
@@ -154,6 +163,43 @@
   }
 }
 
+@utility brand-lift {
+  @media (hover: hover) {
+    &:hover:not(:active, [aria-disabled="true"]) {
+      box-shadow:
+        inset 0 0.5px 0 oklch(1 0 0 / 0.5),
+        inset 0 -0.5px 0 oklch(0 0 0 / 0.12),
+        0 1px 2px color-mix(in srgb, var(--brand) 35%, transparent),
+        0 4px 12px -4px color-mix(in srgb, var(--brand) 60%, transparent),
+        0 8px 22px -8px color-mix(in srgb, var(--brand) 70%, transparent);
+    }
+  }
+}
+
+@utility button-secondary {
+  background-color: var(--button);
+  color: var(--fg);
+  box-shadow:
+    0 0 0 0.5px var(--button-ring),
+    0 1px 2px var(--button-drop),
+    inset 0 0.5px 0 var(--button-hl);
+
+  @media (hover: hover) {
+    &:hover {
+      background-color: var(--button-hover);
+      box-shadow:
+        0 0 0 0.5px var(--button-ring),
+        0 1px 2px var(--button-drop),
+        inset 0 0.5px 0 var(--button-hl),
+        0 6px 16px -8px var(--button-lift);
+    }
+  }
+
+  &:active {
+    box-shadow: 0 0 0 0.5px var(--button-ring);
+  }
+}
+
 @utility grid-cols-featured {
   grid-template-columns: minmax(0, 1fr) 22rem;
 }
@@ -201,6 +247,12 @@
     cursor: pointer;
   }
 
+  @media screen {
+    .motion-ok [data-reveal] {
+      opacity: 0;
+    }
+  }
+
   [data-tip] {
     position: relative;
   }
@@ -230,6 +282,11 @@
 
   [data-tip-label]::after {
     content: attr(data-tip-label) / "";
+  }
+
+  [data-tip][data-copied]::after,
+  [data-tip][data-failed]::after {
+    color: inherit;
   }
 
   @media (hover: hover) {

@@ -1,0 +1,21 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = Omit<HTMLAttributes<"span">, "class" | "aria-hidden"> & {
+  active: boolean;
+  class?: string;
+};
+
+const { active, class: className, ...rest } = Astro.props;
+---
+
+<span
+  {...rest}
+  aria-hidden={active ? "false" : "true"}
+  class:list={[
+    "col-start-1 row-start-1 inline-flex items-center justify-center gap-2 transition duration-150 ease-out-quint aria-hidden:opacity-0 motion-safe:aria-hidden:scale-80 motion-safe:aria-hidden:blur-xs motion-reduce:transition-none",
+    className,
+  ]}
+>
+  <slot />
+</span>

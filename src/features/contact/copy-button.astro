@@ -1,6 +1,8 @@
 ---
+import Button from "#/components/ui/button.astro";
 import Icon from "#/components/ui/icon.astro";
-import IconButton from "#/components/ui/icon-button.astro";
+import Swap from "#/components/ui/swap.astro";
+import SwapItem from "#/components/ui/swap-item.astro";
 import { site } from "#/config/site.ts";
 import { en } from "#/features/contact/copy/en.ts";
 import { es } from "#/features/contact/copy/es.ts";
@@ -9,21 +11,25 @@ import { pick, toLocale } from "#/lib/i18n.ts";
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---
 
-<IconButton
+<Button
+  variant="secondary"
+  size="icon"
   label={copy.copy}
   data-copy={site.email}
   data-copied-label={copy.copied}
   data-failed-label={copy.copyFailed}
   class="z-1"
 >
-  <span data-copy-icon="idle" class="contents">
-    <Icon name="copy" class="size-4" />
-  </span>
-  <span data-copy-icon="copied" class="contents" hidden>
-    <Icon name="check" class="size-4" />
-  </span>
-  <span data-copy-icon="failed" class="contents" hidden>
-    <Icon name="x" class="size-4" />
-  </span>
-</IconButton>
+  <Swap>
+    <SwapItem data-copy-icon="idle" active>
+      <Icon name="copy" class="size-4" />
+    </SwapItem>
+    <SwapItem data-copy-icon="copied" active={false}>
+      <Icon name="check" class="size-4" />
+    </SwapItem>
+    <SwapItem data-copy-icon="failed" active={false}>
+      <Icon name="x" class="size-4" />
+    </SwapItem>
+  </Swap>
+</Button>
 <span class="sr-only" role="status" data-copy-status></span>

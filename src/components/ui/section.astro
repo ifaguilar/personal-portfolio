@@ -20,3 +20,9 @@ const { id, title, lead, backdrop = false } = Astro.props;
     <slot />
   </Container>
 </section>
+
+<script>
+  import { initReveal } from "#/components/scripts/reveal.ts";
+
+  void initReveal();
+</script>

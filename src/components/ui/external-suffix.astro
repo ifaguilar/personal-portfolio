@@ -14,5 +14,12 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---
 
 {context !== undefined && <span class="sr-only">, {context}</span>}
-{arrow && <Icon name="arrow-up-right" class="size-3.5" />}
+{
+  arrow && (
+    <Icon
+      name="arrow-up-right"
+      class="size-3.5 transition-transform duration-200 ease-out-quint motion-safe:group-hover/action:translate-x-0.5 motion-safe:group-hover/action:-translate-y-0.5"
+    />
+  )
+}
 <span class="sr-only">{copy.a11y.newTab}</span>

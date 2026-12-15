@@ -13,18 +13,22 @@ import {
 import type { FormViews } from "#/features/contact/scripts/form-views.ts";
 import { sendContact } from "#/features/contact/scripts/send-contact.ts";
 
+type Labels = {
+  idle: HTMLElement;
+  sending: HTMLElement;
+};
+
 type Controls = {
   form: HTMLFormElement;
   submit: HTMLElement;
-  label: HTMLElement;
+  labels: Labels;
   status: HTMLElement;
   fields: Field[];
   views: FormViews;
 };
 
-function setSending(controls: Controls, sending: boolean, idle: string): void {
-  const { submit, label, status } = controls;
-  const sendingLabel = submit.dataset.sending ?? "";
+function setSending(controls: Controls, sending: boolean): void {
+  const { submit, labels, status } = controls;
 
   if (sending) {
     submit.setAttribute("aria-disabled", "true");
@@ -32,20 +36,21 @@ function setSending(controls: Controls, sending: boolean, idle: string): void {
     submit.removeAttribute("aria-disabled");
   }
 
-  label.textContent = sending ? sendingLabel : idle;
-  status.textContent = sending ? sendingLabel : "";
+  labels.idle.setAttribute("aria-hidden", String(sending));
+  labels.sending.setAttribute("aria-hidden", String(!sending));
+  status.textContent = sending ? labels.sending.textContent.trim() : "";
 }
 
-async function submitForm(controls: Controls, idle: string): Promise<void> {
+async function submitForm(controls: Controls): Promise<void> {
   const { form, fields, views } = controls;
 
   if (showErrors(fields, checkFields(fields), form.dataset)) {
     return;
   }
 
-  setSending(controls, true, idle);
+  setSending(controls, true);
   const outcome = await sendContact(form);
-  setSending(controls, false, idle);
+  setSending(controls, false);
 
   if (typeof outcome === "object") {
     showErrors(fields, outcome, form.dataset);
@@ -55,8 +60,7 @@ async function submitForm(controls: Controls, idle: string): Promise<void> {
 }
 
 function setUpContactForm(controls: Controls): void {
-  const { form, submit, label, fields, views } = controls;
-  const idle = label.textContent;
+  const { form, submit, fields, views } = controls;
 
   for (const field of fields) {
     field.control.addEventListener("input", () => {
@@ -70,7 +74,7 @@ function setUpContactForm(controls: Controls): void {
     event.preventDefault();
 
     if (submit.getAttribute("aria-disabled") !== "true") {
-      void submitForm(controls, idle);
+      void submitForm(controls);
     }
   });
 
@@ -91,15 +95,24 @@ function setUpContactForm(controls: Controls): void {
     });
 }
 
+function findLabels(submit: HTMLElement): Labels | null {
+  const idle = submit.querySelector<HTMLElement>('[data-submit-label="idle"]');
+  const sending = submit.querySelector<HTMLElement>(
+    '[data-submit-label="sending"]',
+  );
+
+  return idle && sending ? { idle, sending } : null;
+}
+
 export function initContactForm(): void {
   const form = document.querySelector<HTMLFormElement>("#contact-form");
   const submit = form?.querySelector<HTMLElement>("[data-submit]");
-  const label = submit?.querySelector<HTMLElement>("[data-submit-label]");
+  const labels = submit ? findLabels(submit) : null;
   const status = form?.querySelector<HTMLElement>("[data-form-status]");
   const fields = form ? findFields(form) : null;
   const views = findFormViews();
 
-  if (form && submit && label && status && fields && views) {
-    setUpContactForm({ form, submit, label, status, fields, views });
+  if (form && submit && labels && status && fields && views) {
+    setUpContactForm({ form, submit, labels, status, fields, views });
   }
 }
