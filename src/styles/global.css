@@ -284,6 +284,11 @@
     content: attr(data-tip-label) / "";
   }
 
+  [data-tip][data-copied]::after,
+  [data-tip][data-failed]::after {
+    color: inherit;
+  }
+
   @media (hover: hover) {
     [data-tip]:hover::after {
       opacity: 1;

@@ -1,6 +1,6 @@
 ---
+import Button from "#/components/ui/button.astro";
 import Icon from "#/components/ui/icon.astro";
-import IconButton from "#/components/ui/icon-button.astro";
 import Swap from "#/components/ui/swap.astro";
 import SwapItem from "#/components/ui/swap-item.astro";
 import { site } from "#/config/site.ts";
@@ -11,7 +11,9 @@ import { pick, toLocale } from "#/lib/i18n.ts";
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---
 
-<IconButton
+<Button
+  variant="secondary"
+  size="icon"
   label={copy.copy}
   data-copy={site.email}
   data-copied-label={copy.copied}
@@ -29,5 +31,5 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
       <Icon name="x" class="size-4" />
     </SwapItem>
   </Swap>
-</IconButton>
+</Button>
 <span class="sr-only" role="status" data-copy-status></span>
