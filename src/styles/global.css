@@ -16,7 +16,6 @@
   --brand: oklch(0.501 0.28 263.82);
   --on-brand: oklch(1 0 0);
   --danger: var(--color-red-600);
-  --danger-fill: color-mix(in oklab, var(--color-red-500) 9%, transparent);
   --success: var(--color-emerald-700);
   --mid: oklch(0.615 0.211 256.1);
   --hairline: oklch(0 0 0 / 0.08);
@@ -46,7 +45,6 @@
   --brand: oklch(0.758 0.153 231.09);
   --on-brand: var(--color-neutral-950);
   --danger: var(--color-red-400);
-  --danger-fill: color-mix(in oklab, var(--color-red-400) 10%, transparent);
   --success: var(--color-emerald-500);
   --hairline: oklch(1 0 0 / 0.08);
   --ring: oklch(0 0 0 / 0.55);
@@ -82,7 +80,6 @@
   --color-on-brand: var(--on-brand);
   --color-mid: var(--mid);
   --color-danger: var(--danger);
-  --color-danger-fill: var(--danger-fill);
   --color-success: var(--success);
   --color-hairline: var(--hairline);
   --color-neutral-fill: var(--neutral-fill);
