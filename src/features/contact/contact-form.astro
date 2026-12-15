@@ -3,9 +3,13 @@ import { en as sharedEn } from "#/components/copy/en.ts";
 import { es as sharedEs } from "#/components/copy/es.ts";
 import Button from "#/components/ui/button.astro";
 import Icon from "#/components/ui/icon.astro";
+import Link from "#/components/ui/link.astro";
+import Tile from "#/components/ui/tile.astro";
+import { site } from "#/config/site.ts";
 import { en } from "#/features/contact/copy/en.ts";
 import { es } from "#/features/contact/copy/es.ts";
 import FormField from "#/features/contact/form-field.astro";
+import FormResult from "#/features/contact/form-result.astro";
 import { pick, toLocale } from "#/lib/i18n.ts";
 
 const locale = toLocale(Astro.currentLocale);
@@ -47,7 +51,7 @@ const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
       class="flex flex-wrap items-center justify-between gap-4 sm:col-span-2"
     >
       <p class="text-sm text-muted">{copy.response}</p>
-      <Button type="submit" data-submit>
+      <Button type="submit" data-submit data-sending={copy.sending}>
         <span data-submit-label>{copy.send}</span>
         <Icon name="send-horizontal" class="size-4" />
       </Button>
@@ -55,3 +59,17 @@ const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
     <p class="sr-only" role="status" data-form-status></p>
   </form>
 </div>
+<FormResult view="success" title={copy.thanks}>
+  <Tile slot="tile" icon="check" tone="success" size="lg" />
+  <p class="leading-relaxed text-muted">{copy.thanksBody}</p>
+  <Button slot="action" variant="secondary" size="sm" data-reset-form>
+    {copy.another}
+  </Button>
+</FormResult>
+<FormResult view="failure" title={copy.failed}>
+  <Tile slot="tile" icon="circle-exclamation-point" tone="danger" size="lg" />
+  <p class="max-w-sm leading-relaxed text-pretty text-muted">
+    {copy.failedBody}{" "}<Link inline href={`mailto:${site.email}`}>{site.email}</Link>.
+  </p>
+  <Button slot="action" size="sm" data-retry-form>{copy.retry}</Button>
+</FormResult>

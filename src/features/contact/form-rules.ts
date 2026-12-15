@@ -39,3 +39,13 @@ export function checkField(
 
   return value.length < limits.message.min ? "messageShort" : null;
 }
+
+export function isFieldErrorKey(value: string): value is FieldErrorKey {
+  return fieldErrorKeys.some((key) => key === value);
+}
+
+export function isFieldName(value: string): value is FieldName {
+  return fieldNames.some((name) => name === value);
+}
+
+export type FieldKeys = Partial<Record<FieldName, FieldErrorKey>>;

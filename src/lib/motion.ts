@@ -27,6 +27,12 @@ export const heroEntrance = {
   startDelay: 0.1,
 } as const;
 
+export const resultEntrance = {
+  y: 12,
+  duration: 0.5,
+  stagger: 0.06,
+} as const;
+
 export const motionOkClass = "motion-ok";
 
 export const motionReadyAttribute = "data-motion-ready";
