@@ -1,6 +1,6 @@
 # Personal Portfolio
 
-Isaac Aguilar's portfolio site at https://isaacaguilar.dev: a one-page site in English and Spanish (hero, projects, experience, tech stack, about, contact) and a contact form that emails the owner. It is being ported from an approved HTML prototype; until the port lands, the pages on `dev` are bare.
+Isaac Aguilar's portfolio site at https://isaacaguilar.dev: a one-page site in English and Spanish (hero, projects, experience, tech stack, about, contact) and a contact form that emails the owner. It is live since Dec 2026; `main` deploys to Netlify and work branches off `dev`.
 
 ## Principles
 
