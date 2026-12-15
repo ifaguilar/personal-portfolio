@@ -23,7 +23,7 @@ type Props = {
   title?: string;
   description?: string;
   socialImage?: string;
-  translated?: boolean;
+  indexable?: boolean;
 };
 
 const locale = toLocale(Astro.currentLocale);
@@ -33,19 +33,19 @@ const {
   title = copy.meta.title,
   description = copy.meta.description,
   socialImage = site.socialImage,
-  translated = true,
+  indexable = true,
 } = Astro.props;
 
 const path = pathWithoutLocale(Astro.url.pathname, locale);
 const canonicalURL = localeUrl(locale, path);
 const socialImageURL = new URL(socialImage, Astro.site);
-const alternates = translated
+const alternates = indexable
   ? locales.map((alternate) => ({
       hreflang: alternate,
       href: localeUrl(alternate, path),
     }))
   : [];
-const ogAlternates = translated
+const ogAlternates = indexable
   ? locales.filter((alternate) => alternate !== locale)
   : [];
 
@@ -79,14 +79,15 @@ const schemaData = {
     <title>{title}</title>
     <meta name="title" content={title} />
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
+    {!indexable && <meta name="robots" content="noindex" />}
+    {indexable && <link rel="canonical" href={canonicalURL} />}
     {
       alternates.map(({ hreflang, href }) => (
         <link rel="alternate" hreflang={hreflang} href={href} />
       ))
     }
     {
-      translated && (
+      indexable && (
         <link
           rel="alternate"
           hreflang="x-default"
@@ -96,7 +97,7 @@ const schemaData = {
     }
 
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    {indexable && <meta property="og:url" content={canonicalURL} />}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageURL} />
@@ -108,7 +109,7 @@ const schemaData = {
     }
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={canonicalURL} />
+    {indexable && <meta name="twitter:url" content={canonicalURL} />}
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
