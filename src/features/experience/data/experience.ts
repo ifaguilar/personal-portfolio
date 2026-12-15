@@ -43,8 +43,8 @@ export const companies: readonly Company[] = [
         dates: { en: "May 2025 – Apr 2026", es: "may 2025 – abr 2026" },
         bullets: [
           {
-            en: "Launched TCEvaluator with its first university clients in January 2026 after 3 months as the sole engineer, fixing failing evaluations across the FastAPI service, Node.js API and React frontend.",
-            es: "Lancé TCEvaluator con sus primeros clientes universitarios en enero de 2026, después de 3 meses como único ingeniero, corrigiendo las evaluaciones fallidas en el servicio en FastAPI, la API en Node.js y el frontend en React.",
+            en: "Launched TCEvaluator with its first university clients in January 2026 as sole engineer: designed the UI in Figma, built a React proof of concept in 3 weeks, then grew it into 8+ modules.",
+            es: "Lancé TCEvaluator con sus primeros clientes universitarios en enero de 2026 como único ingeniero: diseñé la UI en Figma, construí un proof of concept en React en 3 semanas y después la amplié a más de 8 módulos.",
           },
           {
             en: "Improved OCR extraction accuracy from 70% to 94% across transcripts, certificates and military records by benchmarking GPT, Claude and Gemini models and tuning their prompts.",
