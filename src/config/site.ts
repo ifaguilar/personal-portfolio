@@ -12,7 +12,7 @@ export const site = {
   reposUrl: `${githubUrl}?tab=repositories`,
   sourceUrl,
   issuesUrl: `${sourceUrl}/issues/new`,
-  efSetUrl: "#",
+  efSetUrl: "https://cert.efset.org/en/BdEZet",
   workHours: { start: 9, end: 17 },
   utcOffset: -6,
 } as const;
