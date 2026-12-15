@@ -1,8 +1,13 @@
 import { animate } from "motion";
 
-import type { SectionId } from "@/config/sections";
-import { onSectionChange } from "@/features/dock/scripts/section-change";
-import { durations, instant, prefersReducedMotion, spring } from "@/lib/motion";
+import type { SectionId } from "#/config/sections.ts";
+import { onSectionChange } from "#/features/dock/scripts/section-change.ts";
+import {
+  durations,
+  instant,
+  prefersReducedMotion,
+  spring,
+} from "#/lib/motion.ts";
 
 function trackSection(bar: HTMLElement, highlight: HTMLElement): void {
   let current: SectionId | null = null;

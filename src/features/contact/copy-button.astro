@@ -1,10 +1,10 @@
 ---
-import Icon from "@/components/ui/icon.astro";
-import IconButton from "@/components/ui/icon-button.astro";
-import { site } from "@/config/site";
-import { en } from "@/features/contact/copy/en";
-import { es } from "@/features/contact/copy/es";
-import { pick, toLocale } from "@/lib/i18n";
+import Icon from "#/components/ui/icon.astro";
+import IconButton from "#/components/ui/icon-button.astro";
+import { site } from "#/config/site.ts";
+import { en } from "#/features/contact/copy/en.ts";
+import { es } from "#/features/contact/copy/es.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---

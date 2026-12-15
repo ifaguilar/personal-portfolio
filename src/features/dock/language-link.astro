@@ -1,7 +1,7 @@
 ---
-import { en } from "@/features/dock/copy/en";
-import { es } from "@/features/dock/copy/es";
-import DockButton from "@/components/ui/dock-button.astro";
+import { en } from "#/features/dock/copy/en.ts";
+import { es } from "#/features/dock/copy/es.ts";
+import DockButton from "#/components/ui/dock-button.astro";
 import {
   localePath,
   locales,
@@ -9,7 +9,7 @@ import {
   pathWithoutLocale,
   pick,
   toLocale,
-} from "@/lib/i18n";
+} from "#/lib/i18n.ts";
 
 const locale = toLocale(Astro.currentLocale);
 const other = otherLocale(locale);

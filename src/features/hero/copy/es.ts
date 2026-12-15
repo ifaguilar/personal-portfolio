@@ -1,4 +1,4 @@
-import type { HeroCopy } from "@/features/hero/copy/en";
+import type { HeroCopy } from "#/features/hero/copy/en.ts";
 
 export const es: HeroCopy = {
   status: "Disponible ya para roles remotos",

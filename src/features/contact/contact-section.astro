@@ -1,17 +1,17 @@
 ---
-import { en as sharedEn } from "@/components/copy/en";
-import { es as sharedEs } from "@/components/copy/es";
-import Button from "@/components/ui/button.astro";
-import Icon from "@/components/ui/icon.astro";
-import Panel from "@/components/ui/panel.astro";
-import Section from "@/components/ui/section.astro";
-import { site } from "@/config/site";
-import ContactForm from "@/features/contact/contact-form.astro";
-import ContactList from "@/features/contact/contact-list.astro";
-import { en } from "@/features/contact/copy/en";
-import { es } from "@/features/contact/copy/es";
-import HoursCard from "@/features/contact/hours-card.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import { en as sharedEn } from "#/components/copy/en.ts";
+import { es as sharedEs } from "#/components/copy/es.ts";
+import Button from "#/components/ui/button.astro";
+import Icon from "#/components/ui/icon.astro";
+import Panel from "#/components/ui/panel.astro";
+import Section from "#/components/ui/section.astro";
+import { site } from "#/config/site.ts";
+import ContactForm from "#/features/contact/contact-form.astro";
+import ContactList from "#/features/contact/contact-list.astro";
+import { en } from "#/features/contact/copy/en.ts";
+import { es } from "#/features/contact/copy/es.ts";
+import HoursCard from "#/features/contact/hours-card.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const locale = toLocale(Astro.currentLocale);
 const copy = pick({ en, es }, locale);
@@ -42,9 +42,9 @@ const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
 </Section>
 
 <script>
-  import { initContactForm } from "@/features/contact/scripts/contact-form";
-  import { initCopyEmail } from "@/features/contact/scripts/copy-email";
-  import { initHoursCard } from "@/features/contact/scripts/hours-card";
+  import { initContactForm } from "#/features/contact/scripts/contact-form.ts";
+  import { initCopyEmail } from "#/features/contact/scripts/copy-email.ts";
+  import { initHoursCard } from "#/features/contact/scripts/hours-card.ts";
 
   initCopyEmail();
   initHoursCard();

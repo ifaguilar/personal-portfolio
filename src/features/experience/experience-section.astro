@@ -1,11 +1,11 @@
 ---
-import Panel from "@/components/ui/panel.astro";
-import Section from "@/components/ui/section.astro";
-import Company from "@/features/experience/company.astro";
-import { en } from "@/features/experience/copy/en";
-import { es } from "@/features/experience/copy/es";
-import { companies } from "@/features/experience/data/experience";
-import { pick, toLocale } from "@/lib/i18n";
+import Panel from "#/components/ui/panel.astro";
+import Section from "#/components/ui/section.astro";
+import Company from "#/features/experience/company.astro";
+import { en } from "#/features/experience/copy/en.ts";
+import { es } from "#/features/experience/copy/es.ts";
+import { companies } from "#/features/experience/data/experience.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---

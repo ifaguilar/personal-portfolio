@@ -1,5 +1,5 @@
-import type { ProjectsCopy } from "@/features/projects/copy/en";
-import type { Locale } from "@/lib/i18n";
+import type { ProjectsCopy } from "#/features/projects/copy/en.ts";
+import type { Locale } from "#/lib/i18n.ts";
 
 export type Category = keyof ProjectsCopy["categories"];
 

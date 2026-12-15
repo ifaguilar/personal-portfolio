@@ -5,7 +5,7 @@ import {
   heroEntrance,
   motionReadyAttribute,
   prefersReducedMotion,
-} from "@/lib/motion";
+} from "#/lib/motion.ts";
 
 export function initHeroEntrance(): void {
   document.documentElement.setAttribute(motionReadyAttribute, "");

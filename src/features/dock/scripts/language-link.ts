@@ -1,4 +1,4 @@
-import { onSectionChange } from "@/features/dock/scripts/section-change";
+import { onSectionChange } from "#/features/dock/scripts/section-change.ts";
 
 export function initLanguageLink(): void {
   const link = document.querySelector<HTMLAnchorElement>(

@@ -1,10 +1,10 @@
 ---
-import AppMark from "@/components/ui/app-mark.astro";
-import Tag from "@/components/ui/tag.astro";
-import { en } from "@/features/projects/copy/en";
-import { es } from "@/features/projects/copy/es";
-import type { Project } from "@/features/projects/types";
-import { pick, toLocale } from "@/lib/i18n";
+import AppMark from "#/components/ui/app-mark.astro";
+import Tag from "#/components/ui/tag.astro";
+import { en } from "#/features/projects/copy/en.ts";
+import { es } from "#/features/projects/copy/es.ts";
+import type { Project } from "#/features/projects/types.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 type Props = {
   project: Project;

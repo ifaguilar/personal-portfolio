@@ -1,4 +1,4 @@
-import type { Company } from "@/features/experience/types";
+import type { Company } from "#/features/experience/types.ts";
 
 export const companies: readonly Company[] = [
   {

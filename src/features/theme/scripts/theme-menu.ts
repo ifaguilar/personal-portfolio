@@ -5,9 +5,9 @@ import {
   themeColors,
   themeStorageKey,
   themes,
-} from "@/features/theme/constants";
-import type { Theme } from "@/features/theme/constants";
-import { durations, ease, prefersReducedMotion } from "@/lib/motion";
+} from "#/features/theme/constants.ts";
+import type { Theme } from "#/features/theme/constants.ts";
+import { durations, ease, prefersReducedMotion } from "#/lib/motion.ts";
 
 const menuOffset = 8;
 const menuScale = 0.96;

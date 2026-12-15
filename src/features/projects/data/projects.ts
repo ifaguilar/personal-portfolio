@@ -1,7 +1,7 @@
-import hooked from "@/assets/apps/hooked.svg";
-import resumeBuilder from "@/assets/apps/resume-builder.svg";
-import { site } from "@/config/site";
-import type { FeaturedProject, Project } from "@/features/projects/types";
+import hooked from "#/assets/apps/hooked.svg";
+import resumeBuilder from "#/assets/apps/resume-builder.svg";
+import { site } from "#/config/site.ts";
+import type { FeaturedProject, Project } from "#/features/projects/types.ts";
 
 const placeholderUrl = "https://example.com";
 

@@ -1,12 +1,12 @@
 ---
-import Section from "@/components/ui/section.astro";
-import { en } from "@/features/projects/copy/en";
-import { es } from "@/features/projects/copy/es";
-import { featuredProjects, moreProjects } from "@/features/projects/data/projects";
-import FeaturedProject from "@/features/projects/featured-project.astro";
-import ProjectCard from "@/features/projects/project-card.astro";
-import RepoCard from "@/features/projects/repo-card.astro";
-import { pick, toLocale } from "@/lib/i18n";
+import Section from "#/components/ui/section.astro";
+import { en } from "#/features/projects/copy/en.ts";
+import { es } from "#/features/projects/copy/es.ts";
+import { featuredProjects, moreProjects } from "#/features/projects/data/projects.ts";
+import FeaturedProject from "#/features/projects/featured-project.astro";
+import ProjectCard from "#/features/projects/project-card.astro";
+import RepoCard from "#/features/projects/repo-card.astro";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---

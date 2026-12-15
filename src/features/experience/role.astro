@@ -1,9 +1,9 @@
 ---
-import Surface from "@/components/ui/surface.astro";
-import TagList from "@/components/ui/tag-list.astro";
-import Phrases from "@/features/experience/phrases.astro";
-import type { Role } from "@/features/experience/types";
-import { toLocale } from "@/lib/i18n";
+import Surface from "#/components/ui/surface.astro";
+import TagList from "#/components/ui/tag-list.astro";
+import Phrases from "#/features/experience/phrases.astro";
+import type { Role } from "#/features/experience/types.ts";
+import { toLocale } from "#/lib/i18n.ts";
 
 type Props = {
   role: Role;

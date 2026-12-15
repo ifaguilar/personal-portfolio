@@ -1,9 +1,9 @@
 ---
-import InfoHeader from "@/components/ui/info-header.astro";
-import Surface from "@/components/ui/surface.astro";
-import { en } from "@/features/about/copy/en";
-import { es } from "@/features/about/copy/es";
-import { pick, toLocale } from "@/lib/i18n";
+import InfoHeader from "#/components/ui/info-header.astro";
+import Surface from "#/components/ui/surface.astro";
+import { en } from "#/features/about/copy/en.ts";
+import { es } from "#/features/about/copy/es.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---

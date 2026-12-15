@@ -1,10 +1,10 @@
 ---
-import Chip from "@/components/ui/chip.astro";
-import Surface from "@/components/ui/surface.astro";
-import { en } from "@/features/tech-stack/copy/en";
-import { es } from "@/features/tech-stack/copy/es";
-import type { StackGroup } from "@/features/tech-stack/types";
-import { pick, toLocale } from "@/lib/i18n";
+import Chip from "#/components/ui/chip.astro";
+import Surface from "#/components/ui/surface.astro";
+import { en } from "#/features/tech-stack/copy/en.ts";
+import { es } from "#/features/tech-stack/copy/es.ts";
+import type { StackGroup } from "#/features/tech-stack/types.ts";
+import { pick, toLocale } from "#/lib/i18n.ts";
 
 type Props = {
   group: StackGroup;

@@ -1,4 +1,4 @@
-import type { AboutCopy } from "@/features/about/copy/en";
+import type { AboutCopy } from "#/features/about/copy/en.ts";
 
 export const es: AboutCopy = {
   title: "Sobre mí",
