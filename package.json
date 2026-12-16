@@ -1,12 +1,12 @@
 {
   "name": "personal-portfolio",
   "version": "1.0.0",
-  "description": "Isaac Aguilar's portfolio at isaacaguilar.dev, in English and Spanish, built with Astro and Tailwind CSS.",
+  "description": "My portfolio at isaacaguilar.dev: projects, experience and a contact form, in English and Spanish. Built with Astro, Tailwind CSS and Motion.",
   "keywords": [
     "astro",
     "i18n",
     "netlify",
-    "personal-website",
+    "personal-portfolio",
     "portfolio",
     "resend",
     "tailwindcss",
