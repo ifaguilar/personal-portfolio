@@ -36,8 +36,8 @@ A dock at the bottom moves between sections and switches the theme (light, dark 
 ## How it's built
 
 - **Static first.** Every page is an Astro component. There's no UI framework: interactivity is small TypeScript modules in `<script>` tags.
-- **Motion only where CSS can't.** [Motion](https://motion.dev) animates the dock highlight, the hero entrance and the scroll reveals. It's loaded on demand, so a failed load costs only the animation, and the animations turn off when you prefer reduced motion.
-- **One set of form rules.** The contact form checks its fields in the browser and again in an Astro Action, with the same rules, and sends the message through [Resend](https://resend.com).
+- **Motion only where CSS can't.** Motion animates the dock highlight, the hero entrance and the scroll reveals. It's loaded on demand, so a failed load costs only the animation, and the animations turn off when you prefer reduced motion.
+- **One set of form rules.** The contact form checks its fields in the browser and again in an Astro Action, with the same rules, and sends the message through Resend.
 - **Cheap to abuse-proof.** `netlify.toml` returns a 404 for common scanner paths, and Netlify edge functions block scanner user agents and limit each IP to 100 requests a minute, all before the server renders anything.
 - **Social images from the real hero.** `pnpm social` screenshots the hero components into the Open Graph image for each language, so a shared link always matches the site.
 
