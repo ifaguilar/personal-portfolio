@@ -13,6 +13,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "social": "node scripts/social-images.ts",
     "astro": "astro",
     "lint": "astro sync && oxlint",
     "lint:fix": "astro sync && oxlint --fix",

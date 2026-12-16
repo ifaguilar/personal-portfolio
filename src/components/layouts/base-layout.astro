@@ -6,6 +6,12 @@ import MotionHeadScript from "#/components/layouts/motion-head-script.astro";
 import IconSprite from "#/components/ui/icon-sprite.astro";
 import { es } from "#/components/copy/es.ts";
 import { site } from "#/config/site.ts";
+import { en as heroEn } from "#/features/hero/copy/en.ts";
+import { es as heroEs } from "#/features/hero/copy/es.ts";
+import {
+  openGraphPath,
+  openGraphSize,
+} from "#/features/social-images/constants.ts";
 import { themeColors } from "#/features/theme/constants.ts";
 import ThemeHeadScript from "#/features/theme/theme-head-script.astro";
 import {
@@ -22,23 +28,23 @@ import "#/styles/global.css";
 type Props = {
   title?: string;
   description?: string;
-  socialImage?: string;
   indexable?: boolean;
 };
 
 const locale = toLocale(Astro.currentLocale);
 const copy = pick({ en, es }, locale);
+const heroCopy = pick({ en: heroEn, es: heroEs }, locale);
 
 const {
   title = copy.meta.title,
   description = copy.meta.description,
-  socialImage = site.socialImage,
   indexable = true,
 } = Astro.props;
 
 const path = pathWithoutLocale(Astro.url.pathname, locale);
 const canonicalURL = localeUrl(locale, path);
-const socialImageURL = new URL(socialImage, Astro.site);
+const socialImageURL = new URL(openGraphPath(locale), Astro.site);
+const socialImageAlt = `${site.name}. ${heroCopy.role} ${new URL(String(Astro.site)).host}`;
 const alternates = indexable
   ? locales.map((alternate) => ({
       hreflang: alternate,
@@ -101,6 +107,10 @@ const schemaData = {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={socialImageURL} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(openGraphSize.width)} />
+    <meta property="og:image:height" content={String(openGraphSize.height)} />
+    <meta property="og:image:alt" content={socialImageAlt} />
     <meta property="og:locale" content={ogLocale[locale]} />
     {
       ogAlternates.map((alternate) => (
@@ -113,6 +123,7 @@ const schemaData = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImageURL} />
+    <meta name="twitter:image:alt" content={socialImageAlt} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
 

@@ -1,0 +1,31 @@
+---
+import type { GetStaticPaths } from "astro";
+
+import { socialImages } from "#/features/social-images/constants.ts";
+import LinkedinBanner from "#/features/social-images/linkedin-banner.astro";
+import OpenGraphCard from "#/features/social-images/open-graph-card.astro";
+import SocialFrame from "#/features/social-images/social-frame.astro";
+
+export const getStaticPaths = (() => {
+  if (import.meta.env.PROD) {
+    return [];
+  }
+
+  return socialImages.map((image) => ({
+    params: { image: image.name },
+    props: { image },
+  }));
+}) satisfies GetStaticPaths;
+
+const { image } = Astro.props;
+---
+
+<SocialFrame image={image}>
+  {
+    image.kind === "linkedin-banner" ? (
+      <LinkedinBanner />
+    ) : (
+      <OpenGraphCard locale={image.locale} />
+    )
+  }
+</SocialFrame>

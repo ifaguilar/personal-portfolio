@@ -1,6 +1,6 @@
 ---
 type Props = {
-  variant: "hero" | "orbs";
+  variant: "hero" | "orbs" | "banner";
 };
 
 const { variant } = Astro.props;
@@ -9,19 +9,24 @@ const { variant } = Astro.props;
 <div
   class:list={[
     "pointer-events-none absolute inset-0 -z-1 overflow-hidden",
-    variant === "hero" ? "backdrop-hero" : "backdrop-section",
+    variant === "hero" && "backdrop-hero",
+    variant === "orbs" && "backdrop-section",
   ]}
   aria-hidden="true"
 >
   <div class="dots absolute inset-0"></div>
+  {variant === "hero" && <div class="glow absolute" />}
   {
-    variant === "hero" ? (
-      <div class="glow absolute" />
-    ) : (
+    variant === "orbs" && (
       <>
         <div class="orb orb-a absolute rounded-full" />
         <div class="orb orb-b absolute rounded-full" />
       </>
+    )
+  }
+  {
+    variant === "banner" && (
+      <div class="orb orb-b orb-banner absolute rounded-full" />
     )
   }
 </div>
@@ -127,6 +132,15 @@ const { variant } = Astro.props;
       rgb(0 128 255 / 0.027) 51.2%,
       transparent 64%
     );
+  }
+
+  .orb-banner {
+    width: 60vmax;
+    height: 60vmax;
+    top: auto;
+    right: auto;
+    bottom: -30vmax;
+    left: calc(16% - 30vmax);
   }
 
   :global(.dark) .orb-a {
