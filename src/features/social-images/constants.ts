@@ -18,6 +18,11 @@ const techChipSize = { width: 800, height: 160 } as const;
 
 const themes = ["light", "dark"] as const;
 
+export const githubAssetBase =
+  "https://res.cloudinary.com/ifaguilar/image/upload/ifaguilar/github/";
+
+export const techChipHeight = 44;
+
 export type SocialImage = {
   name: string;
   locale: Locale;

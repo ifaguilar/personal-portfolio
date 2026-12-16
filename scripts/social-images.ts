@@ -30,6 +30,7 @@ type Browser = {
 const pollIntervalMs = 100;
 const pollAttempts = 100;
 const poolSize = 4;
+const readmeOutput = "generated/github/README.md";
 const transparent = { r: 0, g: 0, b: 0, a: 0 };
 const chromeExe = "Google/Chrome/Application/chrome.exe";
 
@@ -250,6 +251,18 @@ async function capture(
   process.stdout.write(`${image.output}\n`);
 }
 
+async function writeReadme(origin: string): Promise<void> {
+  const response = await fetch(`${origin}/social/README.md`);
+
+  if (!response.ok) {
+    throw new Error(`Could not build the GitHub README: ${response.status}.`);
+  }
+
+  await mkdir(dirname(readmeOutput), { recursive: true });
+  await writeFile(readmeOutput, await response.text());
+  process.stdout.write(`${readmeOutput}\n`);
+}
+
 async function main(): Promise<void> {
   const chromePath = findChrome();
   const profile = await mkdtemp(join(tmpdir(), "social-images-"));
@@ -300,6 +313,7 @@ async function main(): Promise<void> {
 
     try {
       await Promise.all(Array.from({ length: poolSize }, drain));
+      await writeReadme(origin);
     } finally {
       browser.close();
     }
