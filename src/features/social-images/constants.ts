@@ -8,10 +8,14 @@ const bannerSize = { width: 1584, height: 396 } as const;
 
 const bannerScale = 1;
 
+const githubBannerSize = { width: 2560, height: 640 } as const;
+
+const githubScale = 2;
+
 export type SocialImage = {
   name: string;
   locale: Locale;
-  kind: "open-graph" | "linkedin-banner";
+  kind: "open-graph" | "linkedin-banner" | "github-banner";
   theme: "light" | "dark";
   capture: "viewport" | "content";
   size: { width: number; height: number };
@@ -50,6 +54,16 @@ export const socialImages: SocialImage[] = [
     scale: bannerScale,
     output: "generated/linkedin-banner.png",
   },
+  ...(["light", "dark"] as const).map((theme): SocialImage => ({
+    name: `github-banner-${theme}`,
+    locale: "en",
+    kind: "github-banner",
+    theme,
+    capture: "content",
+    size: githubBannerSize,
+    scale: githubScale,
+    output: `generated/github/github-banner-${theme}.png`,
+  })),
 ];
 
 export function openGraphPath(locale: Locale): string {
