@@ -30,6 +30,8 @@ type Browser = {
 
 const pollIntervalMs = 100;
 const pollAttempts = 100;
+const poolSize = 4;
+const transparent = { r: 0, g: 0, b: 0, a: 0 };
 const chromeExe = "Google/Chrome/Application/chrome.exe";
 
 const chromePaths: Partial<Record<NodeJS.Platform, string[]>> = {
@@ -54,11 +56,24 @@ function findChrome(): string {
   return path;
 }
 
+function readField(value: unknown, key: string): unknown {
+  return typeof value === "object" && value !== null
+    ? Reflect.get(value, key)
+    : undefined;
+}
+
+function readNumber(value: unknown, key: string): number {
+  const field = readField(value, key);
+
+  if (typeof field !== "number") {
+    throw new TypeError(`Expected a number at "${key}".`);
+  }
+
+  return field;
+}
+
 function readString(value: unknown, key: string): string {
-  const field: unknown =
-    typeof value === "object" && value !== null
-      ? Reflect.get(value, key)
-      : undefined;
+  const field = readField(value, key);
 
   if (typeof field !== "string") {
     throw new TypeError(`Expected a string at "${key}".`);
@@ -147,6 +162,33 @@ async function connect(url: string): Promise<Browser> {
   return { send, waitFor, close: () => socket.close() };
 }
 
+type Send = (method: string, params?: object) => Promise<unknown>;
+
+type Clip = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+  scale: number;
+};
+
+async function measureContent(send: Send): Promise<Clip> {
+  const reply = await send("Runtime.evaluate", {
+    expression:
+      "(({ left, top, right, bottom }) => ({ x: Math.floor(left), y: Math.floor(top), width: Math.ceil(right) - Math.floor(left), height: Math.ceil(bottom) - Math.floor(top) }))(document.querySelector('main').getBoundingClientRect())",
+    returnByValue: true,
+  });
+  const rect = readField(readField(reply, "result"), "value");
+
+  return {
+    x: readNumber(rect, "x"),
+    y: readNumber(rect, "y"),
+    width: readNumber(rect, "width"),
+    height: readNumber(rect, "height"),
+    scale: 1,
+  };
+}
+
 async function capture(
   browser: Browser,
   origin: string,
@@ -176,10 +218,16 @@ async function capture(
   });
   await send("Emulation.setEmulatedMedia", {
     features: [
-      { name: "prefers-color-scheme", value: "dark" },
+      { name: "prefers-color-scheme", value: image.theme },
       { name: "prefers-reduced-motion", value: "reduce" },
     ],
   });
+
+  if (image.capture === "content") {
+    await send("Emulation.setDefaultBackgroundColorOverride", {
+      color: transparent,
+    });
+  }
 
   const loaded = browser.waitFor("Page.loadEventFired", sessionId);
   await send("Page.navigate", { url: `${origin}/social/${image.name}/` });
@@ -190,8 +238,10 @@ async function capture(
     awaitPromise: true,
   });
 
+  const clip =
+    image.capture === "content" ? await measureContent(send) : undefined;
   const data = readString(
-    await send("Page.captureScreenshot", { format: "png" }),
+    await send("Page.captureScreenshot", { format: "png", clip }),
     "data",
   );
 
@@ -230,10 +280,21 @@ async function main(): Promise<void> {
     ).replace("HeadlessChrome", "Chrome");
     const origin = `http://localhost:${server.address.port}`;
 
+    const queue = [...socialImages];
+
+    async function drain(): Promise<void> {
+      const image = queue.shift();
+
+      if (!image) {
+        return;
+      }
+
+      await capture(browser, origin, userAgent, image);
+      await drain();
+    }
+
     try {
-      await Promise.all(
-        socialImages.map((image) => capture(browser, origin, userAgent, image)),
-      );
+      await Promise.all(Array.from({ length: poolSize }, drain));
     } finally {
       browser.close();
     }
