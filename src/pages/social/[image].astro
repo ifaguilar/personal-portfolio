@@ -2,9 +2,11 @@
 import type { GetStaticPaths } from "astro";
 
 import { socialImages } from "#/features/social-images/constants.ts";
+import GithubBanner from "#/features/social-images/github-banner.astro";
 import LinkedinBanner from "#/features/social-images/linkedin-banner.astro";
 import OpenGraphCard from "#/features/social-images/open-graph-card.astro";
 import SocialFrame from "#/features/social-images/social-frame.astro";
+import TechChip from "#/features/social-images/tech-chip.astro";
 
 export const getStaticPaths = (() => {
   if (import.meta.env.PROD) {
@@ -21,11 +23,8 @@ const { image } = Astro.props;
 ---
 
 <SocialFrame image={image}>
-  {
-    image.kind === "linkedin-banner" ? (
-      <LinkedinBanner />
-    ) : (
-      <OpenGraphCard locale={image.locale} />
-    )
-  }
+  {image.kind === "open-graph" && <OpenGraphCard locale={image.locale} />}
+  {image.kind === "linkedin-banner" && <LinkedinBanner />}
+  {image.kind === "github-banner" && <GithubBanner />}
+  {image.kind === "tech-chip" && <TechChip tech={image.tech} />}
 </SocialFrame>

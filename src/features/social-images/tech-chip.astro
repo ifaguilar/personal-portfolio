@@ -1,0 +1,16 @@
+---
+import Chip from "#/components/ui/chip.astro";
+import type { TechItem } from "#/features/tech-stack/types.ts";
+
+type Props = {
+  tech: TechItem;
+};
+
+const {
+  tech: { name, ...item },
+} = Astro.props;
+---
+
+<ul class="m-1 inline-flex rounded-lg bg-l2">
+  <Chip {...item}>{name}</Chip>
+</ul>
