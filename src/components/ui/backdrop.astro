@@ -1,6 +1,6 @@
 ---
 type Props = {
-  variant: "hero" | "orbs" | "banner";
+  variant: "hero" | "orbs" | "banner" | "github-banner";
 };
 
 const { variant } = Astro.props;
@@ -27,6 +27,11 @@ const { variant } = Astro.props;
   {
     variant === "banner" && (
       <div class="orb orb-b orb-banner absolute rounded-full" />
+    )
+  }
+  {
+    variant === "github-banner" && (
+      <div class="orb orb-b orb-github-banner absolute rounded-full" />
     )
   }
 </div>
@@ -141,6 +146,14 @@ const { variant } = Astro.props;
     right: auto;
     bottom: -30vmax;
     left: calc(16% - 30vmax);
+  }
+
+  .orb-github-banner {
+    width: 60vmax;
+    height: 60vmax;
+    top: calc(50% - 30vmax);
+    right: auto;
+    left: calc(50% - 30vmax);
   }
 
   :global(.dark) .orb-a {
