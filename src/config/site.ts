@@ -4,7 +4,6 @@ const sourceUrl = `${githubUrl}/personal-portfolio`;
 export const site = {
   name: "Isaac Aguilar",
   jobTitle: "Full‑Stack Software Engineer",
-  socialImage: "/og-image.png",
   email: "hello@isaacaguilar.dev",
   cvPath: "/isaac-aguilar-cv.pdf",
   githubUrl,
