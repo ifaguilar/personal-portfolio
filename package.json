@@ -1,8 +1,17 @@
 {
   "name": "personal-portfolio",
   "version": "1.0.0",
-  "description": "",
-  "keywords": [],
+  "description": "Isaac Aguilar's portfolio at isaacaguilar.dev, in English and Spanish, built with Astro and Tailwind CSS.",
+  "keywords": [
+    "astro",
+    "i18n",
+    "netlify",
+    "personal-website",
+    "portfolio",
+    "resend",
+    "tailwindcss",
+    "typescript"
+  ],
   "license": "MIT",
   "author": "Isaac Aguilar",
   "type": "module",
