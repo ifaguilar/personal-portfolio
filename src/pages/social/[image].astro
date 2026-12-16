@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from "astro";
+
+import { socialImages } from "#/features/social-images/constants.ts";
+import SocialFrame from "#/features/social-images/social-frame.astro";
+
+export const getStaticPaths = (() => {
+  if (import.meta.env.PROD) {
+    return [];
+  }
+
+  return socialImages.map((image) => ({
+    params: { image: image.name },
+    props: { image },
+  }));
+}) satisfies GetStaticPaths;
+
+const { image } = Astro.props;
+---
+
+<SocialFrame image={image} />
