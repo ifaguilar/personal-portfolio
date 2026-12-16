@@ -1,13 +1,7 @@
 ---
 import { Font } from "astro:assets";
 
-import Backdrop from "#/components/ui/backdrop.astro";
-import DisplayHeading from "#/components/ui/display-heading.astro";
-import { site } from "#/config/site.ts";
-import { en } from "#/features/hero/copy/en.ts";
-import { es } from "#/features/hero/copy/es.ts";
 import type { SocialImage } from "#/features/social-images/constants.ts";
-import { pick } from "#/lib/i18n.ts";
 import "#/styles/global.css";
 
 type Props = {
@@ -15,8 +9,6 @@ type Props = {
 };
 
 const { image } = Astro.props;
-const copy = pick({ en, es }, image.locale);
-const domain = new URL(String(Astro.site)).host;
 ---
 
 <!doctype html>
@@ -28,17 +20,8 @@ const domain = new URL(String(Astro.site)).host;
     <title>{image.name}</title>
   </head>
   <body class="bg-page font-sans text-fg antialiased">
-    <main
-      class:list={[
-        "relative isolate flex h-svh items-center overflow-hidden px-14",
-        image.align === "end" && "justify-end",
-      ]}
-    >
-      <Backdrop variant="hero" />
-      <div class="flex flex-col items-start gap-6">
-        <DisplayHeading title={site.name} subtitle={copy.role} />
-        <p class="text-xl text-brand">{domain}</p>
-      </div>
+    <main class="relative isolate flex h-svh items-center overflow-hidden">
+      <slot />
     </main>
   </body>
 </html>
