@@ -40,7 +40,7 @@ export const socialImages: SocialImage[] = [
     kind: "linkedin-banner",
     size: bannerSize,
     scale: bannerScale,
-    output: "src/assets/brand/linkedin-banner.png",
+    output: "generated/linkedin-banner.png",
   },
 ];
 
