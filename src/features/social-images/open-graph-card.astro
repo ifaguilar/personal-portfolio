@@ -1,0 +1,24 @@
+---
+import Backdrop from "#/components/ui/backdrop.astro";
+import DisplayHeading from "#/components/ui/display-heading.astro";
+import { site } from "#/config/site.ts";
+import { en } from "#/features/hero/copy/en.ts";
+import { es } from "#/features/hero/copy/es.ts";
+import type { Locale } from "#/lib/i18n.ts";
+import { pick } from "#/lib/i18n.ts";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const copy = pick({ en, es }, locale);
+const domain = new URL(String(Astro.site)).host;
+---
+
+<Backdrop variant="hero" />
+<div class="flex flex-col items-start gap-6 px-14">
+  <img src="/favicon.svg" alt="" class="size-14" />
+  <DisplayHeading title={site.name} subtitle={copy.role} />
+  <p class="text-2xl font-medium text-brand">{domain}</p>
+</div>

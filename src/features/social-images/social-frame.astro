@@ -1,0 +1,27 @@
+---
+import { Font } from "astro:assets";
+
+import type { SocialImage } from "#/features/social-images/constants.ts";
+import "#/styles/global.css";
+
+type Props = {
+  image: SocialImage;
+};
+
+const { image } = Astro.props;
+---
+
+<!doctype html>
+<html lang={image.locale} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <Font cssVariable="--font-outfit" preload />
+    <title>{image.name}</title>
+  </head>
+  <body class="bg-page font-sans text-fg antialiased">
+    <main class="relative isolate flex h-svh items-center overflow-hidden">
+      <slot />
+    </main>
+  </body>
+</html>

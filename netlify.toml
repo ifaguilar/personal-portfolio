@@ -4,6 +4,7 @@ publish = "dist"
 
 [build.environment]
 NODE_VERSION = "26"
+SECRETS_SCAN_OMIT_PATHS = "public/isaac-aguilar-cv.pdf"
 
 [dev]
 command = "pnpm run dev"
