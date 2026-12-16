@@ -19,7 +19,7 @@ const techChipSize = { width: 800, height: 160 } as const;
 const themes = ["light", "dark"] as const;
 
 export const githubAssetBase =
-  "https://res.cloudinary.com/ifaguilar/image/upload/ifaguilar/github/";
+  "https://raw.githubusercontent.com/ifaguilar/ifaguilar/main/assets/";
 
 export const techChipHeight = 44;
 
@@ -90,7 +90,7 @@ export const socialImages: SocialImage[] = [
     capture: "content",
     size: githubBannerSize,
     scale: githubScale,
-    output: `generated/github/github-banner-${theme}.png`,
+    output: `generated/github/assets/github-banner-${theme}.png`,
   })),
   ...techItems.flatMap((tech) =>
     themes.map((theme): SocialImage => ({
@@ -102,7 +102,7 @@ export const socialImages: SocialImage[] = [
       capture: "content",
       size: techChipSize,
       scale: githubScale,
-      output: `generated/github/stack-${techChipSlug(tech)}-${theme}.png`,
+      output: `generated/github/assets/stack-${techChipSlug(tech)}-${theme}.png`,
     })),
   ),
 ];
