@@ -18,6 +18,7 @@ Astro 7 (Netlify adapter, MDX, sitemap), TypeScript 7, Tailwind CSS 4, Motion, A
 pnpm dev            # dev server on http://localhost:3000
 pnpm build
 pnpm preview
+pnpm social         # re-render the OG images and LinkedIn banner (installed Chrome); run and commit after any hero copy or design change
 pnpm lint           # runs astro sync first; type-checks .ts files, not .astro
 pnpm lint:fix
 pnpm format
@@ -31,7 +32,7 @@ Copy `.env.example` to `.env` for local work; the contact form needs the Resend 
 ```
 src/
   pages/              Astro file routes: `/` and `/es/` render the shared home page; 404, 500
-  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav, `theme/` its theme menu and the pre-paint theme script, `footer/` the site footer, `hero/` the hero and its entrance, `projects/` featured projects, project cards and the repository card, `experience/` the timeline of companies and roles, `tech-stack/` stack groups of tech chips, `about/` photo frame, intro, education and languages cards, `contact/` contact rows, copy button, hours card, the form with its shared rules (`form-rules.ts` for the browser, `schema.ts` for the Action) and the success and failure views, `errors/` the 404 and 500 pages in both languages (Spanish 404s for `/es/*` come from `netlify/edge-functions/spanish-not-found.ts`)
+  features/<name>/    code grouped by feature, one folder per section; `dock/` is the bottom nav, `theme/` its theme menu and the pre-paint theme script, `footer/` the site footer, `hero/` the hero and its entrance, `projects/` featured projects, project cards and the repository card, `experience/` the timeline of companies and roles, `tech-stack/` stack groups of tech chips, `about/` photo frame, intro, education and languages cards, `contact/` contact rows, copy button, hours card, the form with its shared rules (`form-rules.ts` for the browser, `schema.ts` for the Action) and the success and failure views, `errors/` the 404 and 500 pages in both languages (Spanish 404s for `/es/*` come from `netlify/edge-functions/spanish-not-found.ts`), `social-images/` the dev-only frame that `scripts/social-images.ts` screenshots into `public/social/` and `assets/brand/linkedin-banner.png`
   components/
     layouts/          base-layout (head), page-layout (skip link, dock, main, footer slot)
     ui/               shared components; icons.ts maps Lucide icons, brand icons and logos
