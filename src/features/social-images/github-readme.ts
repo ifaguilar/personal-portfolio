@@ -44,7 +44,6 @@ export function githubReadme(siteUrl: URL): string {
     `## ${about.title}`,
     about.p1,
     about.p2,
-    `**${about.nowLabel}** ${about.now}`,
     `## ${stack.title}`,
     ...groups,
   ].join("\n\n");
