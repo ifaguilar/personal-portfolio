@@ -7,7 +7,6 @@ import { setTimeout as sleep } from "node:timers/promises";
 
 import { dev } from "astro";
 
-import { socialImages } from "#/features/social-images/constants.ts";
 import type { SocialImage } from "#/features/social-images/constants.ts";
 
 type CdpReply = {
@@ -234,7 +233,7 @@ async function capture(
   await loaded;
   await send("Runtime.evaluate", {
     expression:
-      "document.fonts.ready.then(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))",
+      "Promise.all([document.fonts.ready, ...Array.from(document.images, (image) => image.getClientRects().length > 0 ? image.decode().catch(() => {}) : null)]).then(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))",
     awaitPromise: true,
   });
 
@@ -280,7 +279,13 @@ async function main(): Promise<void> {
     ).replace("HeadlessChrome", "Chrome");
     const origin = `http://localhost:${server.address.port}`;
 
-    const queue = [...socialImages];
+    const response = await fetch(`${origin}/social/images.json`);
+
+    if (!response.ok) {
+      throw new Error(`Could not list the social images: ${response.status}.`);
+    }
+
+    const queue: SocialImage[] = await response.json();
 
     async function drain(): Promise<void> {
       const image = queue.shift();

@@ -1,6 +1,7 @@
 ---
 import { Font } from "astro:assets";
 
+import IconSprite from "#/components/ui/icon-sprite.astro";
 import type { SocialImage } from "#/features/social-images/constants.ts";
 import "#/styles/global.css";
 
@@ -35,5 +36,6 @@ const { image } = Astro.props;
     >
       <slot />
     </main>
+    <IconSprite />
   </body>
 </html>
