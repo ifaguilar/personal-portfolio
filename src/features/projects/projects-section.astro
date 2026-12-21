@@ -25,21 +25,21 @@ const single = listed.length === 1;
 
 <Section id="projects" title={copy.title} lead={copy.lead}>
   <div class="flex flex-col gap-6">
-    {featured.map((project) => <FeaturedProject project={project} />)}
+    {featured.map((project) => (
+      <FeaturedProject project={project} />
+    ))}
   </div>
-  {
-    listed.length > 0 && (
-      <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {listed.map((project) => <ProjectCard project={project} />)}
-        <li
-          data-reveal
-          class:list={[
-            single ? "lg:col-span-2" : "md:col-span-2 lg:col-span-1",
-          ]}
-        >
-          <RepoCard />
-        </li>
-      </ul>
-    )
-  }
+  {listed.length > 0 && (
+    <ul class="mt-6 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {listed.map((project) => (
+        <ProjectCard project={project} />
+      ))}
+      <li
+        data-reveal
+        class:list={[single ? "lg:col-span-2" : "md:col-span-2 lg:col-span-1"]}
+      >
+        <RepoCard />
+      </li>
+    </ul>
+  )}
 </Section>

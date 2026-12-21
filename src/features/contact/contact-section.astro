@@ -20,17 +20,10 @@ const sharedCopy = pick({ en: sharedEn, es: sharedEs }, locale);
 
 <Section id="contact" title={copy.title} lead={copy.lead} backdrop>
   <Panel data-reveal class="grid grid-cols-1 gap-10 lg:grid-cols-12">
-    <aside
-      class="flex flex-col gap-2 lg:col-span-5 lg:col-start-8 lg:row-start-1"
-    >
+    <aside class="flex flex-col gap-2 lg:col-span-5 lg:col-start-8 lg:row-start-1">
       <ContactList />
       <HoursCard />
-      <Button
-        variant="secondary"
-        href={site.cvPath}
-        download
-        class="w-full"
-      >
+      <Button variant="secondary" href={site.cvPath} download class="w-full">
         <Icon name="download" class="size-4" />
         <span>{sharedCopy.cvDownload}</span>
       </Button>

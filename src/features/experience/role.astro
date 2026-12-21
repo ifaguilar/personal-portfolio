@@ -19,13 +19,11 @@ const locale = toLocale(Astro.currentLocale);
     <p class="text-sm text-muted tabular-nums">{role.dates[locale]}</p>
   </div>
   <ul class="bullets mt-3 flex flex-col gap-2 leading-bullets text-pretty text-muted">
-    {
-      role.bullets.map((bullet) => (
-        <li class="relative pl-4.5">
-          <Phrases text={bullet[locale]} />
-        </li>
-      ))
-    }
+    {role.bullets.map((bullet) => (
+      <li class="relative pl-4.5">
+        <Phrases text={bullet[locale]} />
+      </li>
+    ))}
   </ul>
   <TagList tags={role.tags} class="mt-4" />
 </Surface>

@@ -14,17 +14,13 @@ const { company } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 ---
 
-<li
-  class="group/item relative py-8 first:pt-0 last:pb-0 sm:flex sm:gap-x-6 before:hidden sm:not-last:before:block before:absolute before:top-20 first:before:top-12 before:-bottom-6 before:left-4.5 before:w-1 before:rounded-full before:bg-recess before:shadow-recess not-first:after:absolute not-first:after:inset-x-0 not-first:after:top-0 not-first:after:h-px not-first:after:bg-hairline sm:not-first:after:left-16"
->
+<li class="group/item relative py-8 before:absolute before:top-20 before:-bottom-6 before:left-4.5 before:hidden before:w-1 before:rounded-full before:bg-recess before:shadow-recess not-first:after:absolute not-first:after:inset-x-0 not-first:after:top-0 not-first:after:h-px not-first:after:bg-hairline first:pt-0 first:before:top-12 last:pb-0 sm:flex sm:gap-x-6 sm:not-last:before:block sm:not-first:after:left-16">
   <AppMark
     {...company.mark}
     class="max-sm:absolute max-sm:top-8 max-sm:left-0 max-sm:group-first/item:top-0"
   />
   <article class="flex-1">
-    <div
-      class="flex flex-wrap items-start justify-between gap-x-6 gap-y-1 max-sm:min-h-10 max-sm:pl-13"
-    >
+    <div class="flex flex-wrap items-start justify-between gap-x-6 gap-y-1 max-sm:min-h-10 max-sm:pl-13">
       <div class="flex min-h-10 flex-col justify-center">
         <h3 class="text-xl font-semibold tracking-tight">
           <Link href={company.url} external arrow>
@@ -39,7 +35,9 @@ const locale = toLocale(Astro.currentLocale);
       </div>
     </div>
     <ol class="mt-5 flex flex-col gap-2">
-      {company.roles.map((role) => <Role role={role} />)}
+      {company.roles.map((role) => (
+        <Role role={role} />
+      ))}
     </ol>
   </article>
 </li>

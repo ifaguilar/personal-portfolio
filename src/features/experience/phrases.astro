@@ -9,12 +9,10 @@ const { text } = Astro.props;
 const phrases = Array.isArray(text) ? text : [text];
 ---
 
-{
-  phrases.map((phrase) =>
-    typeof phrase === "string" ? (
-      phrase
-    ) : (
-      <span lang={phrase.lang}>{phrase.text}</span>
-    ),
-  )
-}
+{phrases.map((phrase) =>
+  typeof phrase === "string" ? (
+    phrase
+  ) : (
+    <span lang={phrase.lang}>{phrase.text}</span>
+  ),
+)}

@@ -1,7 +1,7 @@
 ---
+import DockButton from "#/components/ui/dock-button.astro";
 import { en } from "#/features/dock/copy/en.ts";
 import { es } from "#/features/dock/copy/es.ts";
-import DockButton from "#/components/ui/dock-button.astro";
 import {
   localePath,
   locales,
@@ -32,20 +32,20 @@ const {
   class="font-semibold"
 >
   <span class="inline-flex items-center gap-2">
-    {
-      locales.map((option, index) => (
-        <>
-          {index > 0 && (
-            <span class="opacity-30 max-sm:hidden" aria-hidden="true">
-              /
-            </span>
-          )}
-          <span class:list={[option === locale ? "text-brand" : "max-sm:hidden"]}>
-            {option.toUpperCase()}
+    {locales.map((option, index) => (
+      <>
+        {index > 0 && (
+          <span class="opacity-30 max-sm:hidden" aria-hidden="true">
+            /
           </span>
-        </>
-      ))
-    }
+        )}
+        <span class:list={[option === locale ? "text-brand" : "max-sm:hidden"]}>
+          {option.toUpperCase()}
+        </span>
+      </>
+    ))}
   </span>
-  <span class="sr-only" lang={other}>{copy.switchLanguage}</span>
+  <span class="sr-only" lang={other}>
+    {copy.switchLanguage}
+  </span>
 </DockButton>

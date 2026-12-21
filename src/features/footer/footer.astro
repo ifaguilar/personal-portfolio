@@ -1,4 +1,6 @@
 ---
+import logoLight from "#/assets/brand/logo-full-light.svg";
+import logoDark from "#/assets/brand/logo-full.svg";
 import { en } from "#/components/copy/en.ts";
 import { es } from "#/components/copy/es.ts";
 import Button from "#/components/ui/button.astro";
@@ -6,8 +8,6 @@ import Container from "#/components/ui/container.astro";
 import Icon from "#/components/ui/icon.astro";
 import Link from "#/components/ui/link.astro";
 import ThemedImage from "#/components/ui/themed-image.astro";
-import logoDark from "#/assets/brand/logo-full.svg";
-import logoLight from "#/assets/brand/logo-full-light.svg";
 import { homeSectionId, sections } from "#/config/sections.ts";
 import { site } from "#/config/site.ts";
 import { en as footerEn } from "#/features/footer/copy/en.ts";
@@ -42,7 +42,9 @@ const moreLinks = [
     <div class="col-span-2 flex flex-col items-start gap-4">
       <a
         href={homePath ?? `#${homeSectionId}`}
-        aria-label={homePath === undefined ? footerCopy.homeLogo : footerCopy.homeLink}
+        aria-label={
+          homePath === undefined ? footerCopy.homeLogo : footerCopy.homeLink
+        }
       >
         <ThemedImage
           light={logoLight}
@@ -92,10 +94,10 @@ const moreLinks = [
     <FooterLinks heading={footerCopy.more} links={moreLinks} />
   </Container>
   <Container class="mt-12">
-    <div
-      class="flex flex-col items-start gap-3 border-t border-hairline pt-6 text-sm text-muted lg:flex-row lg:items-center lg:justify-between"
-    >
-      <p>© {year} {site.name}.</p>
+    <div class="flex flex-col items-start gap-3 border-t border-hairline pt-6 text-sm text-muted lg:flex-row lg:items-center lg:justify-between">
+      <p>
+        © {year} {site.name}.
+      </p>
       <p>{footerCopy.built}</p>
       <Link href={site.issuesUrl} external arrow class="text-sm">
         {footerCopy.issue}

@@ -45,40 +45,34 @@ const languageHref =
         class="flex flex-col items-start gap-6 motion-ok:*:opacity-0"
       >
         <DisplayHeading title={String(code)} subtitle={page.role} />
-        <p
-          class="max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg"
-        >
+        <p class="max-w-xl text-base leading-relaxed text-pretty text-muted sm:text-lg">
           {page.body}
-          {
-            kind === "serverError" && (
-              <>
-                {" "}
-                <Link inline href={`mailto:${site.email}`}>
-                  {site.email}
-                </Link>
-                .
-              </>
-            )
-          }
+          {kind === "serverError" && (
+            <>
+              {" "}
+              <Link inline href={`mailto:${site.email}`}>
+                {site.email}
+              </Link>
+              .
+            </>
+          )}
         </p>
         <div class="flex flex-wrap items-center gap-x-3 gap-y-4">
-          {
-            kind === "notFound" ? (
-              <>
-                <Button href={homePath}>{copy.home}</Button>
-                <Button href={`${homePath}#contact`} variant="secondary">
-                  {sharedCopy.contactMe}
-                </Button>
-              </>
-            ) : (
-              <>
-                <Button data-reload>{sharedCopy.tryAgain}</Button>
-                <Button href={homePath} variant="secondary">
-                  {copy.home}
-                </Button>
-              </>
-            )
-          }
+          {kind === "notFound" ? (
+            <>
+              <Button href={homePath}>{copy.home}</Button>
+              <Button href={`${homePath}#contact`} variant="secondary">
+                {sharedCopy.contactMe}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Button data-reload>{sharedCopy.tryAgain}</Button>
+              <Button href={homePath} variant="secondary">
+                {copy.home}
+              </Button>
+            </>
+          )}
         </div>
       </div>
     </Container>

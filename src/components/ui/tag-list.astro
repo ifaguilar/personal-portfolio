@@ -10,5 +10,7 @@ const { tags, class: className } = Astro.props;
 ---
 
 <ul class:list={["flex flex-wrap gap-2", className]}>
-  {tags.map((tag) => <Tag as="li">{tag}</Tag>)}
+  {tags.map((tag) => (
+    <Tag as="li">{tag}</Tag>
+  ))}
 </ul>
