@@ -12,8 +12,9 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
   <InfoHeader icon="graduation-cap" label={copy.eduLabel} />
   <p class="mt-4 font-semibold">{copy.eduDegree}</p>
   <p class="mt-1 text-sm text-muted">
-    <span class="block" lang="es">{copy.eduSchool}</span>{" "}<span
-      class="block tabular-nums">{copy.eduYears}</span
-    >
+    <span class="block" lang="es">
+      {copy.eduSchool}
+    </span>{" "}
+    <span class="block tabular-nums">{copy.eduYears}</span>
   </p>
 </Surface>

@@ -6,10 +6,7 @@ import {
 } from "#/features/theme/constants.ts";
 ---
 
-<script
-  is:inline
-  define:vars={{ themeStorageKey, defaultTheme, themeColors }}
->
+<script is:inline define:vars={{ themeStorageKey, defaultTheme, themeColors }}>
   const preference = localStorage.getItem(themeStorageKey) || defaultTheme;
   const dark =
     preference === "dark" ||

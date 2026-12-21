@@ -9,28 +9,26 @@ type Props = (
 const { image, initials, from, to, class: className } = Astro.props;
 ---
 
-{
-  image !== undefined ? (
-    <Image
-      src={image}
-      alt=""
-      width={40}
-      height={40}
-      class:list={[
-        "grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg shadow-raised",
-        className,
-      ]}
-    />
-  ) : (
-    <span
-      class:list={[
-        "grid size-10 shrink-0 place-items-center rounded-lg bg-linear-to-b/srgb from-(--c1) to-(--c2) text-sm/normal font-semibold text-white shadow-raised",
-        className,
-      ]}
-      style={{ "--c1": from, "--c2": to }}
-      aria-hidden="true"
-    >
-      {initials}
-    </span>
-  )
-}
+{image !== undefined ? (
+  <Image
+    src={image}
+    alt=""
+    width={40}
+    height={40}
+    class:list={[
+      "grid size-10 shrink-0 place-items-center overflow-hidden rounded-lg shadow-raised",
+      className,
+    ]}
+  />
+) : (
+  <span
+    class:list={[
+      "grid size-10 shrink-0 place-items-center rounded-lg bg-linear-to-b/srgb from-(--c1) to-(--c2) text-sm/normal font-semibold text-white shadow-raised",
+      className,
+    ]}
+    style={{ "--c1": from, "--c2": to }}
+    aria-hidden="true"
+  >
+    {initials}
+  </span>
+)}

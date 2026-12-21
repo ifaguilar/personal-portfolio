@@ -24,9 +24,8 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
       <Surface as="p" class="flex items-start gap-3 px-4 py-3 text-muted">
         <StatusDot tone="brand" class="mt-2" />
         <span>
-          <strong class="font-semibold text-fg">{copy.nowLabel}</strong>{" "}<span
-            >{copy.now}</span
-          >
+          <strong class="font-semibold text-fg">{copy.nowLabel}</strong>{" "}
+          <span>{copy.now}</span>
         </span>
       </Surface>
       <div class="grid gap-2 sm:grid-cols-2">

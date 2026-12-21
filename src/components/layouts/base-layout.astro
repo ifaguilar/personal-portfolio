@@ -2,9 +2,9 @@
 import { Font } from "astro:assets";
 
 import { en } from "#/components/copy/en.ts";
+import { es } from "#/components/copy/es.ts";
 import MotionHeadScript from "#/components/layouts/motion-head-script.astro";
 import IconSprite from "#/components/ui/icon-sprite.astro";
-import { es } from "#/components/copy/es.ts";
 import { site } from "#/config/site.ts";
 import { en as heroEn } from "#/features/hero/copy/en.ts";
 import { es as heroEs } from "#/features/hero/copy/es.ts";
@@ -23,6 +23,7 @@ import {
   pick,
   toLocale,
 } from "#/lib/i18n.ts";
+
 import "#/styles/global.css";
 
 type Props = {
@@ -87,20 +88,16 @@ const schemaData = {
     <meta name="description" content={description} />
     {!indexable && <meta name="robots" content="noindex" />}
     {indexable && <link rel="canonical" href={canonicalURL} />}
-    {
-      alternates.map(({ hreflang, href }) => (
-        <link rel="alternate" hreflang={hreflang} href={href} />
-      ))
-    }
-    {
-      indexable && (
-        <link
-          rel="alternate"
-          hreflang="x-default"
-          href={localeUrl(defaultLocale, path)}
-        />
-      )
-    }
+    {alternates.map(({ hreflang, href }) => (
+      <link rel="alternate" hreflang={hreflang} href={href} />
+    ))}
+    {indexable && (
+      <link
+        rel="alternate"
+        hreflang="x-default"
+        href={localeUrl(defaultLocale, path)}
+      />
+    )}
 
     <meta property="og:type" content="website" />
     {indexable && <meta property="og:url" content={canonicalURL} />}
@@ -112,11 +109,9 @@ const schemaData = {
     <meta property="og:image:height" content={String(openGraphSize.height)} />
     <meta property="og:image:alt" content={socialImageAlt} />
     <meta property="og:locale" content={ogLocale[locale]} />
-    {
-      ogAlternates.map((alternate) => (
-        <meta property="og:locale:alternate" content={ogLocale[alternate]} />
-      ))
-    }
+    {ogAlternates.map((alternate) => (
+      <meta property="og:locale:alternate" content={ogLocale[alternate]} />
+    ))}
 
     <meta name="twitter:card" content="summary_large_image" />
     {indexable && <meta name="twitter:url" content={canonicalURL} />}
@@ -133,9 +128,7 @@ const schemaData = {
       set:html={JSON.stringify(schemaData)}
     />
   </head>
-  <body
-    class="relative isolate bg-page font-sans text-fg antialiased selection:bg-mid/25"
-  >
+  <body class="relative isolate bg-page font-sans text-fg antialiased selection:bg-mid/25">
     <IconSprite />
     <slot />
     <script>

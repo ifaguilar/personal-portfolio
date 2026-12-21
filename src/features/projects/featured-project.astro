@@ -24,7 +24,7 @@ const copy = pick({ en, es }, locale);
   data-reveal
   as="article"
   variant="bento"
-  class="group transition-shadow duration-300 ease-out-quint glow-hover"
+  class="group glow-hover transition-shadow duration-300 ease-out-quint"
   style={{ "--project": project.color, "--glow": "var(--project)" }}
 >
   <ProjectWell>
@@ -32,14 +32,10 @@ const copy = pick({ en, es }, locale);
   </ProjectWell>
   <div class="grid gap-4 p-4 sm:p-8 lg:grid-cols-featured lg:gap-x-10">
     <ProjectHeader project={project} featured />
-    <p
-      class="max-w-2xl leading-relaxed text-pretty text-muted lg:col-start-1 lg:row-start-2"
-    >
+    <p class="max-w-2xl leading-relaxed text-pretty text-muted lg:col-start-1 lg:row-start-2">
       {project.description[locale]}
     </p>
-    <div
-      class="flex flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-2"
-    >
+    <div class="flex flex-col gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-2">
       <p class="text-sm text-muted">{copy.builtWith}</p>
       <TagList tags={project.tags} />
     </div>
@@ -60,7 +56,8 @@ const copy = pick({ en, es }, locale);
         external
         context={project.name}
       >
-        <Icon name="github" class="size-4" /><span>GitHub</span>
+        <Icon name="github" class="size-4" />
+        <span>GitHub</span>
       </Button>
     </div>
   </div>

@@ -36,13 +36,15 @@ const controlAttributes = {
 };
 ---
 
-<div class:list={["flex flex-col gap-1.5 text-sm/normal font-medium", className]}>
+<div
+  class:list={["flex flex-col gap-1.5 text-sm/normal font-medium", className]}
+>
   <label for={id}>{label}</label>
   <Control
     {...controlAttributes}
     data-field={name}
     class:list={[
-      "w-full rounded-xl bg-recess px-3.5 text-base font-normal text-fg shadow-recess placeholder:text-muted outline-offset-2 aria-invalid:not-focus-visible:outline-2 aria-invalid:not-focus-visible:outline-danger",
+      "w-full rounded-xl bg-recess px-3.5 text-base font-normal text-fg shadow-recess outline-offset-2 placeholder:text-muted aria-invalid:not-focus-visible:outline-2 aria-invalid:not-focus-visible:outline-danger",
       multiline ? "min-h-36 resize-y py-3" : "min-h-11 py-2.5",
     ]}
   />

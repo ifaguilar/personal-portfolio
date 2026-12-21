@@ -1,11 +1,11 @@
 ---
 import { en } from "#/components/copy/en.ts";
 import { es } from "#/components/copy/es.ts";
+import DockButton from "#/components/ui/dock-button.astro";
 import Icon from "#/components/ui/icon.astro";
 import { homeSectionId, sections } from "#/config/sections.ts";
 import { en as dockEn } from "#/features/dock/copy/en.ts";
 import { es as dockEs } from "#/features/dock/copy/es.ts";
-import DockButton from "#/components/ui/dock-button.astro";
 import DockNavItem from "#/features/dock/dock-nav-item.astro";
 import LanguageLink from "#/features/dock/language-link.astro";
 import ThemeMenu from "#/features/theme/theme-menu.astro";
@@ -33,7 +33,7 @@ const dockCopy = pick({ en: dockEn, es: dockEs }, locale);
     <span
       data-dock-highlight
       aria-hidden="true"
-      class="pointer-events-none absolute inset-y-1 left-0 w-0 rounded-full opacity-0 brand-fill"
+      class="pointer-events-none absolute inset-y-1 left-0 w-0 rounded-full brand-fill opacity-0"
     ></span>
     <DockButton
       href={homePath ?? `#${homeSectionId}`}
@@ -42,19 +42,21 @@ const dockCopy = pick({ en: dockEn, es: dockEs }, locale);
     >
       <Icon logo="mark" class="size-5" />
     </DockButton>
-    <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
+    <span
+      aria-hidden="true"
+      class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
     ></span>
-    {
-      sections.map(({ id, icon }) => (
-        <DockNavItem
-          id={id}
-          href={`${homePath ?? ""}#${id}`}
-          icon={icon}
-          label={copy.nav[id]}
-        />
-      ))
-    }
-    <span aria-hidden="true" class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
+    {sections.map(({ id, icon }) => (
+      <DockNavItem
+        id={id}
+        href={`${homePath ?? ""}#${id}`}
+        icon={icon}
+        label={copy.nav[id]}
+      />
+    ))}
+    <span
+      aria-hidden="true"
+      class="mx-0.5 h-5 w-px bg-hairline max-2xs:mx-0"
     ></span>
     <ThemeMenu />
     <LanguageLink href={languageHref} />

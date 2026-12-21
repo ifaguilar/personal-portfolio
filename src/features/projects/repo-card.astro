@@ -17,14 +17,13 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
   href={site.githubUrl}
   target="_blank"
   rel="noopener noreferrer"
-  class="flex h-full flex-col items-start justify-center gap-3 transition duration-300 ease-out-quint glow-hover active:translate-y-px"
+  class="flex h-full flex-col items-start justify-center gap-3 glow-hover transition duration-300 ease-out-quint active:translate-y-px"
 >
   <Avatar size="lg" />
   <span class="text-xl font-semibold tracking-tight text-balance text-brand">
-    <span>{copy.allRepos}</span><Icon
-      name="arrow-up-right"
-      class="ml-1 inline-block size-4 align-middle"
-    />
+    <span>{copy.allRepos}</span>
+    <Icon name="arrow-up-right" class="ml-1 inline-block size-4 align-middle" />
   </span>{" "}
-  <span class="text-muted">{copy.allReposLine}</span><ExternalSuffix />
+  <span class="text-muted">{copy.allReposLine}</span>
+  <ExternalSuffix />
 </Panel>

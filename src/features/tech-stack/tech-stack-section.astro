@@ -11,7 +11,13 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 ---
 
 <Section id="stack" title={copy.title} lead={copy.lead}>
-  <Panel data-reveal variant="bento" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-    {stackGroups.map((group) => <StackGroup group={group} />)}
+  <Panel
+    data-reveal
+    variant="bento"
+    class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3"
+  >
+    {stackGroups.map((group) => (
+      <StackGroup group={group} />
+    ))}
   </Panel>
 </Section>
