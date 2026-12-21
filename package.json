@@ -33,17 +33,17 @@
     "@astrojs/mdx": "^8.2.0",
     "@astrojs/netlify": "^8.2.15",
     "@astrojs/sitemap": "^3.7.8",
-    "@lucide/astro": "1.91.0",
+    "@lucide/astro": "1.93.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.1",
-    "motion": "15.0.2",
-    "resend": "^6.44.0",
+    "astro": "^7.5.2",
+    "motion": "15.0.3",
+    "resend": "^6.45.0",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@netlify/edge-functions": "^5.0.0",
-    "oxfmt": "^0.82.0",
-    "oxlint": "^1.97.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.0.2009",
     "typescript": "^7.0.2"
   },
