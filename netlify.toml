@@ -10,6 +10,12 @@ SECRETS_SCAN_OMIT_PATHS = "public/isaac-aguilar-cv.pdf"
 command = "pnpm run dev"
 port = 3000
 
+[[redirects]]
+from = "https://ifaguilar-personal-portfolio.netlify.app/*"
+to = "https://isaacaguilar.dev/:splat"
+status = 301
+force = true
+
 # ---------------------------------------------------------------------------
 # Bot probe path redirects
 # Common paths that vulnerability scanners and bots probe for. Returning a
