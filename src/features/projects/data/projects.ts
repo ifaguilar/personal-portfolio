@@ -1,7 +1,6 @@
 import hooked from "#/assets/apps/hooked.svg";
 import resumeBuilder from "#/assets/apps/resume-builder.svg";
-import hookedDark from "#/assets/projects/hooked-dark.webp";
-import hookedLight from "#/assets/projects/hooked-light.webp";
+import hookedScreenshot from "#/assets/projects/hooked.webp";
 import resumeBuilderDark from "#/assets/projects/resume-builder-dark.webp";
 import resumeBuilderLight from "#/assets/projects/resume-builder-light.webp";
 import { site } from "#/config/site.ts";
@@ -11,14 +10,14 @@ export const projects: readonly Project[] = [
   {
     id: "hooked",
     featured: true,
-    screenshot: { light: hookedLight, dark: hookedDark },
+    screenshot: { light: hookedScreenshot, dark: hookedScreenshot },
     name: "Hooked",
     color: "var(--color-red-600)",
     category: "entertainment",
     mark: { image: hooked },
     description: {
-      en: "Browse popular, trending and top-rated movies, TV shows and people, with data from TMDB. Every page is server-rendered and cached on the CDN, and the API token never reaches the browser.",
-      es: "Explora películas, series y personas populares, en tendencia y mejor valoradas, con datos de TMDB. Cada página se renderiza en el servidor y se cachea en la CDN, y el token de la API nunca llega al navegador.",
+      en: "Find your next movie or TV show: what's trending, popular and top rated, with trailers, where to watch in your country, and the people behind them. Data from TMDB.",
+      es: "Encuentra tu próxima película o serie: lo que está en tendencia, lo más popular y lo mejor valorado, con tráileres, dónde verla en tu país y las personas detrás. Datos de TMDB.",
     },
     tags: [
       "TanStack Start",
@@ -28,7 +27,7 @@ export const projects: readonly Project[] = [
       "Tailwind CSS",
       "Netlify",
     ],
-    siteUrl: "https://ifaguilar-hooked.netlify.app/",
+    siteUrl: "https://hooked.isaacaguilar.dev",
     repoUrl: `${site.githubUrl}/hooked`,
   },
   {
