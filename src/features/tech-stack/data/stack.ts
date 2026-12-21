@@ -22,6 +22,7 @@ import prismaLight from "#/assets/logos/prisma-light.svg";
 import python from "#/assets/logos/python.svg";
 import reactDark from "#/assets/logos/react-dark.svg";
 import reactLight from "#/assets/logos/react-light.svg";
+import supabase from "#/assets/logos/supabase.svg";
 import tailwindcss from "#/assets/logos/tailwindcss.svg";
 import typescript from "#/assets/logos/typescript.svg";
 import vite from "#/assets/logos/vite.svg";
@@ -86,6 +87,7 @@ export const stackGroups: readonly StackGroup[] = [
       { name: "Sentry", logo: "sentry" },
       { name: "Netlify", logo: "netlify" },
       { name: "Vercel", logo: "vercel" },
+      { name: "Supabase", image: supabase },
     ],
   },
   {
