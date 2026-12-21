@@ -14,12 +14,10 @@ const LucideIcon =
 const href = logo === undefined ? `#i-${name}` : `#logo-${logo}`;
 ---
 
-{
-  LucideIcon ? (
-    <LucideIcon class={classes} />
-  ) : (
-    <svg class={classes} aria-hidden="true">
-      <use href={href} />
-    </svg>
-  )
-}
+{LucideIcon ? (
+  <LucideIcon class={classes} />
+) : (
+  <svg class={classes} aria-hidden="true">
+    <use href={href} />
+  </svg>
+)}

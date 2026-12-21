@@ -1,7 +1,7 @@
 ---
 import ExternalSuffix from "#/components/ui/external-suffix.astro";
-import InfoHeader from "#/components/ui/info-header.astro";
 import type { IconName } from "#/components/ui/icons.ts";
+import InfoHeader from "#/components/ui/info-header.astro";
 import Surface from "#/components/ui/surface.astro";
 
 type Props = {
@@ -28,7 +28,8 @@ const externalAttributes = external
       {...externalAttributes}
       class="contact-value block truncate font-medium text-fg underline-offset-4 group-hover:text-brand after:absolute after:inset-0 after:rounded-surface focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-3 focus-visible:after:outline-mid"
     >
-      {value}{external && <ExternalSuffix />}
+      {value}
+      {external && <ExternalSuffix />}
     </a>
     <slot name="end" slot="end" />
   </InfoHeader>

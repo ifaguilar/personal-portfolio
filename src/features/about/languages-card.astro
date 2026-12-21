@@ -20,10 +20,9 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
       </span>
     </LanguageRow>
     <LanguageRow name={copy.langEn}>
-      <span
-        class="ml-auto flex flex-col items-end gap-0.5 text-right @max-languages:ml-0 @max-languages:items-start @max-languages:text-left"
-      >
-        <span class="text-sm text-muted">{copy.pro}</span>{" "}<Link href={site.efSetUrl} external arrow class="text-sm">
+      <span class="ml-auto flex flex-col items-end gap-0.5 text-right @max-languages:ml-0 @max-languages:items-start @max-languages:text-left">
+        <span class="text-sm text-muted">{copy.pro}</span>{" "}
+        <Link href={site.efSetUrl} external arrow class="text-sm">
           {copy.cert}
         </Link>
       </span>

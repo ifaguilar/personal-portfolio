@@ -17,6 +17,8 @@ const copy = pick({ en, es }, toLocale(Astro.currentLocale));
 <Surface class="p-5">
   <h3 class="font-semibold">{copy.groups[group.id]}</h3>
   <ul class="mt-4 flex flex-wrap gap-2">
-    {group.items.map(({ name, ...item }) => <Chip {...item}>{name}</Chip>)}
+    {group.items.map(({ name, ...item }) => (
+      <Chip {...item}>{name}</Chip>
+    ))}
   </ul>
 </Surface>

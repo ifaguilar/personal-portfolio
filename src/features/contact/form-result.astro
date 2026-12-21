@@ -13,7 +13,9 @@ const { view, title } = Astro.props;
   class="flex h-full min-h-80 flex-col items-center justify-center gap-4 text-center"
 >
   <slot name="tile" />
-  <h3 tabindex="-1" class="text-2xl font-semibold tracking-tight">{title}</h3>
+  <h3 tabindex="-1" class="text-2xl font-semibold tracking-tight">
+    {title}
+  </h3>
   <slot />
   <slot name="action" />
 </div>

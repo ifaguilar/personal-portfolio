@@ -14,13 +14,14 @@ const facts = [
 ] as const;
 ---
 
-<ul aria-label={label} class="flex flex-wrap gap-x-5 gap-y-2 text-sm/normal text-muted">
-  {
-    facts.map(({ icon, text }) => (
-      <li class="inline-flex items-center gap-2">
-        <Icon name={icon} class="size-4" />
-        <span>{text}</span>
-      </li>
-    ))
-  }
+<ul
+  aria-label={label}
+  class="flex flex-wrap gap-x-5 gap-y-2 text-sm/normal text-muted"
+>
+  {facts.map(({ icon, text }) => (
+    <li class="inline-flex items-center gap-2">
+      <Icon name={icon} class="size-4" />
+      <span>{text}</span>
+    </li>
+  ))}
 </ul>

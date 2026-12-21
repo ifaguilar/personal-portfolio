@@ -16,24 +16,18 @@ const { variant } = Astro.props;
 >
   <div class="dots absolute inset-0"></div>
   {variant === "hero" && <div class="glow absolute" />}
-  {
-    variant === "orbs" && (
-      <>
-        <div class="orb orb-a absolute rounded-full" />
-        <div class="orb orb-b absolute rounded-full" />
-      </>
-    )
-  }
-  {
-    variant === "banner" && (
-      <div class="orb orb-b orb-banner absolute rounded-full" />
-    )
-  }
-  {
-    variant === "github-banner" && (
-      <div class="orb orb-b orb-github-banner absolute rounded-full" />
-    )
-  }
+  {variant === "orbs" && (
+    <>
+      <div class="orb orb-a absolute rounded-full" />
+      <div class="orb orb-b absolute rounded-full" />
+    </>
+  )}
+  {variant === "banner" && (
+    <div class="orb orb-b orb-banner absolute rounded-full" />
+  )}
+  {variant === "github-banner" && (
+    <div class="orb orb-b orb-github-banner absolute rounded-full" />
+  )}
 </div>
 
 <style>
