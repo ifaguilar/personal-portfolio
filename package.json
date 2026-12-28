@@ -30,22 +30,22 @@
     "format:check": "oxfmt --check"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
-    "@astrojs/netlify": "^8.2.15",
+    "@astrojs/mdx": "^8.2.1",
+    "@astrojs/netlify": "^8.3.0",
     "@astrojs/sitemap": "^3.7.8",
-    "@lucide/astro": "1.93.0",
+    "@lucide/astro": "1.96.0",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.5.2",
+    "astro": "^7.5.3",
     "motion": "15.0.3",
-    "resend": "^6.47.0",
+    "resend": "^6.51.1",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@netlify/edge-functions": "^5.0.0",
-    "oxfmt": "^0.83.0",
-    "oxlint": "^1.98.0",
-    "oxlint-tsgolint": "^7.0.2009",
-    "typescript": "^7.0.2"
+    "@netlify/edge-functions": "^5.1.1",
+    "oxfmt": "^0.84.0",
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "^7.1.2"
   },
   "devEngines": {
     "runtime": {
